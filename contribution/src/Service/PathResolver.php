@@ -7,7 +7,7 @@ namespace App\Service;
 class PathResolver
 {
     /**
-     * Returns exercise path relative to repository root
+     * Returns exercise path relative to the `exercises/` directory
      *
      * @param 'practice'|'concept' $category
      */
