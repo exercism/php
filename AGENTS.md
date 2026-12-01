@@ -1,6 +1,7 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
+Contribution tooling in `contribution/` has its own [`AGENTS.md`](contribution/AGENTS.md).
 
 ## What this repo is
 
@@ -11,14 +12,18 @@ This is the Exercism PHP track: the source of truth for every PHP exercise serve
 ```shell
 composer install         # install dependencies, fetches bin/configlet
 composer ci               # full local CI: configlet fmt + lint:check + tests:run — run before pushing
-composer test:run          # run every exercise's tests against its reference solution
-composer test:run -- book-store   # run tests for a single exercise (glob supported, e.g. "b*")
+composer tests:run          # run every exercise's tests against its reference solution
+composer tests:run -- book-store   # run tests for a single exercise (glob supported, e.g. "b*")
 composer lint:check         # phpcs — check PSR-12-derived style
 composer lint:fix           # phpcbf — autofix style issues
-composer configlet:fmt       # normalize exercise metadata files via configlet
+composer configlet:fmt       # check exercise metadata files via configlet
+composer format:fix          # lint:fix + configlet fmt in update mode
+bin/verify-exercises-in-docker [slug]   # run reference solutions in the official test runner image (needs docker, jq)
 ```
 
-`composer test:run` works by copying an exercise directory to a temp dir, overlaying the reference solution (`.meta/example.php` for practice exercises, `.meta/exemplar.php` for concept exercises) on top of the stub, stripping `markTestSkipped()` calls from the test file, and running PHPUnit directly (`bin/test.sh`). Always use `composer test:run -- <exercise-slug>` to test a single exercise rather than invoking `phpunit` directly — running the test file in place tests the stub, not the reference solution.
+`composer tests:run` works by copying an exercise directory to a temp dir, overlaying the reference solution (`.meta/example.php` for practice exercises, `.meta/exemplar.php` for concept exercises) on top of the stub, stripping `markTestSkipped()` calls from the test file, and running PHPUnit directly (`bin/test.sh`). Always use `composer tests:run -- <exercise-slug>` to test a single exercise rather than invoking `phpunit` directly — running the test file in place tests the stub, not the reference solution. (`composer test:run` works too, as Composer accepts unambiguous abbreviations.)
+
+On Ubuntu, `bin/test.sh` wraps each exercise in a 54s timeout to approximate the Exercism test runner's 20s limit, so keep reference solutions fast.
 
 ## Repository layout
 
@@ -35,9 +40,12 @@ composer configlet:fmt       # normalize exercise metadata files via configlet
   - `.docs/introduction.md.tpl` may exist as the templated source for the generated `introduction.md`. A template pulls in one or more concepts' own `introduction.md` via `%{concept:<concept-slug>}` placeholders (see `concepts/<concept-name>/introduction.md`), and can add exercise-specific prose around those placeholders. **When a `.docs/introduction.md.tpl` exists, never hand-edit `.docs/introduction.md` directly — edit the `.tpl` and regenerate with `bin/configlet generate` (not `configlet fmt`, which will fail/overwrite it).**
 - `concepts/<concept-name>/` — the concept glossary (`about.md`, `links.md`) that concept exercises reference by slug (e.g. `basic-syntax`, `arrays`); a concept exercise's `.meta/config.json` lists which concepts it teaches and which are prerequisites.
 - `config.json` (repo root) — the master Exercism track manifest: registers every exercise, its UUID, concepts/prerequisites, difficulty, and the file-role patterns (`%{pascal_slug}.php`, etc.) `configlet` uses to generate per-exercise scaffolding.
+- `docs/` — track-level documentation shown on exercism.org (`ABOUT.md`, `INSTALLATION.md`, `LEARNING.md`, ...) and its `config.json`.
+- `.github/workflows/` — CI: exercise tests (PHP 8.2–8.4 on Linux/Windows/macOS), phpcs, configlet checks, `configlet generate`, a monthly `configlet sync`, `contribution/` CI, and practice-exercise ordering.
 - `bin/configlet` — the official Exercism tool (fetched via `bin/fetch-configlet`, run through `composer` scripts) that validates `config.json` against the exercise directories and formats metadata (`configlet fmt`, `configlet sync`, `configlet create`).
 - `src/Exercism/Sniffs/` — a custom PHP_CodeSniffer sniff (`ExplainStrictTypesSniff`) enforced by `phpcs.xml` on top of PSR-12.
-- `contribution/` — auxiliary, not-fully-maintained tooling (e.g. a Symfony-based test generator, a deprecated-exercise checker); treat as separate from the main track content.
+- `contribution/` — maintainer tooling: a Symfony console app (`php contribution/main.php`) that bootstraps/generates practice-exercise tests and finds upstream-deprecated exercises. It has its own `composer.json` (PHP >=8.4), linting (mago) and tests, and its own CI workflow; it is not part of `composer ci`. See `contribution/AGENTS.md`.
+- Exercises that use generated tests keep a `<PascalName>Test.php.twig` template next to the test (currently `list-ops`); edit the template and regenerate rather than hand-editing the generated `<PascalName>Test.php`.
 
 ## Coding standard specifics (phpcs.xml)
 
@@ -53,7 +61,10 @@ Style is PSR-12 with these deviations:
 
 1. Scaffold a new practice exercise: `bin/configlet create --practice-exercise <slug>` (creates `exercises/practice/<slug>/`).
 2. Write/edit `.meta/example.php` (or `exemplar.php` for concept exercises) and the test file; mark canonical test cases you deliberately skip in `.meta/tests.toml` with `include = false` (and a `comment` explaining why).
-3. There is a WIP test generator under `contribution/generator` (Symfony console app) usable via `composer -d contribution/generator install && contribution/generator/bin/console app:create-tests '<slug>'`, followed by `composer lint:fix`.
+3. Create the test file with `contribution/` tooling (`composer -d contribution install` once; `bin/configlet` must exist and have a cached `problem-specifications`):
+   - `php contribution/main.php exercism:test:bootstrap <slug>` writes a test skeleton with unimplemented test methods, to be filled in by hand.
+   - or write a `<PascalName>Test.php.twig` template and run `php contribution/main.php exercism:test:generate <slug>` (`--check` verifies the committed file is up to date).
+   - Then run `composer lint:fix`.
 4. If you change an exercise's difficulty or add a practice exercise, run `bin/order-exercises.sh` to reorder `config.json` accordingly (requires `jq`).
-5. If you add a new practice exercise that should stay in sync with `problem-specifications`, add its slug to `bin/auto-sync.txt` — `bin/auto-sync.sh` reads that list and runs `configlet sync` (update mode) only for the exercises named in it, so exercises left off the list are never auto-synced.
+5. To pull in upstream changes (docs, metadata, tests) from `problem-specifications`, `bin/auto-sync.sh [configlet sync args]` runs `configlet sync` in update mode for all exercises. A monthly GitHub workflow (`configlet-sync.yml`) does the same via PR.
 6. Run `composer ci` before opening a PR — this is what GitHub Actions enforces (PHP 8.2–8.4 across Linux/Windows/macOS).
