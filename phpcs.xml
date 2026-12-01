@@ -30,10 +30,12 @@
     <exclude name="PSR1.Classes.ClassDeclaration.MultipleClasses" />
     <exclude name="PSR1.Files.SideEffects.FoundWithSymbols" />
   </rule>
+  <!-- These concept exercises intentionally declare methods without a visibility modifier (teaching purposes) -->
   <rule ref="Squiz.Scope.MethodScope.Missing">
     <exclude-pattern>*/concept/city-office/*</exclude-pattern>
     <exclude-pattern>*/concept/windowing-system/*</exclude-pattern>
   </rule>
+  <!-- strict_types is required in practice stubs; reference solutions, concept exercises and hello-world are exempt -->
   <rule ref="SlevomatCodingStandard.TypeHints.DeclareStrictTypes">
     <exclude-pattern>*/.meta/*\.php</exclude-pattern>
     <exclude-pattern>*/concept/*</exclude-pattern>
@@ -44,11 +46,13 @@
       <property name="spacesCountAroundEqualsSign" value="0" />
     </properties>
   </rule>
+  <!-- strict_types declarations must carry a comment explaining them to students (custom sniff) -->
   <rule ref="src/Exercism/Sniffs/StrictTypes/ExplainStrictTypesSniff.php">
     <exclude-pattern>*/*Test\.php</exclude-pattern>
     <exclude-pattern>*/.meta/*\.php</exclude-pattern>
     <exclude-pattern>src/*</exclude-pattern>
     <exclude-pattern>contribution/*.php</exclude-pattern>
   </rule>
+  <!-- `use` statements must be sorted alphabetically -->
   <rule ref="SlevomatCodingStandard.Namespaces.AlphabeticallySortedUses" />
 </ruleset>
