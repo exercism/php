@@ -18,7 +18,8 @@ For a non-devcontainer setup, see `.devcontainer/` for exact setup.
 
 In particular the required dependencies are: `bash`, `jq`, `php8.4`, `composer`, `ext-gmp`, `ext-ds` (v1.x), `ext-intl`.
 
-Install composer dependencies with: 
+Install composer dependencies with:
+
 ```shell
 ~/> composer install
 contribution/> composer install
@@ -72,6 +73,7 @@ Look into `tests.toml` for which test cases **not** to implement / generate and 
 #### 2. Write tests
 
 Once the directory structure is created either:
+
 1. Use `php contribution/main.php exercism:test:bootstrap <slug>` to init a test file with tests bodies to implement.
 2. Create a `<ExerciseSlug>Test.php.twig` file and run `php contribution/main.php exercism:test:generate <slug>` to render the corresponding `<ExerciseSlug>Test.php` file.
 
