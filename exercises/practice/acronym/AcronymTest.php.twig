@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class AcronymTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Acronym.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox('{{ case.description | capitalize }}')]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertEquals({{ export(case.expected) }}, acronym({{ export(case.input.phrase) }}));
+    }
+    {%- endfor ~%}
+}
