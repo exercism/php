@@ -124,7 +124,12 @@ class SecretHandshakeTest extends TestCase
     {
         $secretHandshake = new SecretHandshake();
         $this->assertEquals(
-            ['wink', 'double blink', 'close your eyes', 'jump'],
+            [
+                'wink',
+                'double blink',
+                'close your eyes',
+                'jump',
+            ],
             $secretHandshake->commands(15)
         );
     }
@@ -137,7 +142,12 @@ class SecretHandshakeTest extends TestCase
     {
         $secretHandshake = new SecretHandshake();
         $this->assertEquals(
-            ['jump', 'close your eyes', 'double blink', 'wink'],
+            [
+                'jump',
+                'close your eyes',
+                'double blink',
+                'wink',
+            ],
             $secretHandshake->commands(31)
         );
     }

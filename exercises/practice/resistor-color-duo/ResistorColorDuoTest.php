@@ -86,7 +86,11 @@ class ResistorColorDuoTest extends TestCase
         $resistor = new ResistorColorDuo();
         $this->assertEquals(
             51,
-            $resistor->getColorsValue(['green', 'brown', 'orange'])
+            $resistor->getColorsValue([
+                'green',
+                'brown',
+                'orange',
+            ])
         );
     }
 

@@ -17,13 +17,13 @@ class ResistorColorDuoTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $resistor = new ResistorColorDuo();
         $this->assertEquals(
             {{ export(case.expected) }},
-            $resistor->getColorsValue({{ export(case.input.colors) }})
+            $resistor->getColorsValue({{ export_wrapped(case.input.colors, 12, 27) }})
         );
     }
     {%- endfor ~%}
