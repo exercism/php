@@ -17,7 +17,7 @@ class ArmstrongNumbersTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(

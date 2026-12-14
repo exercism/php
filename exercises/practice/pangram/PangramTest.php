@@ -48,7 +48,7 @@ class PangramTest extends TestCase
     /**
      * uuid: 6564267d-8ac5-4d29-baf2-e7d2e304a743
      */
-    #[TestDox('Missing the letter \'x\'')]
+    #[TestDox("Missing the letter 'x'")]
     public function testMissingTheLetterX(): void
     {
         $this->assertFalse(
@@ -59,7 +59,7 @@ class PangramTest extends TestCase
     /**
      * uuid: c79af1be-d715-4cdb-a5f2-b2fa3e7e0de0
      */
-    #[TestDox('Missing the letter \'h\'')]
+    #[TestDox("Missing the letter 'h'")]
     public function testMissingTheLetterH(): void
     {
         $this->assertFalse(

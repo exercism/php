@@ -224,7 +224,7 @@ class LuhnTest extends TestCase
     /**
      * uuid: 39a06a5a-5bad-4e0f-b215-b042d46209b1
      */
-    #[TestDox('Using ascii value for non-doubled non-digit isn\'t allowed')]
+    #[TestDox("Using ascii value for non-doubled non-digit isn't allowed")]
     public function testUsingAsciiValueForNonDoubledNonDigitIsnTAllowed(): void
     {
         $this->assertFalse(
@@ -235,7 +235,7 @@ class LuhnTest extends TestCase
     /**
      * uuid: f94cf191-a62f-4868-bc72-7253114aa157
      */
-    #[TestDox('Using ascii value for doubled non-digit isn\'t allowed')]
+    #[TestDox("Using ascii value for doubled non-digit isn't allowed")]
     public function testUsingAsciiValueForDoubledNonDigitIsnTAllowed(): void
     {
         $this->assertFalse(
@@ -246,7 +246,7 @@ class LuhnTest extends TestCase
     /**
      * uuid: 8b72ad26-c8be-49a2-b99c-bcc3bf631b33
      */
-    #[TestDox('Non-numeric, non-space char in the middle with a sum that\'s divisible by 10 isn\'t allowed')]
+    #[TestDox("Non-numeric, non-space char in the middle with a sum that's divisible by 10 isn't allowed")]
     public function testNonNumericNonSpaceCharInTheMiddleWithASumThatSDivisibleBy10IsnTAllowed(): void
     {
         $this->assertFalse(
