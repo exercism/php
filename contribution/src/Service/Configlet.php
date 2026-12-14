@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Model\CanonicalData\CanonicalData;
+use JsonException;
 use RuntimeException;
 use Symfony\Component\Process\Exception\RuntimeException as ProcessRuntimeException;
 use Symfony\Component\Process\Process;
@@ -72,6 +73,7 @@ final class Configlet
     }
 
     /**
+     * @throws JsonException
      * @throws RuntimeException
      */
     public function canonicalData(string $exerciseSlug): CanonicalData

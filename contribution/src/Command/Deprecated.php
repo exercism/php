@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Command;
 
+use JsonException;
 use League\Flysystem\Filesystem;
 use League\Flysystem\FilesystemException;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -32,6 +33,7 @@ readonly class Deprecated
     /**
      * @throws TransportExceptionInterface
      * @throws FilesystemException
+     * @throws JsonException
      */
     public function __invoke(InputInterface $input, OutputInterface $output): int
     {
@@ -66,6 +68,7 @@ readonly class Deprecated
      * @return list<string>
      *
      * @throws FilesystemException
+     * @throws JsonException
      */
     private function getExercises(): array
     {

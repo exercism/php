@@ -12,6 +12,7 @@ use App\Service\Configlet;
 use App\Service\PathResolver;
 use Brick\VarExporter\ExportException;
 use Brick\VarExporter\VarExporter;
+use JsonException;
 use League\Flysystem\Filesystem;
 use League\Flysystem\FilesystemException;
 use PhpParser\Builder\Class_;
@@ -40,6 +41,7 @@ class TestBootstrap
      * @throws FilesystemException
      * @throws RuntimeException
      * @throws ExportException
+     * @throws JsonException
      */
     public function __invoke(
         #[Argument('Exercise slug')]

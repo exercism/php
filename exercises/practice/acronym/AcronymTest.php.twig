@@ -17,7 +17,7 @@ class AcronymTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ case.description | capitalize }}')]
+    #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $this->assertEquals({{ export(case.expected) }}, acronym({{ export(case.input.phrase) }}));

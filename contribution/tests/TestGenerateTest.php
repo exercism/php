@@ -8,6 +8,7 @@ use App\Command\TestGenerate;
 use App\Model\CanonicalData\CanonicalData;
 use App\Model\CanonicalData\LabeledTest;
 use App\Service\Configlet;
+use JsonException;
 use League\Flysystem\Filesystem;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
@@ -22,6 +23,7 @@ class TestGenerateTest extends TestCase
      * @throws FilesystemException
      * @throws TwigError
      * @throws ParseException
+     * @throws JsonException
      */
     public function testGenerate(): void
     {
