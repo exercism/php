@@ -28,7 +28,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, {{ functions[case.property] }}({{ export(case.input.number) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            {{ functions[case.property] }}({{ export(case.input.number) }})
+        );
     }
     {%- endfor %}
     {%- endfor ~%}

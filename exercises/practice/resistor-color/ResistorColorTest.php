@@ -18,7 +18,10 @@ class ResistorColorTest extends TestCase
     #[TestDox('Black')]
     public function testBlack(): void
     {
-        $this->assertEquals(0, colorCode('black'));
+        $this->assertEquals(
+            0,
+            colorCode('black')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class ResistorColorTest extends TestCase
     #[TestDox('White')]
     public function testWhite(): void
     {
-        $this->assertEquals(9, colorCode('white'));
+        $this->assertEquals(
+            9,
+            colorCode('white')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class ResistorColorTest extends TestCase
     #[TestDox('Orange')]
     public function testOrange(): void
     {
-        $this->assertEquals(3, colorCode('orange'));
+        $this->assertEquals(
+            3,
+            colorCode('orange')
+        );
     }
 
     /**
@@ -45,6 +54,20 @@ class ResistorColorTest extends TestCase
     #[TestDox('Colors')]
     public function testColors(): void
     {
-        $this->assertEquals(['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'grey', 'white'], getAllColors());
+        $this->assertEquals(
+            [
+                'black',
+                'brown',
+                'red',
+                'orange',
+                'yellow',
+                'green',
+                'blue',
+                'violet',
+                'grey',
+                'white',
+            ],
+            getAllColors()
+        );
     }
 }

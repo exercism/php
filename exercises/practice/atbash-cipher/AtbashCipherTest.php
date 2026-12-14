@@ -18,7 +18,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode yes')]
     public function testEncodeYes(): void
     {
-        $this->assertEquals('bvh', encode('yes'));
+        $this->assertEquals(
+            'bvh',
+            encode('yes')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode no')]
     public function testEncodeNo(): void
     {
-        $this->assertEquals('ml', encode('no'));
+        $this->assertEquals(
+            'ml',
+            encode('no')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode OMG')]
     public function testEncodeOMG(): void
     {
-        $this->assertEquals('lnt', encode('OMG'));
+        $this->assertEquals(
+            'lnt',
+            encode('OMG')
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode spaces')]
     public function testEncodeSpaces(): void
     {
-        $this->assertEquals('lnt', encode('O M G'));
+        $this->assertEquals(
+            'lnt',
+            encode('O M G')
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode mindblowingly')]
     public function testEncodeMindblowingly(): void
     {
-        $this->assertEquals('nrmwy oldrm tob', encode('mindblowingly'));
+        $this->assertEquals(
+            'nrmwy oldrm tob',
+            encode('mindblowingly')
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode numbers')]
     public function testEncodeNumbers(): void
     {
-        $this->assertEquals('gvhgr mt123 gvhgr mt', encode('Testing,1 2 3, testing.'));
+        $this->assertEquals(
+            'gvhgr mt123 gvhgr mt',
+            encode('Testing,1 2 3, testing.')
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode deep thought')]
     public function testEncodeDeepThought(): void
     {
-        $this->assertEquals('gifgs rhurx grlm', encode('Truth is fiction.'));
+        $this->assertEquals(
+            'gifgs rhurx grlm',
+            encode('Truth is fiction.')
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Encode all the letters')]
     public function testEncodeAllTheLetters(): void
     {
-        $this->assertEquals('gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt', encode('The quick brown fox jumps over the lazy dog.'));
+        $this->assertEquals(
+            'gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt',
+            encode('The quick brown fox jumps over the lazy dog.')
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Decode exercism')]
     public function testDecodeExercism(): void
     {
-        $this->assertEquals('exercism', decode('vcvix rhn'));
+        $this->assertEquals(
+            'exercism',
+            decode('vcvix rhn')
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Decode a sentence')]
     public function testDecodeASentence(): void
     {
-        $this->assertEquals('anobstacleisoftenasteppingstone', decode('zmlyh gzxov rhlug vmzhg vkkrm thglm v'));
+        $this->assertEquals(
+            'anobstacleisoftenasteppingstone',
+            decode('zmlyh gzxov rhlug vmzhg vkkrm thglm v')
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Decode numbers')]
     public function testDecodeNumbers(): void
     {
-        $this->assertEquals('testing123testing', decode('gvhgr mt123 gvhgr mt'));
+        $this->assertEquals(
+            'testing123testing',
+            decode('gvhgr mt123 gvhgr mt')
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Decode all the letters')]
     public function testDecodeAllTheLetters(): void
     {
-        $this->assertEquals('thequickbrownfoxjumpsoverthelazydog', decode('gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt'));
+        $this->assertEquals(
+            'thequickbrownfoxjumpsoverthelazydog',
+            decode('gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt')
+        );
     }
 
     /**
@@ -126,7 +162,10 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Decode with too many spaces')]
     public function testDecodeWithTooManySpaces(): void
     {
-        $this->assertEquals('exercism', decode('vc vix    r hn'));
+        $this->assertEquals(
+            'exercism',
+            decode('vc vix    r hn')
+        );
     }
 
     /**
@@ -135,6 +174,9 @@ class AtbashCipherTest extends TestCase
     #[TestDox('Decode with no spaces')]
     public function testDecodeWithNoSpaces(): void
     {
-        $this->assertEquals('anobstacleisoftenasteppingstone', decode('zmlyhgzxovrhlugvmzhgvkkrmthglmv'));
+        $this->assertEquals(
+            'anobstacleisoftenasteppingstone',
+            decode('zmlyhgzxovrhlugvmzhgvkkrmthglmv')
+        );
     }
 }

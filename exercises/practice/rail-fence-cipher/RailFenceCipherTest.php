@@ -18,7 +18,10 @@ class RailFenceCipherTest extends TestCase
     #[TestDox('Encode with two rails')]
     public function testEncodeWithTwoRails(): void
     {
-        $this->assertEquals('XXXXXXXXXOOOOOOOOO', encode('XOXOXOXOXOXOXOXOXO', 2));
+        $this->assertEquals(
+            'XXXXXXXXXOOOOOOOOO',
+            encode('XOXOXOXOXOXOXOXOXO', 2)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class RailFenceCipherTest extends TestCase
     #[TestDox('Encode with three rails')]
     public function testEncodeWithThreeRails(): void
     {
-        $this->assertEquals('WECRLTEERDSOEEFEAOCAIVDEN', encode('WEAREDISCOVEREDFLEEATONCE', 3));
+        $this->assertEquals(
+            'WECRLTEERDSOEEFEAOCAIVDEN',
+            encode('WEAREDISCOVEREDFLEEATONCE', 3)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class RailFenceCipherTest extends TestCase
     #[TestDox('Encode with ending in the middle')]
     public function testEncodeWithEndingInTheMiddle(): void
     {
-        $this->assertEquals('ESXIEECSR', encode('EXERCISES', 4));
+        $this->assertEquals(
+            'ESXIEECSR',
+            encode('EXERCISES', 4)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class RailFenceCipherTest extends TestCase
     #[TestDox('Decode with three rails')]
     public function testDecodeWithThreeRails(): void
     {
-        $this->assertEquals('THEDEVILISINTHEDETAILS', decode('TEITELHDVLSNHDTISEIIEA', 3));
+        $this->assertEquals(
+            'THEDEVILISINTHEDETAILS',
+            decode('TEITELHDVLSNHDTISEIIEA', 3)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class RailFenceCipherTest extends TestCase
     #[TestDox('Decode with five rails')]
     public function testDecodeWithFiveRails(): void
     {
-        $this->assertEquals('EXERCISMISAWESOME', decode('EIEXMSMESAORIWSCE', 5));
+        $this->assertEquals(
+            'EXERCISMISAWESOME',
+            decode('EIEXMSMESAORIWSCE', 5)
+        );
     }
 
     /**
@@ -63,6 +78,9 @@ class RailFenceCipherTest extends TestCase
     #[TestDox('Decode with six rails')]
     public function testDecodeWithSixRails(): void
     {
-        $this->assertEquals('112358132134558914423337761098715972584418167651094617711286', decode('133714114238148966225439541018335470986172518171757571896261', 6));
+        $this->assertEquals(
+            '112358132134558914423337761098715972584418167651094617711286',
+            decode('133714114238148966225439541018335470986172518171757571896261', 6)
+        );
     }
 }

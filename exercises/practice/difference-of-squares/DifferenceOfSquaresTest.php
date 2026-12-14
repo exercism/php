@@ -18,7 +18,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Square of sum 1')]
     public function testSquareOfSum1(): void
     {
-        $this->assertEquals(1, squareOfSum(1));
+        $this->assertEquals(
+            1,
+            squareOfSum(1)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Square of sum 5')]
     public function testSquareOfSum5(): void
     {
-        $this->assertEquals(225, squareOfSum(5));
+        $this->assertEquals(
+            225,
+            squareOfSum(5)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Square of sum 100')]
     public function testSquareOfSum100(): void
     {
-        $this->assertEquals(25502500, squareOfSum(100));
+        $this->assertEquals(
+            25502500,
+            squareOfSum(100)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Sum of squares 1')]
     public function testSumOfSquares1(): void
     {
-        $this->assertEquals(1, sumOfSquares(1));
+        $this->assertEquals(
+            1,
+            sumOfSquares(1)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Sum of squares 5')]
     public function testSumOfSquares5(): void
     {
-        $this->assertEquals(55, sumOfSquares(5));
+        $this->assertEquals(
+            55,
+            sumOfSquares(5)
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Sum of squares 100')]
     public function testSumOfSquares100(): void
     {
-        $this->assertEquals(338350, sumOfSquares(100));
+        $this->assertEquals(
+            338350,
+            sumOfSquares(100)
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Difference of squares 1')]
     public function testDifferenceOfSquares1(): void
     {
-        $this->assertEquals(0, difference(1));
+        $this->assertEquals(
+            0,
+            difference(1)
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Difference of squares 5')]
     public function testDifferenceOfSquares5(): void
     {
-        $this->assertEquals(170, difference(5));
+        $this->assertEquals(
+            170,
+            difference(5)
+        );
     }
 
     /**
@@ -90,6 +114,9 @@ class DifferenceOfSquaresTest extends TestCase
     #[TestDox('Difference of squares 100')]
     public function testDifferenceOfSquares100(): void
     {
-        $this->assertEquals(25164150, difference(100));
+        $this->assertEquals(
+            25164150,
+            difference(100)
+        );
     }
 }
