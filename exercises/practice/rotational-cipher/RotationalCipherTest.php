@@ -16,42 +16,30 @@ class RotationalCipherTest extends TestCase
      * uuid: 74e58a38-e484-43f1-9466-877a7515e10f
      */
     #[TestDox('Rotate a by 0, same output as input')]
-    public function testRotateAByZero(): void
+    public function testRotateABy0SameOutputAsInput(): void
     {
-        $expected = 'a';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('a', 0);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('a', $rotationalCipher->rotate('a', 0));
     }
 
     /**
      * uuid: 7ee352c6-e6b0-4930-b903-d09943ecb8f5
      */
     #[TestDox('Rotate a by 1')]
-    public function testRotateAByOne(): void
+    public function testRotateABy1(): void
     {
-        $expected = 'b';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('a', 1);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('b', $rotationalCipher->rotate('a', 1));
     }
 
     /**
      * uuid: edf0a733-4231-4594-a5ee-46a4009ad764
      */
     #[TestDox('Rotate a by 26, same output as input')]
-    public function testRotateABy26(): void
+    public function testRotateABy26SameOutputAsInput(): void
     {
-        $expected = 'a';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('a', 26);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('a', $rotationalCipher->rotate('a', 26));
     }
 
     /**
@@ -60,12 +48,8 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate m by 13')]
     public function testRotateMBy13(): void
     {
-        $expected = 'z';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('m', 13);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('z', $rotationalCipher->rotate('m', 13));
     }
 
     /**
@@ -74,12 +58,8 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate n by 13 with wrap around alphabet')]
     public function testRotateNBy13WithWrapAroundAlphabet(): void
     {
-        $expected = 'a';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('n', 13);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('a', $rotationalCipher->rotate('n', 13));
     }
 
     /**
@@ -88,12 +68,8 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate capital letters')]
     public function testRotateCapitalLetters(): void
     {
-        $expected = 'TRL';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('OMG', 5);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('TRL', $rotationalCipher->rotate('OMG', 5));
     }
 
     /**
@@ -102,12 +78,8 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate spaces')]
     public function testRotateSpaces(): void
     {
-        $expected = 'T R L';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('O M G', 5);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('T R L', $rotationalCipher->rotate('O M G', 5));
     }
 
     /**
@@ -116,12 +88,8 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate numbers')]
     public function testRotateNumbers(): void
     {
-        $expected = 'Xiwxmrk 1 2 3 xiwxmrk';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('Testing 1 2 3 testing', 4);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('Xiwxmrk 1 2 3 xiwxmrk', $rotationalCipher->rotate('Testing 1 2 3 testing', 4));
     }
 
     /**
@@ -130,12 +98,8 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate punctuation')]
     public function testRotatePunctuation(): void
     {
-        $expected = "Gzo'n zvo, Bmviyhv!";
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate("Let's eat, Grandma!", 21);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('Gzo\'n zvo, Bmviyhv!', $rotationalCipher->rotate('Let\'s eat, Grandma!', 21));
     }
 
     /**
@@ -144,11 +108,7 @@ class RotationalCipherTest extends TestCase
     #[TestDox('Rotate all letters')]
     public function testRotateAllLetters(): void
     {
-        $expected = 'Gur dhvpx oebja sbk whzcf bire gur ynml qbt.';
         $rotationalCipher = new RotationalCipher();
-
-        $actual = $rotationalCipher->rotate('The quick brown fox jumps over the lazy dog.', 13);
-
-        $this->assertEquals($expected, $actual);
+        $this->assertEquals('Gur dhvpx oebja sbk whzcf bire gur ynml qbt.', $rotationalCipher->rotate('The quick brown fox jumps over the lazy dog.', 13));
     }
 }

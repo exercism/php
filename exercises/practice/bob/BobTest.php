@@ -18,10 +18,8 @@ class BobTest extends TestCase
     #[TestDox('Asking a question')]
     public function testAskingAQuestion(): void
     {
-        $input = "Does this cryogenic chamber make me look fat?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('Does this cryogenic chamber make me look fat?'));
     }
 
     /**
@@ -30,10 +28,8 @@ class BobTest extends TestCase
     #[TestDox('Shouting')]
     public function testShouting(): void
     {
-        $input = "WATCH OUT!";
-        $expected = "Whoa, chill out!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whoa, chill out!', $bob->respondTo('WATCH OUT!'));
     }
 
     /**
@@ -42,10 +38,8 @@ class BobTest extends TestCase
     #[TestDox('Forceful question')]
     public function testForcefulQuestion(): void
     {
-        $input = "WHAT'S GOING ON?";
-        $expected = "Calm down, I know what I'm doing!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Calm down, I know what I\'m doing!', $bob->respondTo('WHAT\'S GOING ON?'));
     }
 
     /**
@@ -54,10 +48,8 @@ class BobTest extends TestCase
     #[TestDox('Silence')]
     public function testSilence(): void
     {
-        $input = "";
-        $expected = "Fine. Be that way!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Fine. Be that way!', $bob->respondTo(''));
     }
 
     /**
@@ -66,10 +58,8 @@ class BobTest extends TestCase
     #[TestDox('Stating something')]
     public function testStatingSomething(): void
     {
-        $input = "Tom-ay-to, tom-aaaah-to.";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('Tom-ay-to, tom-aaaah-to.'));
     }
 
     /**
@@ -78,10 +68,8 @@ class BobTest extends TestCase
     #[TestDox('Asking a numeric question')]
     public function testAskingANumericQuestion(): void
     {
-        $input = "You are, what, like 15?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('You are, what, like 15?'));
     }
 
     /**
@@ -90,22 +78,18 @@ class BobTest extends TestCase
     #[TestDox('Asking gibberish')]
     public function testAskingGibberish(): void
     {
-        $input = "fffbbcbeab?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('fffbbcbeab?'));
     }
 
     /**
      * uuid: bb0011c5-cd52-4a5b-8bfb-a87b6283b0e2
      */
     #[TestDox('Question with no letters')]
-    public function testQuestionWithOnlyNumbers(): void
+    public function testQuestionWithNoLetters(): void
     {
-        $input = "4?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('4?'));
     }
 
     /**
@@ -114,10 +98,8 @@ class BobTest extends TestCase
     #[TestDox('Non-letters with question')]
     public function testNonLettersWithQuestion(): void
     {
-        $input = ":) ?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo(':) ?'));
     }
 
     /**
@@ -126,10 +108,8 @@ class BobTest extends TestCase
     #[TestDox('Prattling on')]
     public function testPrattlingOn(): void
     {
-        $input = "Wait! Hang on. Are you going to be OK?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('Wait! Hang on. Are you going to be OK?'));
     }
 
     /**
@@ -138,10 +118,8 @@ class BobTest extends TestCase
     #[TestDox('Ending with whitespace')]
     public function testEndingWithWhitespace(): void
     {
-        $input = "Okay if like my  spacebar  quite a bit?   ";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('Okay if like my  spacebar  quite a bit?   '));
     }
 
     /**
@@ -150,10 +128,10 @@ class BobTest extends TestCase
     #[TestDox('Multiple line question')]
     public function testMultipleLineQuestion(): void
     {
-        $input = "\nDoes this cryogenic chamber make\n me look fat?";
-        $expected = "Sure.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Sure.', $bob->respondTo('
+Does this cryogenic chamber make
+ me look fat?'));
     }
 
     /**
@@ -162,10 +140,8 @@ class BobTest extends TestCase
     #[TestDox('Shouting gibberish')]
     public function testShoutingGibberish(): void
     {
-        $input = "FCECDFCAAB";
-        $expected = "Whoa, chill out!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whoa, chill out!', $bob->respondTo('FCECDFCAAB'));
     }
 
     /**
@@ -174,10 +150,8 @@ class BobTest extends TestCase
     #[TestDox('Shouting a statement containing a question mark')]
     public function testShoutingAStatementContainingAQuestionMark(): void
     {
-        $input = "DO LIONS EAT PEOPLE? AHHHHH.";
-        $expected = "Whoa, chill out!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whoa, chill out!', $bob->respondTo('DO LIONS EAT PEOPLE? AHHHHH.'));
     }
 
     /**
@@ -186,10 +160,8 @@ class BobTest extends TestCase
     #[TestDox('Shouting numbers')]
     public function testShoutingNumbers(): void
     {
-        $input = "1, 2, 3 GO!";
-        $expected = "Whoa, chill out!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whoa, chill out!', $bob->respondTo('1, 2, 3 GO!'));
     }
 
     /**
@@ -198,10 +170,8 @@ class BobTest extends TestCase
     #[TestDox('Shouting with special characters')]
     public function testShoutingWithSpecialCharacters(): void
     {
-        $input = "ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!";
-        $expected = "Whoa, chill out!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whoa, chill out!', $bob->respondTo('ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!'));
     }
 
     /**
@@ -210,10 +180,8 @@ class BobTest extends TestCase
     #[TestDox('Shouting with no exclamation mark')]
     public function testShoutingWithNoExclamationMark(): void
     {
-        $input = "I HATE THE DENTIST";
-        $expected = "Whoa, chill out!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whoa, chill out!', $bob->respondTo('I HATE THE DENTIST'));
     }
 
     /**
@@ -222,10 +190,8 @@ class BobTest extends TestCase
     #[TestDox('Prolonged silence')]
     public function testProlongedSilence(): void
     {
-        $input = "          ";
-        $expected = "Fine. Be that way!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Fine. Be that way!', $bob->respondTo('          '));
     }
 
     /**
@@ -234,22 +200,19 @@ class BobTest extends TestCase
     #[TestDox('Alternate silence')]
     public function testAlternateSilence(): void
     {
-        $input = "\t\t\t\t\t\t\t\t\t\t";
-        $expected = "Fine. Be that way!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Fine. Be that way!', $bob->respondTo('										'));
     }
 
     /**
      * uuid: 72bd5ad3-9b2f-4931-a988-dce1f5771de2
      */
     #[TestDox('Other whitespace')]
-    public function testOtherWhitespace()
+    public function testOtherWhitespace(): void
     {
-        $input = "\n\r \t";
-        $expected = "Fine. Be that way!";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Fine. Be that way!', $bob->respondTo('
+ 	'));
     }
 
     /**
@@ -258,10 +221,8 @@ class BobTest extends TestCase
     #[TestDox('Talking forcefully')]
     public function testTalkingForcefully(): void
     {
-        $input = "Hi there!";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('Hi there!'));
     }
 
     /**
@@ -270,22 +231,18 @@ class BobTest extends TestCase
     #[TestDox('Using acronyms in regular speech')]
     public function testUsingAcronymsInRegularSpeech(): void
     {
-        $input = "It's OK if you don't want to go work for NASA.";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('It\'s OK if you don\'t want to go work for NASA.'));
     }
 
     /**
      * uuid: f7bc4b92-bdff-421e-a238-ae97f230ccac
      */
     #[TestDox('No letters')]
-    public function testOnlyNumbers(): void
+    public function testNoLetters(): void
     {
-        $input = "1, 2, 3";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('1, 2, 3'));
     }
 
     /**
@@ -294,10 +251,8 @@ class BobTest extends TestCase
     #[TestDox('Statement containing question mark')]
     public function testStatementContainingQuestionMark(): void
     {
-        $input = "Ending with ? means a question.";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('Ending with ? means a question.'));
     }
 
     /**
@@ -306,10 +261,8 @@ class BobTest extends TestCase
     #[TestDox('Starting with whitespace')]
     public function testStartingWithWhitespace(): void
     {
-        $input = "         hmmmmmmm...";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('         hmmmmmmm...'));
     }
 
     /**
@@ -318,9 +271,7 @@ class BobTest extends TestCase
     #[TestDox('Non-question ending with whitespace')]
     public function testNonQuestionEndingWithWhitespace(): void
     {
-        $input = "This is a statement ending with whitespace      ";
-        $expected = "Whatever.";
-        $subject = new Bob();
-        $this->assertEquals($expected, $subject->respondTo($input));
+        $bob = new Bob();
+        $this->assertEquals('Whatever.', $bob->respondTo('This is a statement ending with whitespace      '));
     }
 }

@@ -46,7 +46,7 @@ class MicroBlogTest extends TestCase
      * uuid: f263e488-aefb-478f-a671-b6ba99722543
      */
     #[TestDox('German language long (bear carpet → beards)')]
-    public function testGermanLanguageLongBearCarpetToBeards(): void
+    public function testGermanLanguageLongBearCarpetBeards(): void
     {
         $microBlog = new MicroBlog();
         $this->assertEquals('Bärte', $microBlog->truncate('Bärteppich'));
@@ -76,7 +76,7 @@ class MicroBlogTest extends TestCase
      * uuid: 485a6a70-2edb-424d-b999-5529dbc8e002
      */
     #[TestDox('Maths short')]
-    public function testMathShort(): void
+    public function testMathsShort(): void
     {
         $microBlog = new MicroBlog();
         $this->assertEquals('a=πr²', $microBlog->truncate('a=πr²'));
@@ -86,7 +86,7 @@ class MicroBlogTest extends TestCase
      * uuid: 8b4b7b51-8f48-4fbe-964e-6e4e6438be28
      */
     #[TestDox('Maths long')]
-    public function testMathLong(): void
+    public function testMathsLong(): void
     {
         $microBlog = new MicroBlog();
         $this->assertEquals('∅⊊ℕ⊊ℤ', $microBlog->truncate('∅⊊ℕ⊊ℤ⊊ℚ⊊ℝ⊊ℂ'));
