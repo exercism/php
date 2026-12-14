@@ -18,7 +18,7 @@ class LuhnTest extends TestCase
     #[TestDox('Single digit strings can not be valid')]
     public function testSingleDigitStringsCanNotBeValid(): void
     {
-        $this->assertFalse(isValid("1"));
+        $this->assertFalse(isValid('1'));
     }
 
     /**
@@ -27,7 +27,7 @@ class LuhnTest extends TestCase
     #[TestDox('A single zero is invalid')]
     public function testASingleZeroIsInvalid(): void
     {
-        $this->assertFalse(isValid("0"));
+        $this->assertFalse(isValid('0'));
     }
 
     /**
@@ -36,7 +36,7 @@ class LuhnTest extends TestCase
     #[TestDox('A simple valid SIN that remains valid if reversed')]
     public function testASimpleValidSINThatRemainsValidIfReversed(): void
     {
-        $this->assertTrue(isValid("059"));
+        $this->assertTrue(isValid('059'));
     }
 
     /**
@@ -45,7 +45,7 @@ class LuhnTest extends TestCase
     #[TestDox('A simple valid SIN that becomes invalid if reversed')]
     public function testASimpleValidSINThatBecomesInvalidIfReversed(): void
     {
-        $this->assertTrue(isValid("59"));
+        $this->assertTrue(isValid('59'));
     }
 
     /**
@@ -54,7 +54,7 @@ class LuhnTest extends TestCase
     #[TestDox('A valid Canadian SIN')]
     public function testAValidCanadianSIN(): void
     {
-        $this->assertTrue(isValid("055 444 285"));
+        $this->assertTrue(isValid('055 444 285'));
     }
 
     /**
@@ -63,7 +63,7 @@ class LuhnTest extends TestCase
     #[TestDox('Invalid Canadian SIN')]
     public function testInvalidCanadianSIN(): void
     {
-        $this->assertFalse(isValid("055 444 286"));
+        $this->assertFalse(isValid('055 444 286'));
     }
 
     /**
@@ -72,7 +72,7 @@ class LuhnTest extends TestCase
     #[TestDox('Invalid credit card')]
     public function testInvalidCreditCard(): void
     {
-        $this->assertFalse(isValid("8273 1232 7352 0569"));
+        $this->assertFalse(isValid('8273 1232 7352 0569'));
     }
 
     /**
@@ -81,7 +81,7 @@ class LuhnTest extends TestCase
     #[TestDox('Invalid long number with an even remainder')]
     public function testInvalidLongNumberWithAnEvenRemainder(): void
     {
-        $this->assertFalse(isValid("1 2345 6789 1234 5678 9012"));
+        $this->assertFalse(isValid('1 2345 6789 1234 5678 9012'));
     }
 
     /**
@@ -90,25 +90,25 @@ class LuhnTest extends TestCase
     #[TestDox('Invalid long number with a remainder divisible by 5')]
     public function testInvalidLongNumberWithARemainderDivisibleBy5(): void
     {
-        $this->assertFalse(isValid("1 2345 6789 1234 5678 9013"));
+        $this->assertFalse(isValid('1 2345 6789 1234 5678 9013'));
     }
 
     /**
      * uuid: ad2a0c5f-84ed-4e5b-95da-6011d6f4f0aa
      */
-    #[TestDox('Valid number with an even amount of digits')]
-    public function testValidNumberWithAnEvenAmountOfDigits(): void
+    #[TestDox('Valid number with an even number of digits')]
+    public function testValidNumberWithAnEvenNumberOfDigits(): void
     {
-        $this->assertTrue(isValid("095 245 88"));
+        $this->assertTrue(isValid('095 245 88'));
     }
 
     /**
      * uuid: ef081c06-a41f-4761-8492-385e13c8202d
      */
-    #[TestDox('Valid number with an odd amount of spaces')]
-    public function testValidNumberWithAnOddAmountOfSpaces(): void
+    #[TestDox('Valid number with an odd number of spaces')]
+    public function testValidNumberWithAnOddNumberOfSpaces(): void
     {
-        $this->assertTrue(isValid("234 567 891 234"));
+        $this->assertTrue(isValid('234 567 891 234'));
     }
 
     /**
@@ -117,7 +117,7 @@ class LuhnTest extends TestCase
     #[TestDox('Valid strings with a non-digit added at the end become invalid')]
     public function testValidStringsWithANonDigitAddedAtTheEndBecomeInvalid(): void
     {
-        $this->assertFalse(isValid("059a"));
+        $this->assertFalse(isValid('059a'));
     }
 
     /**
@@ -126,7 +126,7 @@ class LuhnTest extends TestCase
     #[TestDox('Valid strings with punctuation included become invalid')]
     public function testValidStringsWithPunctuationIncludedBecomeInvalid(): void
     {
-        $this->assertFalse(isValid("055-444-285"));
+        $this->assertFalse(isValid('055-444-285'));
     }
 
     /**
@@ -135,7 +135,7 @@ class LuhnTest extends TestCase
     #[TestDox('Valid strings with symbols included become invalid')]
     public function testValidStringsWithSymbolsIncludedBecomeInvalid(): void
     {
-        $this->assertFalse(isValid("055# 444$ 285"));
+        $this->assertFalse(isValid('055# 444$ 285'));
     }
 
     /**
@@ -144,7 +144,7 @@ class LuhnTest extends TestCase
     #[TestDox('Single zero with space is invalid')]
     public function testSingleZeroWithSpaceIsInvalid(): void
     {
-        $this->assertFalse(isValid(" 0"));
+        $this->assertFalse(isValid(' 0'));
     }
 
     /**
@@ -153,7 +153,7 @@ class LuhnTest extends TestCase
     #[TestDox('More than a single zero is valid')]
     public function testMoreThanASingleZeroIsValid(): void
     {
-        $this->assertTrue(isValid("0000 0"));
+        $this->assertTrue(isValid('0000 0'));
     }
 
     /**
@@ -162,7 +162,7 @@ class LuhnTest extends TestCase
     #[TestDox('Input digit 9 is correctly converted to output digit 9')]
     public function testInputDigit9IsCorrectlyConvertedToOutputDigit9(): void
     {
-        $this->assertTrue(isValid("091"));
+        $this->assertTrue(isValid('091'));
     }
 
     /**
@@ -171,7 +171,7 @@ class LuhnTest extends TestCase
     #[TestDox('Very long input is valid')]
     public function testVeryLongInputIsValid(): void
     {
-        $this->assertTrue(isValid("9999999999 9999999999 9999999999 9999999999"));
+        $this->assertTrue(isValid('9999999999 9999999999 9999999999 9999999999'));
     }
 
     /**
@@ -180,33 +180,33 @@ class LuhnTest extends TestCase
     #[TestDox('Valid luhn with an odd number of digits and non zero first digit')]
     public function testValidLuhnWithAnOddNumberOfDigitsAndNonZeroFirstDigit(): void
     {
-        $this->assertTrue(isValid("109"));
+        $this->assertTrue(isValid('109'));
     }
 
     /**
      * uuid: 39a06a5a-5bad-4e0f-b215-b042d46209b1
      */
-    #[TestDox("Using ASCII value for non-doubled non-digit isn't allowed")]
-    public function testUsingAsciiValueForNonDoubledNonDigitIsntAllowed(): void
+    #[TestDox('Using ascii value for non-doubled non-digit isn\'t allowed')]
+    public function testUsingAsciiValueForNonDoubledNonDigitIsnTAllowed(): void
     {
-        $this->assertFalse(isValid("055b 444 285"));
+        $this->assertFalse(isValid('055b 444 285'));
     }
 
     /**
      * uuid: f94cf191-a62f-4868-bc72-7253114aa157
      */
-    #[TestDox("Using ASCII value for doubled non-digit isn't allowed")]
-    public function testUsingAsciiValueForDoubledNonDigitIsntAllowed(): void
+    #[TestDox('Using ascii value for doubled non-digit isn\'t allowed')]
+    public function testUsingAsciiValueForDoubledNonDigitIsnTAllowed(): void
     {
-        $this->assertFalse(isValid(":9"));
+        $this->assertFalse(isValid(':9'));
     }
 
     /**
      * uuid: 8b72ad26-c8be-49a2-b99c-bcc3bf631b33
      */
-    #[TestDox("Non-numeric, non-space char in the middle with a sum that's divisible by 10 isn't allowed")]
-    public function testNonNumericNonSpaceCharInMiddleWithSumDivisibleBy10IsntAllowed(): void
+    #[TestDox('Non-numeric, non-space char in the middle with a sum that\'s divisible by 10 isn\'t allowed')]
+    public function testNonNumericNonSpaceCharInTheMiddleWithASumThatSDivisibleBy10IsnTAllowed(): void
     {
-        $this->assertFalse(isValid("59%59"));
+        $this->assertFalse(isValid('59%59'));
     }
 }

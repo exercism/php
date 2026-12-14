@@ -13,7 +13,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 81ec11da-38dd-442a-bcf9-3de7754609a5
+     * uuid: 81ec11da-38dd-442a-bcf9-3de7754609a5
      */
     #[TestDox('Paired square brackets')]
     public function testPairedSquareBrackets(): void
@@ -22,7 +22,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 287f0167-ac60-4b64-8452-a0aa8f4e5238
+     * uuid: 287f0167-ac60-4b64-8452-a0aa8f4e5238
      */
     #[TestDox('Empty string')]
     public function testEmptyString(): void
@@ -31,7 +31,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 6c3615a3-df01-4130-a731-8ef5f5d78dac
+     * uuid: 6c3615a3-df01-4130-a731-8ef5f5d78dac
      */
     #[TestDox('Unpaired brackets')]
     public function testUnpairedBrackets(): void
@@ -40,7 +40,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 9d414171-9b98-4cac-a4e5-941039a97a77
+     * uuid: 9d414171-9b98-4cac-a4e5-941039a97a77
      */
     #[TestDox('Wrong ordered brackets')]
     public function testWrongOrderedBrackets(): void
@@ -49,7 +49,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid f0f97c94-a149-4736-bc61-f2c5148ffb85
+     * uuid: f0f97c94-a149-4736-bc61-f2c5148ffb85
      */
     #[TestDox('Wrong closing bracket')]
     public function testWrongClosingBracket(): void
@@ -58,7 +58,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 754468e0-4696-4582-a30e-534d47d69756
+     * uuid: 754468e0-4696-4582-a30e-534d47d69756
      */
     #[TestDox('Paired with whitespace')]
     public function testPairedWithWhitespace(): void
@@ -67,7 +67,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid ba84f6ee-8164-434a-9c3e-b02c7f8e8545
+     * uuid: ba84f6ee-8164-434a-9c3e-b02c7f8e8545
      */
     #[TestDox('Partially paired brackets')]
     public function testPartiallyPairedBrackets(): void
@@ -76,7 +76,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 3c86c897-5ff3-4a2b-ad9b-47ac3a30651d
+     * uuid: 3c86c897-5ff3-4a2b-ad9b-47ac3a30651d
      */
     #[TestDox('Simple nested brackets')]
     public function testSimpleNestedBrackets(): void
@@ -85,7 +85,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 2d137f2c-a19e-4993-9830-83967a2d4726
+     * uuid: 2d137f2c-a19e-4993-9830-83967a2d4726
      */
     #[TestDox('Several paired brackets')]
     public function testSeveralPairedBrackets(): void
@@ -94,7 +94,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 2e1f7b56-c137-4c92-9781-958638885a44
+     * uuid: 2e1f7b56-c137-4c92-9781-958638885a44
      */
     #[TestDox('Paired and nested brackets')]
     public function testPairedAndNestedBrackets(): void
@@ -103,7 +103,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 84f6233b-e0f7-4077-8966-8085d295c19b
+     * uuid: 84f6233b-e0f7-4077-8966-8085d295c19b
      */
     #[TestDox('Unopened closing brackets')]
     public function testUnopenedClosingBrackets(): void
@@ -112,7 +112,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 9b18c67d-7595-4982-b2c5-4cb949745d49
+     * uuid: 9b18c67d-7595-4982-b2c5-4cb949745d49
      */
     #[TestDox('Unpaired and nested brackets')]
     public function testUnpairedAndNestedBrackets(): void
@@ -121,7 +121,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid a0205e34-c2ac-49e6-a88a-899508d7d68e
+     * uuid: a0205e34-c2ac-49e6-a88a-899508d7d68e
      */
     #[TestDox('Paired and wrong nested brackets')]
     public function testPairedAndWrongNestedBrackets(): void
@@ -130,7 +130,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 1d5c093f-fc84-41fb-8c2a-e052f9581602
+     * uuid: 1d5c093f-fc84-41fb-8c2a-e052f9581602
      */
     #[TestDox('Paired and wrong nested brackets but innermost are correct')]
     public function testPairedAndWrongNestedBracketsButInnermostAreCorrect(): void
@@ -139,7 +139,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid ef47c21b-bcfd-4998-844c-7ad5daad90a8
+     * uuid: ef47c21b-bcfd-4998-844c-7ad5daad90a8
      */
     #[TestDox('Paired and incomplete brackets')]
     public function testPairedAndIncompleteBrackets(): void
@@ -148,7 +148,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid a4675a40-a8be-4fc2-bc47-2a282ce6edbe
+     * uuid: a4675a40-a8be-4fc2-bc47-2a282ce6edbe
      */
     #[TestDox('Too many closing brackets')]
     public function testTooManyClosingBrackets(): void
@@ -157,7 +157,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid a345a753-d889-4b7e-99ae-34ac85910d1a
+     * uuid: a345a753-d889-4b7e-99ae-34ac85910d1a
      */
     #[TestDox('Early unexpected brackets')]
     public function testEarlyUnexpectedBrackets(): void
@@ -166,7 +166,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 21f81d61-1608-465a-b850-baa44c5def83
+     * uuid: 21f81d61-1608-465a-b850-baa44c5def83
      */
     #[TestDox('Early mismatched brackets')]
     public function testEarlyMismatchedBrackets(): void
@@ -175,7 +175,7 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 99255f93-261b-4435-a352-02bdecc9bdf2
+     * uuid: 99255f93-261b-4435-a352-02bdecc9bdf2
      */
     #[TestDox('Math expression')]
     public function testMathExpression(): void
@@ -184,14 +184,11 @@ class MatchingBracketsTest extends TestCase
     }
 
     /**
-     * uuid 8e357d79-f302-469a-8515-2561877256a1
+     * uuid: 8e357d79-f302-469a-8515-2561877256a1
      */
     #[TestDox('Complex latex expression')]
     public function testComplexLatexExpression(): void
     {
-        $this->assertTrue(brackets_match(
-            "\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ "
-            . "\\mathrm{e}^{x} &... x^2 \\end{array}\\right)"
-        ));
+        $this->assertTrue(brackets_match('\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} &... x^2 \\end{array}\\right)'));
     }
 }
