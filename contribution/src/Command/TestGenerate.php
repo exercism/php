@@ -77,6 +77,7 @@ class TestGenerate
      * @throws FilesystemException
      * @throws TwigError
      * @throws ParseException
+     * @throws JsonException
      */
     public function generate(string $basePath, bool $check, CanonicalData $canonicalData, LoggerInterface $logger): bool // @mago-expect lint:no-boolean-flag-parameter
     {

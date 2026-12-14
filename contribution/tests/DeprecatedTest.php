@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Command\Deprecated;
+use JsonException;
 use League\Flysystem\Filesystem;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
@@ -24,6 +25,7 @@ class DeprecatedTest extends TestCase
     /**
      * @param array<string, array{0: string, 1: string, 2: int, 3: bool}> $exercises [key => [directory, config, http_status, command_output]]
      * @throws FilesystemException
+     * @throws JsonException
      * @throws TransportExceptionInterface
      */
     #[TestWith([[
