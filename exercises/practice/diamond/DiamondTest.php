@@ -15,7 +15,7 @@ class DiamondTest extends TestCase
     /**
      * uuid: 202fb4cc-6a38-4883-9193-a29d5cb92076
      */
-    #[TestDox('Degenerate case with a single \'A\' row')]
+    #[TestDox("Degenerate case with a single 'A' row")]
     public function testDegenerateCaseWithASingleARow(): void
     {
         $this->assertEquals(
