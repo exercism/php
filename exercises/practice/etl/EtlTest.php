@@ -31,7 +31,13 @@ class EtlTest extends TestCase
     public function testSingleScoreWithMultipleLetters(): void
     {
         $this->assertEquals(
-            ['a' => 1, 'e' => 1, 'i' => 1, 'o' => 1, 'u' => 1],
+            [
+                'a' => 1,
+                'e' => 1,
+                'i' => 1,
+                'o' => 1,
+                'u' => 1,
+            ],
             transform([1 => ['A', 'E', 'I', 'O', 'U']])
         );
     }
@@ -84,7 +90,18 @@ class EtlTest extends TestCase
                 'z' => 10,
             ],
             transform([
-                1 => ['A', 'E', 'I', 'O', 'U', 'L', 'N', 'R', 'S', 'T'],
+                1 => [
+                    'A',
+                    'E',
+                    'I',
+                    'O',
+                    'U',
+                    'L',
+                    'N',
+                    'R',
+                    'S',
+                    'T',
+                ],
                 2 => ['D', 'G'],
                 3 => ['B', 'C', 'M', 'P'],
                 4 => ['F', 'H', 'V', 'W', 'Y'],

@@ -128,7 +128,12 @@ class FlattenArrayTest extends TestCase
     {
         $this->assertEquals(
             [0, 2, 2, 3, 8, 100, -2],
-            flatten([0, 2, [[2, 3], 8, [[100]], null, [[null]]], -2])
+            flatten([
+                0,
+                2,
+                [[2, 3], 8, [[100]], null, [[null]]],
+                -2,
+            ])
         );
     }
 
@@ -140,7 +145,14 @@ class FlattenArrayTest extends TestCase
     {
         $this->assertEquals(
             [],
-            flatten([null, [[[null]]], null, null, [[null, null], null], null])
+            flatten([
+                null,
+                [[[null]]],
+                null,
+                null,
+                [[null, null], null],
+                null,
+            ])
         );
     }
 }

@@ -43,7 +43,13 @@ class WordCountTest extends TestCase
     public function testMultipleOccurrencesOfAWord(): void
     {
         $this->assertEquals(
-            ['one' => 1, 'fish' => 4, 'two' => 1, 'red' => 1, 'blue' => 1],
+            [
+                'one' => 1,
+                'fish' => 4,
+                'two' => 1,
+                'red' => 1,
+                'blue' => 1,
+            ],
             wordCount('one fish two fish red fish blue fish')
         );
     }

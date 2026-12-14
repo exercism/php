@@ -3,17 +3,6 @@
 {%- macro string(value) -%}
     {{- value matches '/[\\n\\r\\t]/' ? '"' ~ value|replace({'\\': '\\\\', '"': '\\"', '$': '\\$', "\n": '\\n', "\r": '\\r', "\t": '\\t'}) ~ '"' : export(value) -}}
 {%- endmacro ~%}
-{%- macro wrapped(value, indent, used = 0) -%}
-    {%- if value is iterable and indent|length + used + export(value)|length > 80 -%}
-        [
-        {%- for key, item in value -%}
-            {{- "\n" ~ indent ~ '    ' ~ (value is sequence ? '' : export(key) ~ ' => ') ~ _self.wrapped(item, indent ~ '    ') ~ ',' -}}
-        {%- endfor -%}
-        {{- "\n" ~ indent ~ ']' -}}
-    {%- else -%}
-        {{- export(value) -}}
-    {%- endif -%}
-{%- endmacro ~%}
 
 declare(strict_types=1);
 
@@ -32,11 +21,11 @@ class WordCountTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $this->assertEquals(
-            {{ _self.wrapped(case.expected, '            ') }},
+            {{ export_wrapped(case.expected, 12, 1) }},
             wordCount({{ _self.string(case.input.sentence) }})
         );
     }
