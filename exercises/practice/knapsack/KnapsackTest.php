@@ -34,7 +34,9 @@ class KnapsackTest extends TestCase
         $knapsack = new Knapsack();
         $this->assertEquals(
             0,
-            $knapsack->getMaximumValue(10, [['weight' => 100, 'value' => 1]])
+            $knapsack->getMaximumValue(10, [
+                ['weight' => 100, 'value' => 1],
+            ])
         );
     }
 

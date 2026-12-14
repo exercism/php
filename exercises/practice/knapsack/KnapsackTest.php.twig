@@ -1,17 +1,5 @@
 <?php
 
-{%- macro wrapped(value, indent, used = 0) -%}
-    {%- if value is iterable and indent|length + used + export(value)|length > 80 -%}
-        [
-        {%- for key, item in value -%}
-            {{- "\n" ~ indent ~ '    ' ~ (value is sequence ? '' : export(key) ~ ' => ') ~ _self.wrapped(item, indent ~ '    ') ~ ',' -}}
-        {%- endfor -%}
-        {{- "\n" ~ indent ~ ']' -}}
-    {%- else -%}
-        {{- export(value) -}}
-    {%- endif -%}
-{%- endmacro ~%}
-
 declare(strict_types=1);
 
 use PHPUnit\Framework\Attributes\TestDox;
@@ -29,13 +17,13 @@ class KnapsackTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $knapsack = new Knapsack();
         $this->assertEquals(
             {{ export(case.expected) }},
-            $knapsack->getMaximumValue({{ export(case.input.maximumWeight) }}, {{ _self.wrapped(case.input.items, '            ', 34) }})
+            $knapsack->getMaximumValue({{ export(case.input.maximumWeight) }}, {{ export_wrapped(case.input.items, 12, 34) }})
         );
     }
     {%- endfor ~%}

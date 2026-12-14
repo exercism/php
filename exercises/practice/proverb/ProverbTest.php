@@ -114,7 +114,12 @@ class ProverbTest extends TestCase
                 'For want of a soldier the battle was lost.',
                 'And all for the want of a pin.',
             ],
-            $proverb->recite(['pin', 'gun', 'soldier', 'battle'])
+            $proverb->recite([
+                'pin',
+                'gun',
+                'soldier',
+                'battle',
+            ])
         );
     }
 }

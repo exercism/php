@@ -17,7 +17,7 @@ class YachtTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $yacht = new Yacht();
