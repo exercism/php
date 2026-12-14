@@ -1,0 +1,33 @@
+<?php
+
+{%- macro string(value) -%}
+    {{- value matches '/[\\n\\r\\t]/' ? '"' ~ value|replace({'\\': '\\\\', '"': '\\"', '$': '\\$', "\n": '\\n', "\r": '\\r', "\t": '\\t'}) ~ '"' : export(value) -}}
+{%- endmacro ~%}
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class MarkdownTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Markdown.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            parseMarkdown({{ _self.string(case.input.markdown) }})
+        );
+    }
+    {%- endfor ~%}
+}
