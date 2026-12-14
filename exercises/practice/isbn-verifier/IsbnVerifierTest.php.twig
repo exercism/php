@@ -21,7 +21,10 @@ class IsbnVerifierTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame({{ export(case.expected) }}, $isbnVerifier->isValid({{ export(case.input.isbn) }}));
+        $this->assertSame(
+            {{ export(case.expected) }},
+            $isbnVerifier->isValid({{ export(case.input.isbn) }})
+        );
     }
     {%- endfor ~%}
 }

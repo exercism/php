@@ -1,5 +1,29 @@
 <?php
 
+{%- macro wrapped(value, indent, used = 0) -%}
+    {%- if value is iterable and indent|length + used + export(value)|length > 80 -%}
+        [
+        {%- for key, item in value -%}
+            {{- "\n" ~ indent ~ '    ' ~ (value is sequence ? '' : export(key) ~ ' => ') ~ _self.wrapped(item, indent ~ '    ') ~ ',' -}}
+        {%- endfor -%}
+        {{- "\n" ~ indent ~ ']' -}}
+    {%- else -%}
+        {{- export(value) -}}
+    {%- endif -%}
+{%- endmacro ~%}
+{%- macro puzzle(value, indent, used = 0) -%}
+    {%- if indent|length + used + value|length > 80 -%}
+        {%- set lines = value|split(' + ')|reduce((lines, addend) => lines is empty ? [addend] : ((lines|last|length) + (addend|length) > 60 ? lines|merge([addend]) : lines|slice(0, -1)|merge([(lines|last) ~ ' + ' ~ addend])), []) -%}
+        {{- "\n" ~ indent ~ '    ' ~ export(lines|first) -}}
+        {%- for line in lines|slice(1) -%}
+            {{- " .\n" ~ indent ~ '    ' ~ export(' + ' ~ line) -}}
+        {%- endfor -%}
+        {{- "\n" ~ indent -}}
+    {%- else -%}
+        {{- export(value) -}}
+    {%- endif -%}
+{%- endmacro ~%}
+
 declare(strict_types=1);
 
 use PHPUnit\Framework\Attributes\TestDox;
@@ -21,7 +45,10 @@ class AlphameticsTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $alphametics = new Alphametics();
-        $this->assertEquals({{ export(case.expected) }}, $alphametics->solve({{ export(case.input.puzzle) }}));
+        $this->assertEquals(
+            {{ _self.wrapped(case.expected, '            ') }},
+            $alphametics->solve({{ _self.puzzle(case.input.puzzle, '            ', 20) }})
+        );
     }
     {%- endfor ~%}
 }

@@ -19,7 +19,10 @@ class YachtTest extends TestCase
     public function testYacht(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(50, $yacht->score([5, 5, 5, 5, 5], 'yacht'));
+        $this->assertEquals(
+            50,
+            $yacht->score([5, 5, 5, 5, 5], 'yacht')
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class YachtTest extends TestCase
     public function testNotYacht(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([1, 3, 3, 2, 5], 'yacht'));
+        $this->assertEquals(
+            0,
+            $yacht->score([1, 3, 3, 2, 5], 'yacht')
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class YachtTest extends TestCase
     public function testOnes(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(3, $yacht->score([1, 1, 1, 3, 5], 'ones'));
+        $this->assertEquals(
+            3,
+            $yacht->score([1, 1, 1, 3, 5], 'ones')
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class YachtTest extends TestCase
     public function testOnesOutOfOrder(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(3, $yacht->score([3, 1, 1, 5, 1], 'ones'));
+        $this->assertEquals(
+            3,
+            $yacht->score([3, 1, 1, 5, 1], 'ones')
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class YachtTest extends TestCase
     public function testNoOnes(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([4, 3, 6, 5, 5], 'ones'));
+        $this->assertEquals(
+            0,
+            $yacht->score([4, 3, 6, 5, 5], 'ones')
+        );
     }
 
     /**
@@ -69,7 +84,10 @@ class YachtTest extends TestCase
     public function testTwos(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(2, $yacht->score([2, 3, 4, 5, 6], 'twos'));
+        $this->assertEquals(
+            2,
+            $yacht->score([2, 3, 4, 5, 6], 'twos')
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class YachtTest extends TestCase
     public function testFours(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(8, $yacht->score([1, 4, 1, 4, 1], 'fours'));
+        $this->assertEquals(
+            8,
+            $yacht->score([1, 4, 1, 4, 1], 'fours')
+        );
     }
 
     /**
@@ -89,7 +110,10 @@ class YachtTest extends TestCase
     public function testYachtCountedAsThrees(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(15, $yacht->score([3, 3, 3, 3, 3], 'threes'));
+        $this->assertEquals(
+            15,
+            $yacht->score([3, 3, 3, 3, 3], 'threes')
+        );
     }
 
     /**
@@ -99,7 +123,10 @@ class YachtTest extends TestCase
     public function testYachtOf3sCountedAsFives(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([3, 3, 3, 3, 3], 'fives'));
+        $this->assertEquals(
+            0,
+            $yacht->score([3, 3, 3, 3, 3], 'fives')
+        );
     }
 
     /**
@@ -109,7 +136,10 @@ class YachtTest extends TestCase
     public function testFives(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(10, $yacht->score([1, 5, 3, 5, 3], 'fives'));
+        $this->assertEquals(
+            10,
+            $yacht->score([1, 5, 3, 5, 3], 'fives')
+        );
     }
 
     /**
@@ -119,7 +149,10 @@ class YachtTest extends TestCase
     public function testSixes(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(6, $yacht->score([2, 3, 4, 5, 6], 'sixes'));
+        $this->assertEquals(
+            6,
+            $yacht->score([2, 3, 4, 5, 6], 'sixes')
+        );
     }
 
     /**
@@ -129,7 +162,10 @@ class YachtTest extends TestCase
     public function testFullHouseTwoSmallThreeBig(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(16, $yacht->score([2, 2, 4, 4, 4], 'full house'));
+        $this->assertEquals(
+            16,
+            $yacht->score([2, 2, 4, 4, 4], 'full house')
+        );
     }
 
     /**
@@ -139,7 +175,10 @@ class YachtTest extends TestCase
     public function testFullHouseThreeSmallTwoBig(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(19, $yacht->score([5, 3, 3, 5, 3], 'full house'));
+        $this->assertEquals(
+            19,
+            $yacht->score([5, 3, 3, 5, 3], 'full house')
+        );
     }
 
     /**
@@ -149,7 +188,10 @@ class YachtTest extends TestCase
     public function testTwoPairIsNotAFullHouse(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([2, 2, 4, 4, 5], 'full house'));
+        $this->assertEquals(
+            0,
+            $yacht->score([2, 2, 4, 4, 5], 'full house')
+        );
     }
 
     /**
@@ -159,7 +201,10 @@ class YachtTest extends TestCase
     public function testFourOfAKindIsNotAFullHouse(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([1, 4, 4, 4, 4], 'full house'));
+        $this->assertEquals(
+            0,
+            $yacht->score([1, 4, 4, 4, 4], 'full house')
+        );
     }
 
     /**
@@ -169,7 +214,10 @@ class YachtTest extends TestCase
     public function testYachtIsNotAFullHouse(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([2, 2, 2, 2, 2], 'full house'));
+        $this->assertEquals(
+            0,
+            $yacht->score([2, 2, 2, 2, 2], 'full house')
+        );
     }
 
     /**
@@ -179,7 +227,10 @@ class YachtTest extends TestCase
     public function testFourOfAKind(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(24, $yacht->score([6, 6, 4, 6, 6], 'four of a kind'));
+        $this->assertEquals(
+            24,
+            $yacht->score([6, 6, 4, 6, 6], 'four of a kind')
+        );
     }
 
     /**
@@ -189,7 +240,10 @@ class YachtTest extends TestCase
     public function testYachtCanBeScoredAsFourOfAKind(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(12, $yacht->score([3, 3, 3, 3, 3], 'four of a kind'));
+        $this->assertEquals(
+            12,
+            $yacht->score([3, 3, 3, 3, 3], 'four of a kind')
+        );
     }
 
     /**
@@ -199,7 +253,10 @@ class YachtTest extends TestCase
     public function testFullHouseIsNotFourOfAKind(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([3, 3, 3, 5, 5], 'four of a kind'));
+        $this->assertEquals(
+            0,
+            $yacht->score([3, 3, 3, 5, 5], 'four of a kind')
+        );
     }
 
     /**
@@ -209,7 +266,10 @@ class YachtTest extends TestCase
     public function testLittleStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(30, $yacht->score([3, 5, 4, 1, 2], 'little straight'));
+        $this->assertEquals(
+            30,
+            $yacht->score([3, 5, 4, 1, 2], 'little straight')
+        );
     }
 
     /**
@@ -219,7 +279,10 @@ class YachtTest extends TestCase
     public function testLittleStraightAsBigStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([1, 2, 3, 4, 5], 'big straight'));
+        $this->assertEquals(
+            0,
+            $yacht->score([1, 2, 3, 4, 5], 'big straight')
+        );
     }
 
     /**
@@ -229,7 +292,10 @@ class YachtTest extends TestCase
     public function testFourInOrderButNotALittleStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([1, 1, 2, 3, 4], 'little straight'));
+        $this->assertEquals(
+            0,
+            $yacht->score([1, 1, 2, 3, 4], 'little straight')
+        );
     }
 
     /**
@@ -239,7 +305,10 @@ class YachtTest extends TestCase
     public function testNoPairsButNotALittleStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([1, 2, 3, 4, 6], 'little straight'));
+        $this->assertEquals(
+            0,
+            $yacht->score([1, 2, 3, 4, 6], 'little straight')
+        );
     }
 
     /**
@@ -249,7 +318,10 @@ class YachtTest extends TestCase
     public function testMinimumIs1MaximumIs5ButNotALittleStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([1, 1, 3, 4, 5], 'little straight'));
+        $this->assertEquals(
+            0,
+            $yacht->score([1, 1, 3, 4, 5], 'little straight')
+        );
     }
 
     /**
@@ -259,7 +331,10 @@ class YachtTest extends TestCase
     public function testBigStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(30, $yacht->score([4, 6, 2, 5, 3], 'big straight'));
+        $this->assertEquals(
+            30,
+            $yacht->score([4, 6, 2, 5, 3], 'big straight')
+        );
     }
 
     /**
@@ -269,7 +344,10 @@ class YachtTest extends TestCase
     public function testBigStraightAsLittleStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([6, 5, 4, 3, 2], 'little straight'));
+        $this->assertEquals(
+            0,
+            $yacht->score([6, 5, 4, 3, 2], 'little straight')
+        );
     }
 
     /**
@@ -279,7 +357,10 @@ class YachtTest extends TestCase
     public function testNoPairsButNotABigStraight(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(0, $yacht->score([6, 5, 4, 3, 1], 'big straight'));
+        $this->assertEquals(
+            0,
+            $yacht->score([6, 5, 4, 3, 1], 'big straight')
+        );
     }
 
     /**
@@ -289,7 +370,10 @@ class YachtTest extends TestCase
     public function testChoice(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(23, $yacht->score([3, 3, 5, 6, 6], 'choice'));
+        $this->assertEquals(
+            23,
+            $yacht->score([3, 3, 5, 6, 6], 'choice')
+        );
     }
 
     /**
@@ -299,6 +383,9 @@ class YachtTest extends TestCase
     public function testYachtAsChoice(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals(10, $yacht->score([2, 2, 2, 2, 2], 'choice'));
+        $this->assertEquals(
+            10,
+            $yacht->score([2, 2, 2, 2, 2], 'choice')
+        );
     }
 }

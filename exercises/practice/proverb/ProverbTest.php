@@ -19,7 +19,10 @@ class ProverbTest extends TestCase
     public function testZeroPieces(): void
     {
         $proverb = new Proverb();
-        $this->assertEquals([], $proverb->recite([]));
+        $this->assertEquals(
+            [],
+            $proverb->recite([])
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class ProverbTest extends TestCase
     public function testOnePiece(): void
     {
         $proverb = new Proverb();
-        $this->assertEquals(['And all for the want of a nail.'], $proverb->recite(['nail']));
+        $this->assertEquals(
+            ['And all for the want of a nail.'],
+            $proverb->recite(['nail'])
+        );
     }
 
     /**
@@ -39,7 +45,13 @@ class ProverbTest extends TestCase
     public function testTwoPieces(): void
     {
         $proverb = new Proverb();
-        $this->assertEquals(['For want of a nail the shoe was lost.', 'And all for the want of a nail.'], $proverb->recite(['nail', 'shoe']));
+        $this->assertEquals(
+            [
+                'For want of a nail the shoe was lost.',
+                'And all for the want of a nail.',
+            ],
+            $proverb->recite(['nail', 'shoe'])
+        );
     }
 
     /**
@@ -49,7 +61,14 @@ class ProverbTest extends TestCase
     public function testThreePieces(): void
     {
         $proverb = new Proverb();
-        $this->assertEquals(['For want of a nail the shoe was lost.', 'For want of a shoe the horse was lost.', 'And all for the want of a nail.'], $proverb->recite(['nail', 'shoe', 'horse']));
+        $this->assertEquals(
+            [
+                'For want of a nail the shoe was lost.',
+                'For want of a shoe the horse was lost.',
+                'And all for the want of a nail.',
+            ],
+            $proverb->recite(['nail', 'shoe', 'horse'])
+        );
     }
 
     /**
@@ -59,7 +78,26 @@ class ProverbTest extends TestCase
     public function testFullProverb(): void
     {
         $proverb = new Proverb();
-        $this->assertEquals(['For want of a nail the shoe was lost.', 'For want of a shoe the horse was lost.', 'For want of a horse the rider was lost.', 'For want of a rider the message was lost.', 'For want of a message the battle was lost.', 'For want of a battle the kingdom was lost.', 'And all for the want of a nail.'], $proverb->recite(['nail', 'shoe', 'horse', 'rider', 'message', 'battle', 'kingdom']));
+        $this->assertEquals(
+            [
+                'For want of a nail the shoe was lost.',
+                'For want of a shoe the horse was lost.',
+                'For want of a horse the rider was lost.',
+                'For want of a rider the message was lost.',
+                'For want of a message the battle was lost.',
+                'For want of a battle the kingdom was lost.',
+                'And all for the want of a nail.',
+            ],
+            $proverb->recite([
+                'nail',
+                'shoe',
+                'horse',
+                'rider',
+                'message',
+                'battle',
+                'kingdom',
+            ])
+        );
     }
 
     /**
@@ -69,6 +107,14 @@ class ProverbTest extends TestCase
     public function testFourPiecesModernized(): void
     {
         $proverb = new Proverb();
-        $this->assertEquals(['For want of a pin the gun was lost.', 'For want of a gun the soldier was lost.', 'For want of a soldier the battle was lost.', 'And all for the want of a pin.'], $proverb->recite(['pin', 'gun', 'soldier', 'battle']));
+        $this->assertEquals(
+            [
+                'For want of a pin the gun was lost.',
+                'For want of a gun the soldier was lost.',
+                'For want of a soldier the battle was lost.',
+                'And all for the want of a pin.',
+            ],
+            $proverb->recite(['pin', 'gun', 'soldier', 'battle'])
+        );
     }
 }

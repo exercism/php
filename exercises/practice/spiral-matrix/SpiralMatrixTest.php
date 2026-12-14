@@ -19,7 +19,10 @@ class SpiralMatrixTest extends TestCase
     public function testEmptySpiral(): void
     {
         $spiralMatrix = new SpiralMatrix();
-        $this->assertEquals([], $spiralMatrix->draw(0));
+        $this->assertEquals(
+            [],
+            $spiralMatrix->draw(0)
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class SpiralMatrixTest extends TestCase
     public function testTrivialSpiral(): void
     {
         $spiralMatrix = new SpiralMatrix();
-        $this->assertEquals([[1]], $spiralMatrix->draw(1));
+        $this->assertEquals(
+            [[1]],
+            $spiralMatrix->draw(1)
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class SpiralMatrixTest extends TestCase
     public function testSpiralOfSize2(): void
     {
         $spiralMatrix = new SpiralMatrix();
-        $this->assertEquals([[1, 2], [4, 3]], $spiralMatrix->draw(2));
+        $this->assertEquals(
+            [[1, 2], [4, 3]],
+            $spiralMatrix->draw(2)
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class SpiralMatrixTest extends TestCase
     public function testSpiralOfSize3(): void
     {
         $spiralMatrix = new SpiralMatrix();
-        $this->assertEquals([[1, 2, 3], [8, 9, 4], [7, 6, 5]], $spiralMatrix->draw(3));
+        $this->assertEquals(
+            [[1, 2, 3], [8, 9, 4], [7, 6, 5]],
+            $spiralMatrix->draw(3)
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class SpiralMatrixTest extends TestCase
     public function testSpiralOfSize4(): void
     {
         $spiralMatrix = new SpiralMatrix();
-        $this->assertEquals([[1, 2, 3, 4], [12, 13, 14, 5], [11, 16, 15, 6], [10, 9, 8, 7]], $spiralMatrix->draw(4));
+        $this->assertEquals(
+            [[1, 2, 3, 4], [12, 13, 14, 5], [11, 16, 15, 6], [10, 9, 8, 7]],
+            $spiralMatrix->draw(4)
+        );
     }
 
     /**
@@ -69,6 +84,15 @@ class SpiralMatrixTest extends TestCase
     public function testSpiralOfSize5(): void
     {
         $spiralMatrix = new SpiralMatrix();
-        $this->assertEquals([[1, 2, 3, 4, 5], [16, 17, 18, 19, 6], [15, 24, 25, 20, 7], [14, 23, 22, 21, 8], [13, 12, 11, 10, 9]], $spiralMatrix->draw(5));
+        $this->assertEquals(
+            [
+                [1, 2, 3, 4, 5],
+                [16, 17, 18, 19, 6],
+                [15, 24, 25, 20, 7],
+                [14, 23, 22, 21, 8],
+                [13, 12, 11, 10, 9],
+            ],
+            $spiralMatrix->draw(5)
+        );
     }
 }

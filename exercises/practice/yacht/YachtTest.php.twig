@@ -21,7 +21,10 @@ class YachtTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $yacht = new Yacht();
-        $this->assertEquals({{ export(case.expected) }}, $yacht->score({{ export(case.input.dice) }}, {{ export(case.input.category) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $yacht->score({{ export(case.input.dice) }}, {{ export(case.input.category) }})
+        );
     }
     {%- endfor ~%}
 }
