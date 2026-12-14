@@ -21,7 +21,10 @@ class PigLatinTest extends TestCase
     #[TestDox('{{ group.description | first | upper }}{{ group.description | slice(1) }} -> {{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, translate({{ export(case.input.phrase) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            translate({{ export(case.input.phrase) }})
+        );
     }
     {%- endfor %}
     {%- endfor ~%}

@@ -20,7 +20,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, crypto_square({{ export(case.input.plaintext) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            crypto_square({{ export(case.input.plaintext) }})
+        );
     }
     {%- endfor ~%}
 }

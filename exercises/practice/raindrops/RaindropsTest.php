@@ -18,7 +18,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 1 is 1')]
     public function testTheSoundFor1Is1(): void
     {
-        $this->assertSame('1', raindrops(1));
+        $this->assertSame(
+            '1',
+            raindrops(1)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 3 is Pling')]
     public function testTheSoundFor3IsPling(): void
     {
-        $this->assertSame('Pling', raindrops(3));
+        $this->assertSame(
+            'Pling',
+            raindrops(3)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 5 is Plang')]
     public function testTheSoundFor5IsPlang(): void
     {
-        $this->assertSame('Plang', raindrops(5));
+        $this->assertSame(
+            'Plang',
+            raindrops(5)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 7 is Plong')]
     public function testTheSoundFor7IsPlong(): void
     {
-        $this->assertSame('Plong', raindrops(7));
+        $this->assertSame(
+            'Plong',
+            raindrops(7)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 6 is Pling as it has a factor 3')]
     public function testTheSoundFor6IsPlingAsItHasAFactor3(): void
     {
-        $this->assertSame('Pling', raindrops(6));
+        $this->assertSame(
+            'Pling',
+            raindrops(6)
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class RaindropsTest extends TestCase
     #[TestDox('2 to the power 3 does not make a raindrop sound as 3 is the exponent not the base')]
     public function test2ToThePower3DoesNotMakeARaindropSoundAs3IsTheExponentNotTheBase(): void
     {
-        $this->assertSame('8', raindrops(8));
+        $this->assertSame(
+            '8',
+            raindrops(8)
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 9 is Pling as it has a factor 3')]
     public function testTheSoundFor9IsPlingAsItHasAFactor3(): void
     {
-        $this->assertSame('Pling', raindrops(9));
+        $this->assertSame(
+            'Pling',
+            raindrops(9)
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 10 is Plang as it has a factor 5')]
     public function testTheSoundFor10IsPlangAsItHasAFactor5(): void
     {
-        $this->assertSame('Plang', raindrops(10));
+        $this->assertSame(
+            'Plang',
+            raindrops(10)
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 14 is Plong as it has a factor of 7')]
     public function testTheSoundFor14IsPlongAsItHasAFactorOf7(): void
     {
-        $this->assertSame('Plong', raindrops(14));
+        $this->assertSame(
+            'Plong',
+            raindrops(14)
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 15 is PlingPlang as it has factors 3 and 5')]
     public function testTheSoundFor15IsPlingPlangAsItHasFactors3And5(): void
     {
-        $this->assertSame('PlingPlang', raindrops(15));
+        $this->assertSame(
+            'PlingPlang',
+            raindrops(15)
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 21 is PlingPlong as it has factors 3 and 7')]
     public function testTheSoundFor21IsPlingPlongAsItHasFactors3And7(): void
     {
-        $this->assertSame('PlingPlong', raindrops(21));
+        $this->assertSame(
+            'PlingPlong',
+            raindrops(21)
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 25 is Plang as it has a factor 5')]
     public function testTheSoundFor25IsPlangAsItHasAFactor5(): void
     {
-        $this->assertSame('Plang', raindrops(25));
+        $this->assertSame(
+            'Plang',
+            raindrops(25)
+        );
     }
 
     /**
@@ -126,7 +162,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 27 is Pling as it has a factor 3')]
     public function testTheSoundFor27IsPlingAsItHasAFactor3(): void
     {
-        $this->assertSame('Pling', raindrops(27));
+        $this->assertSame(
+            'Pling',
+            raindrops(27)
+        );
     }
 
     /**
@@ -135,7 +174,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 35 is PlangPlong as it has factors 5 and 7')]
     public function testTheSoundFor35IsPlangPlongAsItHasFactors5And7(): void
     {
-        $this->assertSame('PlangPlong', raindrops(35));
+        $this->assertSame(
+            'PlangPlong',
+            raindrops(35)
+        );
     }
 
     /**
@@ -144,7 +186,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 49 is Plong as it has a factor 7')]
     public function testTheSoundFor49IsPlongAsItHasAFactor7(): void
     {
-        $this->assertSame('Plong', raindrops(49));
+        $this->assertSame(
+            'Plong',
+            raindrops(49)
+        );
     }
 
     /**
@@ -153,7 +198,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 52 is 52')]
     public function testTheSoundFor52Is52(): void
     {
-        $this->assertSame('52', raindrops(52));
+        $this->assertSame(
+            '52',
+            raindrops(52)
+        );
     }
 
     /**
@@ -162,7 +210,10 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 105 is PlingPlangPlong as it has factors 3, 5 and 7')]
     public function testTheSoundFor105IsPlingPlangPlongAsItHasFactors35And7(): void
     {
-        $this->assertSame('PlingPlangPlong', raindrops(105));
+        $this->assertSame(
+            'PlingPlangPlong',
+            raindrops(105)
+        );
     }
 
     /**
@@ -171,6 +222,9 @@ class RaindropsTest extends TestCase
     #[TestDox('The sound for 3125 is Plang as it has a factor 5')]
     public function testTheSoundFor3125IsPlangAsItHasAFactor5(): void
     {
-        $this->assertSame('Plang', raindrops(3125));
+        $this->assertSame(
+            'Plang',
+            raindrops(3125)
+        );
     }
 }

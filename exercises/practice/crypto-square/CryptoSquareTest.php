@@ -18,7 +18,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('Empty plaintext results in an empty ciphertext')]
     public function testEmptyPlaintextResultsInAnEmptyCiphertext(): void
     {
-        $this->assertEquals('', crypto_square(''));
+        $this->assertEquals(
+            '',
+            crypto_square('')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('Normalization results in empty plaintext')]
     public function testNormalizationResultsInEmptyPlaintext(): void
     {
-        $this->assertEquals('', crypto_square('... --- ...'));
+        $this->assertEquals(
+            '',
+            crypto_square('... --- ...')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('Lowercase')]
     public function testLowercase(): void
     {
-        $this->assertEquals('a', crypto_square('A'));
+        $this->assertEquals(
+            'a',
+            crypto_square('A')
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('Remove spaces')]
     public function testRemoveSpaces(): void
     {
-        $this->assertEquals('b', crypto_square('  b '));
+        $this->assertEquals(
+            'b',
+            crypto_square('  b ')
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('Remove punctuation')]
     public function testRemovePunctuation(): void
     {
-        $this->assertEquals('1', crypto_square('@1,%!'));
+        $this->assertEquals(
+            '1',
+            crypto_square('@1,%!')
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('9 character plaintext results in 3 chunks of 3 characters')]
     public function test9CharacterPlaintextResultsIn3ChunksOf3Characters(): void
     {
-        $this->assertEquals('tsf hiu isn', crypto_square('This is fun!'));
+        $this->assertEquals(
+            'tsf hiu isn',
+            crypto_square('This is fun!')
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class CryptoSquareTest extends TestCase
     #[TestDox('8 character plaintext results in 3 chunks, the last one with a trailing space')]
     public function test8CharacterPlaintextResultsIn3ChunksTheLastOneWithATrailingSpace(): void
     {
-        $this->assertEquals('clu hlt io ', crypto_square('Chill out.'));
+        $this->assertEquals(
+            'clu hlt io ',
+            crypto_square('Chill out.')
+        );
     }
 
     /**
@@ -81,6 +102,9 @@ class CryptoSquareTest extends TestCase
     #[TestDox('54 character plaintext results in 8 chunks, the last two with trailing spaces')]
     public function test54CharacterPlaintextResultsIn8ChunksTheLastTwoWithTrailingSpaces(): void
     {
-        $this->assertEquals('imtgdvs fearwer mayoogo anouuio ntnnlvt wttddes aohghn  sseoau ', crypto_square('If man was meant to stay on the ground, god would have given us roots.'));
+        $this->assertEquals(
+            'imtgdvs fearwer mayoogo anouuio ntnnlvt wttddes aohghn  sseoau ',
+            crypto_square('If man was meant to stay on the ground, god would have given us roots.')
+        );
     }
 }

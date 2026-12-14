@@ -18,7 +18,10 @@ class MarkdownTest extends TestCase
     #[TestDox('Parses normal text as a paragraph')]
     public function testParsesNormalTextAsAParagraph(): void
     {
-        $this->assertEquals('<p>This will be a paragraph</p>', parseMarkdown('This will be a paragraph'));
+        $this->assertEquals(
+            '<p>This will be a paragraph</p>',
+            parseMarkdown('This will be a paragraph')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class MarkdownTest extends TestCase
     #[TestDox('Parsing italics')]
     public function testParsingItalics(): void
     {
-        $this->assertEquals('<p><em>This will be italic</em></p>', parseMarkdown('_This will be italic_'));
+        $this->assertEquals(
+            '<p><em>This will be italic</em></p>',
+            parseMarkdown('_This will be italic_')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class MarkdownTest extends TestCase
     #[TestDox('Parsing bold text')]
     public function testParsingBoldText(): void
     {
-        $this->assertEquals('<p><strong>This will be bold</strong></p>', parseMarkdown('__This will be bold__'));
+        $this->assertEquals(
+            '<p><strong>This will be bold</strong></p>',
+            parseMarkdown('__This will be bold__')
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class MarkdownTest extends TestCase
     #[TestDox('Mixed normal, italics and bold text')]
     public function testMixedNormalItalicsAndBoldText(): void
     {
-        $this->assertEquals('<p>This will <em>be</em> <strong>mixed</strong></p>', parseMarkdown('This will _be_ __mixed__'));
+        $this->assertEquals(
+            '<p>This will <em>be</em> <strong>mixed</strong></p>',
+            parseMarkdown('This will _be_ __mixed__')
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With h1 header level')]
     public function testWithH1HeaderLevel(): void
     {
-        $this->assertEquals('<h1>This will be an h1</h1>', parseMarkdown('# This will be an h1'));
+        $this->assertEquals(
+            '<h1>This will be an h1</h1>',
+            parseMarkdown('# This will be an h1')
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With h2 header level')]
     public function testWithH2HeaderLevel(): void
     {
-        $this->assertEquals('<h2>This will be an h2</h2>', parseMarkdown('## This will be an h2'));
+        $this->assertEquals(
+            '<h2>This will be an h2</h2>',
+            parseMarkdown('## This will be an h2')
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With h3 header level')]
     public function testWithH3HeaderLevel(): void
     {
-        $this->assertEquals('<h3>This will be an h3</h3>', parseMarkdown('### This will be an h3'));
+        $this->assertEquals(
+            '<h3>This will be an h3</h3>',
+            parseMarkdown('### This will be an h3')
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With h4 header level')]
     public function testWithH4HeaderLevel(): void
     {
-        $this->assertEquals('<h4>This will be an h4</h4>', parseMarkdown('#### This will be an h4'));
+        $this->assertEquals(
+            '<h4>This will be an h4</h4>',
+            parseMarkdown('#### This will be an h4')
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With h5 header level')]
     public function testWithH5HeaderLevel(): void
     {
-        $this->assertEquals('<h5>This will be an h5</h5>', parseMarkdown('##### This will be an h5'));
+        $this->assertEquals(
+            '<h5>This will be an h5</h5>',
+            parseMarkdown('##### This will be an h5')
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With h6 header level')]
     public function testWithH6HeaderLevel(): void
     {
-        $this->assertEquals('<h6>This will be an h6</h6>', parseMarkdown('###### This will be an h6'));
+        $this->assertEquals(
+            '<h6>This will be an h6</h6>',
+            parseMarkdown('###### This will be an h6')
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class MarkdownTest extends TestCase
     #[TestDox('H7 header level is a paragraph')]
     public function testH7HeaderLevelIsAParagraph(): void
     {
-        $this->assertEquals('<p>####### This will not be an h7</p>', parseMarkdown('####### This will not be an h7'));
+        $this->assertEquals(
+            '<p>####### This will not be an h7</p>',
+            parseMarkdown('####### This will not be an h7')
+        );
     }
 
     /**
@@ -117,8 +150,10 @@ class MarkdownTest extends TestCase
     #[TestDox('Unordered lists')]
     public function testUnorderedLists(): void
     {
-        $this->assertEquals('<ul><li>Item 1</li><li>Item 2</li></ul>', parseMarkdown('* Item 1
-* Item 2'));
+        $this->assertEquals(
+            '<ul><li>Item 1</li><li>Item 2</li></ul>',
+            parseMarkdown("* Item 1\n* Item 2")
+        );
     }
 
     /**
@@ -127,9 +162,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With a little bit of everything')]
     public function testWithALittleBitOfEverything(): void
     {
-        $this->assertEquals('<h1>Header!</h1><ul><li><strong>Bold Item</strong></li><li><em>Italic Item</em></li></ul>', parseMarkdown('# Header!
-* __Bold Item__
-* _Italic Item_'));
+        $this->assertEquals(
+            '<h1>Header!</h1><ul><li><strong>Bold Item</strong></li><li><em>Italic Item</em></li></ul>',
+            parseMarkdown("# Header!\n* __Bold Item__\n* _Italic Item_")
+        );
     }
 
     /**
@@ -138,7 +174,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With markdown symbols in the header text that should not be interpreted')]
     public function testWithMarkdownSymbolsInTheHeaderTextThatShouldNotBeInterpreted(): void
     {
-        $this->assertEquals('<h1>This is a header with # and * in the text</h1>', parseMarkdown('# This is a header with # and * in the text'));
+        $this->assertEquals(
+            '<h1>This is a header with # and * in the text</h1>',
+            parseMarkdown('# This is a header with # and * in the text')
+        );
     }
 
     /**
@@ -147,8 +186,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With markdown symbols in the list item text that should not be interpreted')]
     public function testWithMarkdownSymbolsInTheListItemTextThatShouldNotBeInterpreted(): void
     {
-        $this->assertEquals('<ul><li>Item 1 with a # in the text</li><li>Item 2 with * in the text</li></ul>', parseMarkdown('* Item 1 with a # in the text
-* Item 2 with * in the text'));
+        $this->assertEquals(
+            '<ul><li>Item 1 with a # in the text</li><li>Item 2 with * in the text</li></ul>',
+            parseMarkdown("* Item 1 with a # in the text\n* Item 2 with * in the text")
+        );
     }
 
     /**
@@ -157,7 +198,10 @@ class MarkdownTest extends TestCase
     #[TestDox('With markdown symbols in the paragraph text that should not be interpreted')]
     public function testWithMarkdownSymbolsInTheParagraphTextThatShouldNotBeInterpreted(): void
     {
-        $this->assertEquals('<p>This is a paragraph with # and * in the text</p>', parseMarkdown('This is a paragraph with # and * in the text'));
+        $this->assertEquals(
+            '<p>This is a paragraph with # and * in the text</p>',
+            parseMarkdown('This is a paragraph with # and * in the text')
+        );
     }
 
     /**
@@ -166,9 +210,9 @@ class MarkdownTest extends TestCase
     #[TestDox('Unordered lists close properly with preceding and following lines')]
     public function testUnorderedListsCloseProperlyWithPrecedingAndFollowingLines(): void
     {
-        $this->assertEquals('<h1>Start a list</h1><ul><li>Item 1</li><li>Item 2</li></ul><p>End a list</p>', parseMarkdown('# Start a list
-* Item 1
-* Item 2
-End a list'));
+        $this->assertEquals(
+            '<h1>Start a list</h1><ul><li>Item 1</li><li>Item 2</li></ul><p>End a list</p>',
+            parseMarkdown("# Start a list\n* Item 1\n* Item 2\nEnd a list")
+        );
     }
 }

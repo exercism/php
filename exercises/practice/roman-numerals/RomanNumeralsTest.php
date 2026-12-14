@@ -18,7 +18,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('1 is I')]
     public function test1IsI(): void
     {
-        $this->assertSame('I', toRoman(1));
+        $this->assertSame(
+            'I',
+            toRoman(1)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('2 is II')]
     public function test2IsII(): void
     {
-        $this->assertSame('II', toRoman(2));
+        $this->assertSame(
+            'II',
+            toRoman(2)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('3 is III')]
     public function test3IsIII(): void
     {
-        $this->assertSame('III', toRoman(3));
+        $this->assertSame(
+            'III',
+            toRoman(3)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('4 is IV')]
     public function test4IsIV(): void
     {
-        $this->assertSame('IV', toRoman(4));
+        $this->assertSame(
+            'IV',
+            toRoman(4)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('5 is V')]
     public function test5IsV(): void
     {
-        $this->assertSame('V', toRoman(5));
+        $this->assertSame(
+            'V',
+            toRoman(5)
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('6 is VI')]
     public function test6IsVI(): void
     {
-        $this->assertSame('VI', toRoman(6));
+        $this->assertSame(
+            'VI',
+            toRoman(6)
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('9 is IX')]
     public function test9IsIX(): void
     {
-        $this->assertSame('IX', toRoman(9));
+        $this->assertSame(
+            'IX',
+            toRoman(9)
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('16 is XVI')]
     public function test16IsXVI(): void
     {
-        $this->assertSame('XVI', toRoman(16));
+        $this->assertSame(
+            'XVI',
+            toRoman(16)
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('27 is XXVII')]
     public function test27IsXXVII(): void
     {
-        $this->assertSame('XXVII', toRoman(27));
+        $this->assertSame(
+            'XXVII',
+            toRoman(27)
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('48 is XLVIII')]
     public function test48IsXLVIII(): void
     {
-        $this->assertSame('XLVIII', toRoman(48));
+        $this->assertSame(
+            'XLVIII',
+            toRoman(48)
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('49 is XLIX')]
     public function test49IsXLIX(): void
     {
-        $this->assertSame('XLIX', toRoman(49));
+        $this->assertSame(
+            'XLIX',
+            toRoman(49)
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('59 is LIX')]
     public function test59IsLIX(): void
     {
-        $this->assertSame('LIX', toRoman(59));
+        $this->assertSame(
+            'LIX',
+            toRoman(59)
+        );
     }
 
     /**
@@ -126,7 +162,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('66 is LXVI')]
     public function test66IsLXVI(): void
     {
-        $this->assertSame('LXVI', toRoman(66));
+        $this->assertSame(
+            'LXVI',
+            toRoman(66)
+        );
     }
 
     /**
@@ -135,7 +174,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('93 is XCIII')]
     public function test93IsXCIII(): void
     {
-        $this->assertSame('XCIII', toRoman(93));
+        $this->assertSame(
+            'XCIII',
+            toRoman(93)
+        );
     }
 
     /**
@@ -144,7 +186,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('141 is CXLI')]
     public function test141IsCXLI(): void
     {
-        $this->assertSame('CXLI', toRoman(141));
+        $this->assertSame(
+            'CXLI',
+            toRoman(141)
+        );
     }
 
     /**
@@ -153,7 +198,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('163 is CLXIII')]
     public function test163IsCLXIII(): void
     {
-        $this->assertSame('CLXIII', toRoman(163));
+        $this->assertSame(
+            'CLXIII',
+            toRoman(163)
+        );
     }
 
     /**
@@ -162,7 +210,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('166 is CLXVI')]
     public function test166IsCLXVI(): void
     {
-        $this->assertSame('CLXVI', toRoman(166));
+        $this->assertSame(
+            'CLXVI',
+            toRoman(166)
+        );
     }
 
     /**
@@ -171,7 +222,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('402 is CDII')]
     public function test402IsCDII(): void
     {
-        $this->assertSame('CDII', toRoman(402));
+        $this->assertSame(
+            'CDII',
+            toRoman(402)
+        );
     }
 
     /**
@@ -180,7 +234,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('575 is DLXXV')]
     public function test575IsDLXXV(): void
     {
-        $this->assertSame('DLXXV', toRoman(575));
+        $this->assertSame(
+            'DLXXV',
+            toRoman(575)
+        );
     }
 
     /**
@@ -189,7 +246,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('666 is DCLXVI')]
     public function test666IsDCLXVI(): void
     {
-        $this->assertSame('DCLXVI', toRoman(666));
+        $this->assertSame(
+            'DCLXVI',
+            toRoman(666)
+        );
     }
 
     /**
@@ -198,7 +258,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('911 is CMXI')]
     public function test911IsCMXI(): void
     {
-        $this->assertSame('CMXI', toRoman(911));
+        $this->assertSame(
+            'CMXI',
+            toRoman(911)
+        );
     }
 
     /**
@@ -207,7 +270,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('1024 is MXXIV')]
     public function test1024IsMXXIV(): void
     {
-        $this->assertSame('MXXIV', toRoman(1024));
+        $this->assertSame(
+            'MXXIV',
+            toRoman(1024)
+        );
     }
 
     /**
@@ -216,7 +282,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('1666 is MDCLXVI')]
     public function test1666IsMDCLXVI(): void
     {
-        $this->assertSame('MDCLXVI', toRoman(1666));
+        $this->assertSame(
+            'MDCLXVI',
+            toRoman(1666)
+        );
     }
 
     /**
@@ -225,7 +294,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('3000 is MMM')]
     public function test3000IsMMM(): void
     {
-        $this->assertSame('MMM', toRoman(3000));
+        $this->assertSame(
+            'MMM',
+            toRoman(3000)
+        );
     }
 
     /**
@@ -234,7 +306,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('3001 is MMMI')]
     public function test3001IsMMMI(): void
     {
-        $this->assertSame('MMMI', toRoman(3001));
+        $this->assertSame(
+            'MMMI',
+            toRoman(3001)
+        );
     }
 
     /**
@@ -243,7 +318,10 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('3888 is MMMDCCCLXXXVIII')]
     public function test3888IsMMMDCCCLXXXVIII(): void
     {
-        $this->assertSame('MMMDCCCLXXXVIII', toRoman(3888));
+        $this->assertSame(
+            'MMMDCCCLXXXVIII',
+            toRoman(3888)
+        );
     }
 
     /**
@@ -252,6 +330,9 @@ class RomanNumeralsTest extends TestCase
     #[TestDox('3999 is MMMCMXCIX')]
     public function test3999IsMMMCMXCIX(): void
     {
-        $this->assertSame('MMMCMXCIX', toRoman(3999));
+        $this->assertSame(
+            'MMMCMXCIX',
+            toRoman(3999)
+        );
     }
 }

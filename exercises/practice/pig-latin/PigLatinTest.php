@@ -18,7 +18,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Ay is added to words that start with vowels -> Word beginning with a')]
     public function testWordBeginningWithA(): void
     {
-        $this->assertEquals('appleay', translate('apple'));
+        $this->assertEquals(
+            'appleay',
+            translate('apple')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Ay is added to words that start with vowels -> Word beginning with e')]
     public function testWordBeginningWithE(): void
     {
-        $this->assertEquals('earay', translate('ear'));
+        $this->assertEquals(
+            'earay',
+            translate('ear')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Ay is added to words that start with vowels -> Word beginning with i')]
     public function testWordBeginningWithI(): void
     {
-        $this->assertEquals('iglooay', translate('igloo'));
+        $this->assertEquals(
+            'iglooay',
+            translate('igloo')
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Ay is added to words that start with vowels -> Word beginning with o')]
     public function testWordBeginningWithO(): void
     {
-        $this->assertEquals('objectay', translate('object'));
+        $this->assertEquals(
+            'objectay',
+            translate('object')
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Ay is added to words that start with vowels -> Word beginning with u')]
     public function testWordBeginningWithU(): void
     {
-        $this->assertEquals('underay', translate('under'));
+        $this->assertEquals(
+            'underay',
+            translate('under')
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Ay is added to words that start with vowels -> Word beginning with a vowel and followed by a qu')]
     public function testWordBeginningWithAVowelAndFollowedByAQu(): void
     {
-        $this->assertEquals('equalay', translate('equal'));
+        $this->assertEquals(
+            'equalay',
+            translate('equal')
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class PigLatinTest extends TestCase
     #[TestDox('First letter and ay are moved to the end of words that start with consonants -> Word beginning with p')]
     public function testWordBeginningWithP(): void
     {
-        $this->assertEquals('igpay', translate('pig'));
+        $this->assertEquals(
+            'igpay',
+            translate('pig')
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class PigLatinTest extends TestCase
     #[TestDox('First letter and ay are moved to the end of words that start with consonants -> Word beginning with k')]
     public function testWordBeginningWithK(): void
     {
-        $this->assertEquals('oalakay', translate('koala'));
+        $this->assertEquals(
+            'oalakay',
+            translate('koala')
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class PigLatinTest extends TestCase
     #[TestDox('First letter and ay are moved to the end of words that start with consonants -> Word beginning with x')]
     public function testWordBeginningWithX(): void
     {
-        $this->assertEquals('enonxay', translate('xenon'));
+        $this->assertEquals(
+            'enonxay',
+            translate('xenon')
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class PigLatinTest extends TestCase
     #[TestDox('First letter and ay are moved to the end of words that start with consonants -> Word beginning with q without a following u')]
     public function testWordBeginningWithQWithoutAFollowingU(): void
     {
-        $this->assertEquals('atqay', translate('qat'));
+        $this->assertEquals(
+            'atqay',
+            translate('qat')
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class PigLatinTest extends TestCase
     #[TestDox('First letter and ay are moved to the end of words that start with consonants -> Word beginning with consonant and vowel containing qu')]
     public function testWordBeginningWithConsonantAndVowelContainingQu(): void
     {
-        $this->assertEquals('iquidlay', translate('liquid'));
+        $this->assertEquals(
+            'iquidlay',
+            translate('liquid')
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single consonant -> Word beginning with ch')]
     public function testWordBeginningWithCh(): void
     {
-        $this->assertEquals('airchay', translate('chair'));
+        $this->assertEquals(
+            'airchay',
+            translate('chair')
+        );
     }
 
     /**
@@ -126,7 +162,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single consonant -> Word beginning with qu')]
     public function testWordBeginningWithQu(): void
     {
-        $this->assertEquals('eenquay', translate('queen'));
+        $this->assertEquals(
+            'eenquay',
+            translate('queen')
+        );
     }
 
     /**
@@ -135,7 +174,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single consonant -> Word beginning with qu and a preceding consonant')]
     public function testWordBeginningWithQuAndAPrecedingConsonant(): void
     {
-        $this->assertEquals('aresquay', translate('square'));
+        $this->assertEquals(
+            'aresquay',
+            translate('square')
+        );
     }
 
     /**
@@ -144,7 +186,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single consonant -> Word beginning with th')]
     public function testWordBeginningWithTh(): void
     {
-        $this->assertEquals('erapythay', translate('therapy'));
+        $this->assertEquals(
+            'erapythay',
+            translate('therapy')
+        );
     }
 
     /**
@@ -153,7 +198,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single consonant -> Word beginning with thr')]
     public function testWordBeginningWithThr(): void
     {
-        $this->assertEquals('ushthray', translate('thrush'));
+        $this->assertEquals(
+            'ushthray',
+            translate('thrush')
+        );
     }
 
     /**
@@ -162,7 +210,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single consonant -> Word beginning with sch')]
     public function testWordBeginningWithSch(): void
     {
-        $this->assertEquals('oolschay', translate('school'));
+        $this->assertEquals(
+            'oolschay',
+            translate('school')
+        );
     }
 
     /**
@@ -171,7 +222,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single vowel -> Word beginning with yt')]
     public function testWordBeginningWithYt(): void
     {
-        $this->assertEquals('yttriaay', translate('yttria'));
+        $this->assertEquals(
+            'yttriaay',
+            translate('yttria')
+        );
     }
 
     /**
@@ -180,7 +234,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Some letter clusters are treated like a single vowel -> Word beginning with xr')]
     public function testWordBeginningWithXr(): void
     {
-        $this->assertEquals('xrayay', translate('xray'));
+        $this->assertEquals(
+            'xrayay',
+            translate('xray')
+        );
     }
 
     /**
@@ -189,7 +246,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Position of y in a word determines if it is a consonant or a vowel -> Y is treated like a consonant at the beginning of a word')]
     public function testYIsTreatedLikeAConsonantAtTheBeginningOfAWord(): void
     {
-        $this->assertEquals('ellowyay', translate('yellow'));
+        $this->assertEquals(
+            'ellowyay',
+            translate('yellow')
+        );
     }
 
     /**
@@ -198,7 +258,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Position of y in a word determines if it is a consonant or a vowel -> Y is treated like a vowel at the end of a consonant cluster')]
     public function testYIsTreatedLikeAVowelAtTheEndOfAConsonantCluster(): void
     {
-        $this->assertEquals('ythmrhay', translate('rhythm'));
+        $this->assertEquals(
+            'ythmrhay',
+            translate('rhythm')
+        );
     }
 
     /**
@@ -207,7 +270,10 @@ class PigLatinTest extends TestCase
     #[TestDox('Position of y in a word determines if it is a consonant or a vowel -> Y as second letter in two letter word')]
     public function testYAsSecondLetterInTwoLetterWord(): void
     {
-        $this->assertEquals('ymay', translate('my'));
+        $this->assertEquals(
+            'ymay',
+            translate('my')
+        );
     }
 
     /**
@@ -216,6 +282,9 @@ class PigLatinTest extends TestCase
     #[TestDox('Phrases are translated -> A whole phrase')]
     public function testAWholePhrase(): void
     {
-        $this->assertEquals('ywhay oday idssquay enjoyay xraysay', translate('why do squids enjoy xrays'));
+        $this->assertEquals(
+            'ywhay oday idssquay enjoyay xraysay',
+            translate('why do squids enjoy xrays')
+        );
     }
 }
