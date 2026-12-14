@@ -25,7 +25,7 @@ class PrimeFactorsTest extends TestCase
      * uuid: 17e30670-b105-4305-af53-ddde182cb6ad
      */
     #[TestDox('Prime number')]
-    public function testOneFactor(): void
+    public function testPrimeNumber(): void
     {
         $this->assertSame([2], factors(2));
     }
@@ -90,7 +90,7 @@ class PrimeFactorsTest extends TestCase
     #[TestDox('Product of first and second prime')]
     public function testProductOfFirstAndSecondPrime(): void
     {
-        $this->assertEquals([2, 3], factors(6));
+        $this->assertSame([2, 3], factors(6));
     }
 
     /**
@@ -99,7 +99,7 @@ class PrimeFactorsTest extends TestCase
     #[TestDox('Product of primes and non-primes')]
     public function testProductOfPrimesAndNonPrimes(): void
     {
-        $this->assertEquals([2, 2, 3], factors(12));
+        $this->assertSame([2, 2, 3], factors(12));
     }
 
     /**
@@ -108,7 +108,7 @@ class PrimeFactorsTest extends TestCase
     #[TestDox('Product of primes')]
     public function testProductOfPrimes(): void
     {
-        $this->assertEquals([5, 17, 23, 461], factors(901255));
+        $this->assertSame([5, 17, 23, 461], factors(901255));
     }
 
     /**
@@ -117,6 +117,6 @@ class PrimeFactorsTest extends TestCase
     #[TestDox('Factors include a large prime')]
     public function testFactorsIncludeALargePrime(): void
     {
-        $this->assertEquals([11, 9539, 894119], factors(93819012551));
+        $this->assertSame([11, 9539, 894119], factors(93819012551));
     }
 }

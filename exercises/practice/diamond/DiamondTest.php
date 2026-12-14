@@ -15,10 +15,15 @@ class DiamondTest extends TestCase
     /**
      * uuid: 202fb4cc-6a38-4883-9193-a29d5cb92076
      */
-    #[TestDox("Degenerate case with a single 'A' row")]
+    #[TestDox('Degenerate case with a single \'A\' row')]
     public function testDegenerateCaseWithASingleARow(): void
     {
-        $this->assertEquals(["A"], diamond("A"));
+        $this->assertEquals(
+            [
+                'A',
+            ],
+            diamond('A')
+        );
     }
 
     /**
@@ -29,11 +34,11 @@ class DiamondTest extends TestCase
     {
         $this->assertEquals(
             [
-                " A ",
-                "B B",
-                " A ",
+                ' A ',
+                'B B',
+                ' A ',
             ],
-            diamond("B")
+            diamond('B')
         );
     }
 
@@ -45,13 +50,13 @@ class DiamondTest extends TestCase
     {
         $this->assertEquals(
             [
-                "  A  ",
-                " B B ",
-                "C   C",
-                " B B ",
-                "  A  ",
+                '  A  ',
+                ' B B ',
+                'C   C',
+                ' B B ',
+                '  A  ',
             ],
-            diamond("C")
+            diamond('C')
         );
     }
 
@@ -63,15 +68,15 @@ class DiamondTest extends TestCase
     {
         $this->assertEquals(
             [
-                "   A   ",
-                "  B B  ",
-                " C   C ",
-                "D     D",
-                " C   C ",
-                "  B B  ",
-                "   A   ",
+                '   A   ',
+                '  B B  ',
+                ' C   C ',
+                'D     D',
+                ' C   C ',
+                '  B B  ',
+                '   A   ',
             ],
-            diamond("D")
+            diamond('D')
         );
     }
 
@@ -83,59 +88,59 @@ class DiamondTest extends TestCase
     {
         $this->assertEquals(
             [
-                "                         A                         ",
-                "                        B B                        ",
-                "                       C   C                       ",
-                "                      D     D                      ",
-                "                     E       E                     ",
-                "                    F         F                    ",
-                "                   G           G                   ",
-                "                  H             H                  ",
-                "                 I               I                 ",
-                "                J                 J                ",
-                "               K                   K               ",
-                "              L                     L              ",
-                "             M                       M             ",
-                "            N                         N            ",
-                "           O                           O           ",
-                "          P                             P          ",
-                "         Q                               Q         ",
-                "        R                                 R        ",
-                "       S                                   S       ",
-                "      T                                     T      ",
-                "     U                                       U     ",
-                "    V                                         V    ",
-                "   W                                           W   ",
-                "  X                                             X  ",
-                " Y                                               Y ",
-                "Z                                                 Z",
-                " Y                                               Y ",
-                "  X                                             X  ",
-                "   W                                           W   ",
-                "    V                                         V    ",
-                "     U                                       U     ",
-                "      T                                     T      ",
-                "       S                                   S       ",
-                "        R                                 R        ",
-                "         Q                               Q         ",
-                "          P                             P          ",
-                "           O                           O           ",
-                "            N                         N            ",
-                "             M                       M             ",
-                "              L                     L              ",
-                "               K                   K               ",
-                "                J                 J                ",
-                "                 I               I                 ",
-                "                  H             H                  ",
-                "                   G           G                   ",
-                "                    F         F                    ",
-                "                     E       E                     ",
-                "                      D     D                      ",
-                "                       C   C                       ",
-                "                        B B                        ",
-                "                         A                         ",
+                '                         A                         ',
+                '                        B B                        ',
+                '                       C   C                       ',
+                '                      D     D                      ',
+                '                     E       E                     ',
+                '                    F         F                    ',
+                '                   G           G                   ',
+                '                  H             H                  ',
+                '                 I               I                 ',
+                '                J                 J                ',
+                '               K                   K               ',
+                '              L                     L              ',
+                '             M                       M             ',
+                '            N                         N            ',
+                '           O                           O           ',
+                '          P                             P          ',
+                '         Q                               Q         ',
+                '        R                                 R        ',
+                '       S                                   S       ',
+                '      T                                     T      ',
+                '     U                                       U     ',
+                '    V                                         V    ',
+                '   W                                           W   ',
+                '  X                                             X  ',
+                ' Y                                               Y ',
+                'Z                                                 Z',
+                ' Y                                               Y ',
+                '  X                                             X  ',
+                '   W                                           W   ',
+                '    V                                         V    ',
+                '     U                                       U     ',
+                '      T                                     T      ',
+                '       S                                   S       ',
+                '        R                                 R        ',
+                '         Q                               Q         ',
+                '          P                             P          ',
+                '           O                           O           ',
+                '            N                         N            ',
+                '             M                       M             ',
+                '              L                     L              ',
+                '               K                   K               ',
+                '                J                 J                ',
+                '                 I               I                 ',
+                '                  H             H                  ',
+                '                   G           G                   ',
+                '                    F         F                    ',
+                '                     E       E                     ',
+                '                      D     D                      ',
+                '                       C   C                       ',
+                '                        B B                        ',
+                '                         A                         ',
             ],
-            diamond("Z")
+            diamond('Z')
         );
     }
 }
