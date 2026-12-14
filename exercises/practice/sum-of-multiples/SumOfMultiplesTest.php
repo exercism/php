@@ -33,7 +33,7 @@ class SumOfMultiplesTest extends TestCase
     /**
      * uuid: e644e070-040e-4ae0-9910-93c69fc3f7ce
      */
-      #[TestDox('More than one multiple within limit')]
+    #[TestDox('More than one multiple within limit')]
     public function testMoreThanOneMultipleWithinLimit(): void
     {
         $this->assertEquals(9, sumOfMultiples(7, [3]));
