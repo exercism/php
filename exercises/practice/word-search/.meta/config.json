@@ -4,9 +4,9 @@
   ],
   "files": {
     "solution": [
+      "WordSearch.php",
       "Location.php",
-      "Result.php",
-      "WordSearch.php"
+      "Result.php"
     ],
     "test": [
       "WordSearchTest.php"
