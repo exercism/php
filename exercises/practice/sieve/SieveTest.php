@@ -18,7 +18,10 @@ class SieveTest extends TestCase
     #[TestDox('No primes under two')]
     public function testNoPrimesUnderTwo(): void
     {
-        $this->assertEquals([], sieve(1));
+        $this->assertEquals(
+            [],
+            sieve(1)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class SieveTest extends TestCase
     #[TestDox('Find first prime')]
     public function testFindFirstPrime(): void
     {
-        $this->assertEquals([2], sieve(2));
+        $this->assertEquals(
+            [2],
+            sieve(2)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class SieveTest extends TestCase
     #[TestDox('Find primes up to 10')]
     public function testFindPrimesUpTo10(): void
     {
-        $this->assertEquals([2, 3, 5, 7], sieve(10));
+        $this->assertEquals(
+            [2, 3, 5, 7],
+            sieve(10)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class SieveTest extends TestCase
     #[TestDox('Limit is prime')]
     public function testLimitIsPrime(): void
     {
-        $this->assertEquals([2, 3, 5, 7, 11, 13], sieve(13));
+        $this->assertEquals(
+            [2, 3, 5, 7, 11, 13],
+            sieve(13)
+        );
     }
 
     /**
