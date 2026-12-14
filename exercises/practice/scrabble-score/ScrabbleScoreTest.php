@@ -21,7 +21,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Lowercase letter')]
     public function testLowercaseLetter(): void
     {
-        $this->assertEquals(1, score('a'));
+        $this->assertEquals(
+            1,
+            score('a')
+        );
     }
 
     /**
@@ -30,7 +33,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Uppercase letter')]
     public function testUppercaseLetter(): void
     {
-        $this->assertEquals(1, score('A'));
+        $this->assertEquals(
+            1,
+            score('A')
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Valuable letter')]
     public function testValuableLetter(): void
     {
-        $this->assertEquals(4, score('f'));
+        $this->assertEquals(
+            4,
+            score('f')
+        );
     }
 
     /**
@@ -48,7 +57,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Short word')]
     public function testShortWord(): void
     {
-        $this->assertEquals(2, score('at'));
+        $this->assertEquals(
+            2,
+            score('at')
+        );
     }
 
     /**
@@ -57,7 +69,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Short, valuable word')]
     public function testShortValuableWord(): void
     {
-        $this->assertEquals(12, score('zoo'));
+        $this->assertEquals(
+            12,
+            score('zoo')
+        );
     }
 
     /**
@@ -66,7 +81,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Medium word')]
     public function testMediumWord(): void
     {
-        $this->assertEquals(6, score('street'));
+        $this->assertEquals(
+            6,
+            score('street')
+        );
     }
 
     /**
@@ -75,7 +93,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Medium, valuable word')]
     public function testMediumValuableWord(): void
     {
-        $this->assertEquals(22, score('quirky'));
+        $this->assertEquals(
+            22,
+            score('quirky')
+        );
     }
 
     /**
@@ -84,7 +105,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Long, mixed-case word')]
     public function testLongMixedCaseWord(): void
     {
-        $this->assertEquals(41, score('OxyphenButazone'));
+        $this->assertEquals(
+            41,
+            score('OxyphenButazone')
+        );
     }
 
     /**
@@ -93,7 +117,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('English-like word')]
     public function testEnglishLikeWord(): void
     {
-        $this->assertEquals(8, score('pinata'));
+        $this->assertEquals(
+            8,
+            score('pinata')
+        );
     }
 
     /**
@@ -102,7 +129,10 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Empty input')]
     public function testEmptyInput(): void
     {
-        $this->assertEquals(0, score(''));
+        $this->assertEquals(
+            0,
+            score('')
+        );
     }
 
     /**
@@ -111,6 +141,9 @@ class ScrabbleScoreTest extends TestCase
     #[TestDox('Entire alphabet available')]
     public function testEntireAlphabetAvailable(): void
     {
-        $this->assertEquals(87, score('abcdefghijklmnopqrstuvwxyz'));
+        $this->assertEquals(
+            87,
+            score('abcdefghijklmnopqrstuvwxyz')
+        );
     }
 }

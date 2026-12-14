@@ -18,7 +18,10 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Zero rows')]
     public function testZeroRows(): void
     {
-        $this->assertSame([], pascalsTriangleRows(0));
+        $this->assertSame(
+            [],
+            pascalsTriangleRows(0)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Single row')]
     public function testSingleRow(): void
     {
-        $this->assertSame([[1]], pascalsTriangleRows(1));
+        $this->assertSame(
+            [[1]],
+            pascalsTriangleRows(1)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Two rows')]
     public function testTwoRows(): void
     {
-        $this->assertSame([[1], [1, 1]], pascalsTriangleRows(2));
+        $this->assertSame(
+            [[1], [1, 1]],
+            pascalsTriangleRows(2)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Three rows')]
     public function testThreeRows(): void
     {
-        $this->assertSame([[1], [1, 1], [1, 2, 1]], pascalsTriangleRows(3));
+        $this->assertSame(
+            [[1], [1, 1], [1, 2, 1]],
+            pascalsTriangleRows(3)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Four rows')]
     public function testFourRows(): void
     {
-        $this->assertSame([[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]], pascalsTriangleRows(4));
+        $this->assertSame(
+            [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1]],
+            pascalsTriangleRows(4)
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Five rows')]
     public function testFiveRows(): void
     {
-        $this->assertSame([[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]], pascalsTriangleRows(5));
+        $this->assertSame(
+            [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]],
+            pascalsTriangleRows(5)
+        );
     }
 
     /**
@@ -72,7 +90,17 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Six rows')]
     public function testSixRows(): void
     {
-        $this->assertSame([[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1]], pascalsTriangleRows(6));
+        $this->assertSame(
+            [
+                [1],
+                [1, 1],
+                [1, 2, 1],
+                [1, 3, 3, 1],
+                [1, 4, 6, 4, 1],
+                [1, 5, 10, 10, 5, 1],
+            ],
+            pascalsTriangleRows(6)
+        );
     }
 
     /**
@@ -81,6 +109,20 @@ class PascalsTriangleTest extends TestCase
     #[TestDox('Ten rows')]
     public function testTenRows(): void
     {
-        $this->assertSame([[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1], [1, 6, 15, 20, 15, 6, 1], [1, 7, 21, 35, 35, 21, 7, 1], [1, 8, 28, 56, 70, 56, 28, 8, 1], [1, 9, 36, 84, 126, 126, 84, 36, 9, 1]], pascalsTriangleRows(10));
+        $this->assertSame(
+            [
+                [1],
+                [1, 1],
+                [1, 2, 1],
+                [1, 3, 3, 1],
+                [1, 4, 6, 4, 1],
+                [1, 5, 10, 10, 5, 1],
+                [1, 6, 15, 20, 15, 6, 1],
+                [1, 7, 21, 35, 35, 21, 7, 1],
+                [1, 8, 28, 56, 70, 56, 28, 8, 1],
+                [1, 9, 36, 84, 126, 126, 84, 36, 9, 1],
+            ],
+            pascalsTriangleRows(10)
+        );
     }
 }
