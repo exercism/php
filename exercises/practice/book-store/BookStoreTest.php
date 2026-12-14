@@ -25,7 +25,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Only a single book')]
     public function testOnlyASingleBook(): void
     {
-        $this->assertEquals(800, total([1]));
+        $this->assertEquals(
+            800,
+            total([1])
+        );
     }
 
     /**
@@ -34,7 +37,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Two of the same book')]
     public function testTwoOfTheSameBook(): void
     {
-        $this->assertEquals(1600, total([2, 2]));
+        $this->assertEquals(
+            1600,
+            total([2, 2])
+        );
     }
 
     /**
@@ -43,7 +49,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Empty basket')]
     public function testEmptyBasket(): void
     {
-        $this->assertEquals(0, total([]));
+        $this->assertEquals(
+            0,
+            total([])
+        );
     }
 
     /**
@@ -52,7 +61,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Two different books')]
     public function testTwoDifferentBooks(): void
     {
-        $this->assertEquals(1520, total([1, 2]));
+        $this->assertEquals(
+            1520,
+            total([1, 2])
+        );
     }
 
     /**
@@ -61,7 +73,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Three different books')]
     public function testThreeDifferentBooks(): void
     {
-        $this->assertEquals(2160, total([1, 2, 3]));
+        $this->assertEquals(
+            2160,
+            total([1, 2, 3])
+        );
     }
 
     /**
@@ -70,7 +85,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Four different books')]
     public function testFourDifferentBooks(): void
     {
-        $this->assertEquals(2560, total([1, 2, 3, 4]));
+        $this->assertEquals(
+            2560,
+            total([1, 2, 3, 4])
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Five different books')]
     public function testFiveDifferentBooks(): void
     {
-        $this->assertEquals(3000, total([1, 2, 3, 4, 5]));
+        $this->assertEquals(
+            3000,
+            total([1, 2, 3, 4, 5])
+        );
     }
 
     /**
@@ -88,7 +109,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Two groups of four is cheaper than group of five plus group of three')]
     public function testTwoGroupsOfFourIsCheaperThanGroupOfFivePlusGroupOfThree(): void
     {
-        $this->assertEquals(5120, total([1, 1, 2, 2, 3, 3, 4, 5]));
+        $this->assertEquals(
+            5120,
+            total([1, 1, 2, 2, 3, 3, 4, 5])
+        );
     }
 
     /**
@@ -97,7 +121,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Two groups of four is cheaper than groups of five and three')]
     public function testTwoGroupsOfFourIsCheaperThanGroupsOfFiveAndThree(): void
     {
-        $this->assertEquals(5120, total([1, 1, 2, 3, 4, 4, 5, 5]));
+        $this->assertEquals(
+            5120,
+            total([1, 1, 2, 3, 4, 4, 5, 5])
+        );
     }
 
     /**
@@ -106,7 +133,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Group of four plus group of two is cheaper than two groups of three')]
     public function testGroupOfFourPlusGroupOfTwoIsCheaperThanTwoGroupsOfThree(): void
     {
-        $this->assertEquals(4080, total([1, 1, 2, 2, 3, 4]));
+        $this->assertEquals(
+            4080,
+            total([1, 1, 2, 2, 3, 4])
+        );
     }
 
     /**
@@ -115,7 +145,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Two each of first four books and one copy each of rest')]
     public function testTwoEachOfFirstFourBooksAndOneCopyEachOfRest(): void
     {
-        $this->assertEquals(5560, total([1, 1, 2, 2, 3, 3, 4, 4, 5]));
+        $this->assertEquals(
+            5560,
+            total([1, 1, 2, 2, 3, 3, 4, 4, 5])
+        );
     }
 
     /**
@@ -124,7 +157,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Two copies of each book')]
     public function testTwoCopiesOfEachBook(): void
     {
-        $this->assertEquals(6000, total([1, 1, 2, 2, 3, 3, 4, 4, 5, 5]));
+        $this->assertEquals(
+            6000,
+            total([1, 1, 2, 2, 3, 3, 4, 4, 5, 5])
+        );
     }
 
     /**
@@ -133,7 +169,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Three copies of first book and two each of remaining')]
     public function testThreeCopiesOfFirstBookAndTwoEachOfRemaining(): void
     {
-        $this->assertEquals(6800, total([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1]));
+        $this->assertEquals(
+            6800,
+            total([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1])
+        );
     }
 
     /**
@@ -142,7 +181,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Three each of first two books and two each of remaining books')]
     public function testThreeEachOfFirstTwoBooksAndTwoEachOfRemainingBooks(): void
     {
-        $this->assertEquals(7520, total([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1, 2]));
+        $this->assertEquals(
+            7520,
+            total([1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 1, 2])
+        );
     }
 
     /**
@@ -151,7 +193,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Four groups of four are cheaper than two groups each of five and three')]
     public function testFourGroupsOfFourAreCheaperThanTwoGroupsEachOfFiveAndThree(): void
     {
-        $this->assertEquals(10240, total([1, 1, 2, 2, 3, 3, 4, 5, 1, 1, 2, 2, 3, 3, 4, 5]));
+        $this->assertEquals(
+            10240,
+            total([1, 1, 2, 2, 3, 3, 4, 5, 1, 1, 2, 2, 3, 3, 4, 5])
+        );
     }
 
     /**
@@ -160,7 +205,10 @@ class BookStoreTest extends TestCase
     #[TestDox('Check that groups of four are created properly even when there are more groups of three than groups of five')]
     public function testCheckThatGroupsOfFourAreCreatedProperlyEvenWhenThereAreMoreGroupsOfThreeThanGroupsOfFive(): void
     {
-        $this->assertEquals(14560, total([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5]));
+        $this->assertEquals(
+            14560,
+            total([1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5])
+        );
     }
 
     /**
@@ -169,7 +217,10 @@ class BookStoreTest extends TestCase
     #[TestDox('One group of one and four is cheaper than one group of two and three')]
     public function testOneGroupOfOneAndFourIsCheaperThanOneGroupOfTwoAndThree(): void
     {
-        $this->assertEquals(3360, total([1, 1, 2, 3, 4]));
+        $this->assertEquals(
+            3360,
+            total([1, 1, 2, 3, 4])
+        );
     }
 
     /**
@@ -178,6 +229,9 @@ class BookStoreTest extends TestCase
     #[TestDox('One group of one and two plus three groups of four is cheaper than one group of each size')]
     public function testOneGroupOfOneAndTwoPlusThreeGroupsOfFourIsCheaperThanOneGroupOfEachSize(): void
     {
-        $this->assertEquals(10000, total([1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5]));
+        $this->assertEquals(
+            10000,
+            total([1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5])
+        );
     }
 }

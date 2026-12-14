@@ -18,7 +18,10 @@ class DartsTest extends TestCase
     #[TestDox('Missed target')]
     public function testMissedTarget(): void
     {
-        $this->assertEquals(0, score(-9, 9));
+        $this->assertEquals(
+            0,
+            score(-9, 9)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class DartsTest extends TestCase
     #[TestDox('On the outer circle')]
     public function testOnTheOuterCircle(): void
     {
-        $this->assertEquals(1, score(0, 10));
+        $this->assertEquals(
+            1,
+            score(0, 10)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class DartsTest extends TestCase
     #[TestDox('On the middle circle')]
     public function testOnTheMiddleCircle(): void
     {
-        $this->assertEquals(5, score(-5, 0));
+        $this->assertEquals(
+            5,
+            score(-5, 0)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class DartsTest extends TestCase
     #[TestDox('On the inner circle')]
     public function testOnTheInnerCircle(): void
     {
-        $this->assertEquals(10, score(0, -1));
+        $this->assertEquals(
+            10,
+            score(0, -1)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class DartsTest extends TestCase
     #[TestDox('Exactly on center')]
     public function testExactlyOnCenter(): void
     {
-        $this->assertEquals(10, score(0, 0));
+        $this->assertEquals(
+            10,
+            score(0, 0)
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class DartsTest extends TestCase
     #[TestDox('Near the center')]
     public function testNearTheCenter(): void
     {
-        $this->assertEquals(10, score(-0.1, -0.1));
+        $this->assertEquals(
+            10,
+            score(-0.1, -0.1)
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class DartsTest extends TestCase
     #[TestDox('Just within the inner circle')]
     public function testJustWithinTheInnerCircle(): void
     {
-        $this->assertEquals(10, score(0.7, 0.7));
+        $this->assertEquals(
+            10,
+            score(0.7, 0.7)
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class DartsTest extends TestCase
     #[TestDox('Just outside the inner circle')]
     public function testJustOutsideTheInnerCircle(): void
     {
-        $this->assertEquals(5, score(0.8, -0.8));
+        $this->assertEquals(
+            5,
+            score(0.8, -0.8)
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class DartsTest extends TestCase
     #[TestDox('Just within the middle circle')]
     public function testJustWithinTheMiddleCircle(): void
     {
-        $this->assertEquals(5, score(-3.5, 3.5));
+        $this->assertEquals(
+            5,
+            score(-3.5, 3.5)
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class DartsTest extends TestCase
     #[TestDox('Just outside the middle circle')]
     public function testJustOutsideTheMiddleCircle(): void
     {
-        $this->assertEquals(1, score(-3.6, -3.6));
+        $this->assertEquals(
+            1,
+            score(-3.6, -3.6)
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class DartsTest extends TestCase
     #[TestDox('Just within the outer circle')]
     public function testJustWithinTheOuterCircle(): void
     {
-        $this->assertEquals(1, score(-7.0, 7.0));
+        $this->assertEquals(
+            1,
+            score(-7.0, 7.0)
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ class DartsTest extends TestCase
     #[TestDox('Just outside the outer circle')]
     public function testJustOutsideTheOuterCircle(): void
     {
-        $this->assertEquals(0, score(7.1, -7.1));
+        $this->assertEquals(
+            0,
+            score(7.1, -7.1)
+        );
     }
 
     /**
@@ -126,6 +162,9 @@ class DartsTest extends TestCase
     #[TestDox('Asymmetric position between the inner and middle circles')]
     public function testAsymmetricPositionBetweenTheInnerAndMiddleCircles(): void
     {
-        $this->assertEquals(5, score(0.5, -4));
+        $this->assertEquals(
+            5,
+            score(0.5, -4)
+        );
     }
 }

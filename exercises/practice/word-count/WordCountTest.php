@@ -18,7 +18,10 @@ class WordCountTest extends TestCase
     #[TestDox('Count one word')]
     public function testCountOneWord(): void
     {
-        $this->assertEquals(['word' => 1], wordCount('word'));
+        $this->assertEquals(
+            ['word' => 1],
+            wordCount('word')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class WordCountTest extends TestCase
     #[TestDox('Count one of each word')]
     public function testCountOneOfEachWord(): void
     {
-        $this->assertEquals(['one' => 1, 'of' => 1, 'each' => 1], wordCount('one of each'));
+        $this->assertEquals(
+            ['one' => 1, 'of' => 1, 'each' => 1],
+            wordCount('one of each')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class WordCountTest extends TestCase
     #[TestDox('Multiple occurrences of a word')]
     public function testMultipleOccurrencesOfAWord(): void
     {
-        $this->assertEquals(['one' => 1, 'fish' => 4, 'two' => 1, 'red' => 1, 'blue' => 1], wordCount('one fish two fish red fish blue fish'));
+        $this->assertEquals(
+            ['one' => 1, 'fish' => 4, 'two' => 1, 'red' => 1, 'blue' => 1],
+            wordCount('one fish two fish red fish blue fish')
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class WordCountTest extends TestCase
     #[TestDox('Handles cramped lists')]
     public function testHandlesCrampedLists(): void
     {
-        $this->assertEquals(['one' => 1, 'two' => 1, 'three' => 1], wordCount('one,two,three'));
+        $this->assertEquals(
+            ['one' => 1, 'two' => 1, 'three' => 1],
+            wordCount('one,two,three')
+        );
     }
 
     /**
@@ -54,9 +66,10 @@ class WordCountTest extends TestCase
     #[TestDox('Handles expanded lists')]
     public function testHandlesExpandedLists(): void
     {
-        $this->assertEquals(['one' => 1, 'two' => 1, 'three' => 1], wordCount('one,
-two,
-three'));
+        $this->assertEquals(
+            ['one' => 1, 'two' => 1, 'three' => 1],
+            wordCount("one,\ntwo,\nthree")
+        );
     }
 
     /**
@@ -65,7 +78,16 @@ three'));
     #[TestDox('Ignore punctuation')]
     public function testIgnorePunctuation(): void
     {
-        $this->assertEquals(['car' => 1, 'carpet' => 1, 'as' => 1, 'java' => 1, 'javascript' => 1], wordCount('car: carpet as java: javascript!!&@$%^&'));
+        $this->assertEquals(
+            [
+                'car' => 1,
+                'carpet' => 1,
+                'as' => 1,
+                'java' => 1,
+                'javascript' => 1,
+            ],
+            wordCount('car: carpet as java: javascript!!&@$%^&')
+        );
     }
 
     /**
@@ -74,7 +96,10 @@ three'));
     #[TestDox('Include numbers')]
     public function testIncludeNumbers(): void
     {
-        $this->assertEquals(['testing' => 2, 1 => 1, 2 => 1], wordCount('testing, 1, 2 testing'));
+        $this->assertEquals(
+            ['testing' => 2, 1 => 1, 2 => 1],
+            wordCount('testing, 1, 2 testing')
+        );
     }
 
     /**
@@ -83,7 +108,10 @@ three'));
     #[TestDox('Normalize case')]
     public function testNormalizeCase(): void
     {
-        $this->assertEquals(['go' => 3, 'stop' => 2], wordCount('go Go GO Stop stop'));
+        $this->assertEquals(
+            ['go' => 3, 'stop' => 2],
+            wordCount('go Go GO Stop stop')
+        );
     }
 
     /**
@@ -92,7 +120,19 @@ three'));
     #[TestDox('With apostrophes')]
     public function testWithApostrophes(): void
     {
-        $this->assertEquals(['first' => 1, 'don\'t' => 2, 'laugh' => 1, 'then' => 1, 'cry' => 1, 'you\'re' => 1, 'getting' => 1, 'it' => 1], wordCount('\'First: don\'t laugh. Then: don\'t cry. You\'re getting it.\''));
+        $this->assertEquals(
+            [
+                'first' => 1,
+                'don\'t' => 2,
+                'laugh' => 1,
+                'then' => 1,
+                'cry' => 1,
+                'you\'re' => 1,
+                'getting' => 1,
+                'it' => 1,
+            ],
+            wordCount('\'First: don\'t laugh. Then: don\'t cry. You\'re getting it.\'')
+        );
     }
 
     /**
@@ -101,7 +141,17 @@ three'));
     #[TestDox('With quotations')]
     public function testWithQuotations(): void
     {
-        $this->assertEquals(['joe' => 1, 'can\'t' => 1, 'tell' => 1, 'between' => 1, 'large' => 2, 'and' => 1], wordCount('Joe can\'t tell between \'large\' and large.'));
+        $this->assertEquals(
+            [
+                'joe' => 1,
+                'can\'t' => 1,
+                'tell' => 1,
+                'between' => 1,
+                'large' => 2,
+                'and' => 1,
+            ],
+            wordCount('Joe can\'t tell between \'large\' and large.')
+        );
     }
 
     /**
@@ -110,7 +160,19 @@ three'));
     #[TestDox('Substrings from the beginning')]
     public function testSubstringsFromTheBeginning(): void
     {
-        $this->assertEquals(['joe' => 1, 'can\'t' => 1, 'tell' => 1, 'between' => 1, 'app' => 1, 'apple' => 1, 'and' => 1, 'a' => 1], wordCount('Joe can\'t tell between app, apple and a.'));
+        $this->assertEquals(
+            [
+                'joe' => 1,
+                'can\'t' => 1,
+                'tell' => 1,
+                'between' => 1,
+                'app' => 1,
+                'apple' => 1,
+                'and' => 1,
+                'a' => 1,
+            ],
+            wordCount('Joe can\'t tell between app, apple and a.')
+        );
     }
 
     /**
@@ -119,7 +181,10 @@ three'));
     #[TestDox('Multiple spaces not detected as a word')]
     public function testMultipleSpacesNotDetectedAsAWord(): void
     {
-        $this->assertEquals(['multiple' => 1, 'whitespaces' => 1], wordCount(' multiple   whitespaces'));
+        $this->assertEquals(
+            ['multiple' => 1, 'whitespaces' => 1],
+            wordCount(' multiple   whitespaces')
+        );
     }
 
     /**
@@ -128,10 +193,10 @@ three'));
     #[TestDox('Alternating word separators not detected as a word')]
     public function testAlternatingWordSeparatorsNotDetectedAsAWord(): void
     {
-        $this->assertEquals(['one' => 1, 'two' => 1, 'three' => 1], wordCount(',
-,one,
- ,two 
- \'three\''));
+        $this->assertEquals(
+            ['one' => 1, 'two' => 1, 'three' => 1],
+            wordCount(",\n,one,\n ,two \n 'three'")
+        );
     }
 
     /**
@@ -140,6 +205,9 @@ three'));
     #[TestDox('Quotation for word with apostrophe')]
     public function testQuotationForWordWithApostrophe(): void
     {
-        $this->assertEquals(['can' => 1, 'can\'t' => 2], wordCount('can, can\'t, \'can\'t\''));
+        $this->assertEquals(
+            ['can' => 1, 'can\'t' => 2],
+            wordCount('can, can\'t, \'can\'t\'')
+        );
     }
 }

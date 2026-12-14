@@ -18,7 +18,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('No multiples within limit')]
     public function testNoMultiplesWithinLimit(): void
     {
-        $this->assertEquals(0, sumOfMultiples(1, [3, 5]));
+        $this->assertEquals(
+            0,
+            sumOfMultiples(1, [3, 5])
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('One factor has multiples within limit')]
     public function testOneFactorHasMultiplesWithinLimit(): void
     {
-        $this->assertEquals(3, sumOfMultiples(4, [3, 5]));
+        $this->assertEquals(
+            3,
+            sumOfMultiples(4, [3, 5])
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('More than one multiple within limit')]
     public function testMoreThanOneMultipleWithinLimit(): void
     {
-        $this->assertEquals(9, sumOfMultiples(7, [3]));
+        $this->assertEquals(
+            9,
+            sumOfMultiples(7, [3])
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('More than one factor with multiples within limit')]
     public function testMoreThanOneFactorWithMultiplesWithinLimit(): void
     {
-        $this->assertEquals(23, sumOfMultiples(10, [3, 5]));
+        $this->assertEquals(
+            23,
+            sumOfMultiples(10, [3, 5])
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('Each multiple is only counted once')]
     public function testEachMultipleIsOnlyCountedOnce(): void
     {
-        $this->assertEquals(2318, sumOfMultiples(100, [3, 5]));
+        $this->assertEquals(
+            2318,
+            sumOfMultiples(100, [3, 5])
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('A much larger limit')]
     public function testAMuchLargerLimit(): void
     {
-        $this->assertEquals(233168, sumOfMultiples(1000, [3, 5]));
+        $this->assertEquals(
+            233168,
+            sumOfMultiples(1000, [3, 5])
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('Three factors')]
     public function testThreeFactors(): void
     {
-        $this->assertEquals(51, sumOfMultiples(20, [7, 13, 17]));
+        $this->assertEquals(
+            51,
+            sumOfMultiples(20, [7, 13, 17])
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('Factors not relatively prime')]
     public function testFactorsNotRelativelyPrime(): void
     {
-        $this->assertEquals(30, sumOfMultiples(15, [4, 6]));
+        $this->assertEquals(
+            30,
+            sumOfMultiples(15, [4, 6])
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('Some pairs of factors relatively prime and some not')]
     public function testSomePairsOfFactorsRelativelyPrimeAndSomeNot(): void
     {
-        $this->assertEquals(4419, sumOfMultiples(150, [5, 6, 8]));
+        $this->assertEquals(
+            4419,
+            sumOfMultiples(150, [5, 6, 8])
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('One factor is a multiple of another')]
     public function testOneFactorIsAMultipleOfAnother(): void
     {
-        $this->assertEquals(275, sumOfMultiples(51, [5, 25]));
+        $this->assertEquals(
+            275,
+            sumOfMultiples(51, [5, 25])
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('Much larger factors')]
     public function testMuchLargerFactors(): void
     {
-        $this->assertEquals(2203160, sumOfMultiples(10000, [43, 47]));
+        $this->assertEquals(
+            2203160,
+            sumOfMultiples(10000, [43, 47])
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('All numbers are multiples of 1')]
     public function testAllNumbersAreMultiplesOf1(): void
     {
-        $this->assertEquals(4950, sumOfMultiples(100, [1]));
+        $this->assertEquals(
+            4950,
+            sumOfMultiples(100, [1])
+        );
     }
 
     /**
@@ -126,7 +162,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('No factors means an empty sum')]
     public function testNoFactorsMeansAnEmptySum(): void
     {
-        $this->assertEquals(0, sumOfMultiples(10000, []));
+        $this->assertEquals(
+            0,
+            sumOfMultiples(10000, [])
+        );
     }
 
     /**
@@ -135,7 +174,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('The only multiple of 0 is 0')]
     public function testTheOnlyMultipleOf0Is0(): void
     {
-        $this->assertEquals(0, sumOfMultiples(1, [0]));
+        $this->assertEquals(
+            0,
+            sumOfMultiples(1, [0])
+        );
     }
 
     /**
@@ -144,7 +186,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('The factor 0 does not affect the sum of multiples of other factors')]
     public function testTheFactor0DoesNotAffectTheSumOfMultiplesOfOtherFactors(): void
     {
-        $this->assertEquals(3, sumOfMultiples(4, [3, 0]));
+        $this->assertEquals(
+            3,
+            sumOfMultiples(4, [3, 0])
+        );
     }
 
     /**
@@ -153,6 +198,9 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('Solutions using include-exclude must extend to cardinality greater than 3')]
     public function testSolutionsUsingIncludeExcludeMustExtendToCardinalityGreaterThan3(): void
     {
-        $this->assertEquals(39614537, sumOfMultiples(10000, [2, 3, 5, 7, 11]));
+        $this->assertEquals(
+            39614537,
+            sumOfMultiples(10000, [2, 3, 5, 7, 11])
+        );
     }
 }

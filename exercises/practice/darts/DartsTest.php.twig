@@ -20,7 +20,10 @@ class DartsTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, score({{ export(case.input.x) }}, {{ export(case.input.y) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            score({{ export(case.input.x) }}, {{ export(case.input.y) }})
+        );
     }
     {%- endfor ~%}
 }

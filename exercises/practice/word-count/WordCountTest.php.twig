@@ -1,5 +1,20 @@
 <?php
 
+{%- macro string(value) -%}
+    {{- value matches '/[\\n\\r\\t]/' ? '"' ~ value|replace({'\\': '\\\\', '"': '\\"', '$': '\\$', "\n": '\\n', "\r": '\\r', "\t": '\\t'}) ~ '"' : export(value) -}}
+{%- endmacro ~%}
+{%- macro wrapped(value, indent, used = 0) -%}
+    {%- if value is iterable and indent|length + used + export(value)|length > 80 -%}
+        [
+        {%- for key, item in value -%}
+            {{- "\n" ~ indent ~ '    ' ~ (value is sequence ? '' : export(key) ~ ' => ') ~ _self.wrapped(item, indent ~ '    ') ~ ',' -}}
+        {%- endfor -%}
+        {{- "\n" ~ indent ~ ']' -}}
+    {%- else -%}
+        {{- export(value) -}}
+    {%- endif -%}
+{%- endmacro ~%}
+
 declare(strict_types=1);
 
 use PHPUnit\Framework\Attributes\TestDox;
@@ -20,7 +35,10 @@ class WordCountTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, wordCount({{ export(case.input.sentence) }}));
+        $this->assertEquals(
+            {{ _self.wrapped(case.expected, '            ') }},
+            wordCount({{ _self.string(case.input.sentence) }})
+        );
     }
     {%- endfor ~%}
 }

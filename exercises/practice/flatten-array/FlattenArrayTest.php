@@ -18,7 +18,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('Empty')]
     public function testEmpty(): void
     {
-        $this->assertEquals([], flatten([]));
+        $this->assertEquals(
+            [],
+            flatten([])
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('No nesting')]
     public function testNoNesting(): void
     {
-        $this->assertEquals([0, 1, 2], flatten([0, 1, 2]));
+        $this->assertEquals(
+            [0, 1, 2],
+            flatten([0, 1, 2])
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('Flattens a nested array')]
     public function testFlattensANestedArray(): void
     {
-        $this->assertEquals([], flatten([[[]]]));
+        $this->assertEquals(
+            [],
+            flatten([[[]]])
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('Flattens array with just integers present')]
     public function testFlattensArrayWithJustIntegersPresent(): void
     {
-        $this->assertEquals([1, 2, 3, 4, 5, 6, 7, 8], flatten([1, [2, 3, 4, 5, 6, 7], 8]));
+        $this->assertEquals(
+            [1, 2, 3, 4, 5, 6, 7, 8],
+            flatten([1, [2, 3, 4, 5, 6, 7], 8])
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('5 level nesting')]
     public function test5LevelNesting(): void
     {
-        $this->assertEquals([0, 2, 2, 3, 8, 100, 4, 50, -2], flatten([0, 2, [[2, 3], 8, 100, 4, [[[50]]]], -2]));
+        $this->assertEquals(
+            [0, 2, 2, 3, 8, 100, 4, 50, -2],
+            flatten([0, 2, [[2, 3], 8, 100, 4, [[[50]]]], -2])
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('5 level nesting with multiple nested arrays')]
     public function test5LevelNestingWithMultipleNestedArrays(): void
     {
-        $this->assertEquals([1, 2, 3, 4, 5, 6, 7, 8], flatten([1, [2, [[3]], [4, [[5]]], 6, 7], 8]));
+        $this->assertEquals(
+            [1, 2, 3, 4, 5, 6, 7, 8],
+            flatten([1, [2, [[3]], [4, [[5]]], 6, 7], 8])
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('Null values are omitted from the final result')]
     public function testNullValuesAreOmittedFromTheFinalResult(): void
     {
-        $this->assertEquals([1, 2], flatten([1, 2, null]));
+        $this->assertEquals(
+            [1, 2],
+            flatten([1, 2, null])
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('Consecutive null values at the front of the array are omitted from the final result')]
     public function testConsecutiveNullValuesAtTheFrontOfTheArrayAreOmittedFromTheFinalResult(): void
     {
-        $this->assertEquals([3], flatten([null, null, 3]));
+        $this->assertEquals(
+            [3],
+            flatten([null, null, 3])
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('Consecutive null values in the middle of the array are omitted from the final result')]
     public function testConsecutiveNullValuesInTheMiddleOfTheArrayAreOmittedFromTheFinalResult(): void
     {
-        $this->assertEquals([1, 4], flatten([1, null, null, 4]));
+        $this->assertEquals(
+            [1, 4],
+            flatten([1, null, null, 4])
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ class FlattenArrayTest extends TestCase
     #[TestDox('4 level nested array with null values')]
     public function test4LevelNestedArrayWithNullValues(): void
     {
-        $this->assertEquals([0, 2, 2, 3, 8, 100, -2], flatten([0, 2, [[2, 3], 8, [[100]], null, [[null]]], -2]));
+        $this->assertEquals(
+            [0, 2, 2, 3, 8, 100, -2],
+            flatten([0, 2, [[2, 3], 8, [[100]], null, [[null]]], -2])
+        );
     }
 
     /**
@@ -108,6 +138,9 @@ class FlattenArrayTest extends TestCase
     #[TestDox('All values in nested array are null')]
     public function testAllValuesInNestedArrayAreNull(): void
     {
-        $this->assertEquals([], flatten([null, [[[null]]], null, null, [[null, null], null], null]));
+        $this->assertEquals(
+            [],
+            flatten([null, [[[null]]], null, null, [[null, null], null], null])
+        );
     }
 }

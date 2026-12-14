@@ -18,7 +18,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format smallest non-exceptional ordinal numeral 4')]
     public function testFormatSmallestNonExceptionalOrdinalNumeral4(): void
     {
-        $this->assertSame('Gianna, you are the 4th customer we serve today. Thank you!', format('Gianna', 4));
+        $this->assertSame(
+            'Gianna, you are the 4th customer we serve today. Thank you!',
+            format('Gianna', 4)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format greatest single digit non-exceptional ordinal numeral 9')]
     public function testFormatGreatestSingleDigitNonExceptionalOrdinalNumeral9(): void
     {
-        $this->assertSame('Maarten, you are the 9th customer we serve today. Thank you!', format('Maarten', 9));
+        $this->assertSame(
+            'Maarten, you are the 9th customer we serve today. Thank you!',
+            format('Maarten', 9)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 5')]
     public function testFormatNonExceptionalOrdinalNumeral5(): void
     {
-        $this->assertSame('Petronila, you are the 5th customer we serve today. Thank you!', format('Petronila', 5));
+        $this->assertSame(
+            'Petronila, you are the 5th customer we serve today. Thank you!',
+            format('Petronila', 5)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 6')]
     public function testFormatNonExceptionalOrdinalNumeral6(): void
     {
-        $this->assertSame('Attakullakulla, you are the 6th customer we serve today. Thank you!', format('Attakullakulla', 6));
+        $this->assertSame(
+            'Attakullakulla, you are the 6th customer we serve today. Thank you!',
+            format('Attakullakulla', 6)
+        );
     }
 
     /**
@@ -54,7 +66,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 7')]
     public function testFormatNonExceptionalOrdinalNumeral7(): void
     {
-        $this->assertSame('Kate, you are the 7th customer we serve today. Thank you!', format('Kate', 7));
+        $this->assertSame(
+            'Kate, you are the 7th customer we serve today. Thank you!',
+            format('Kate', 7)
+        );
     }
 
     /**
@@ -63,7 +78,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 8')]
     public function testFormatNonExceptionalOrdinalNumeral8(): void
     {
-        $this->assertSame('Maximiliano, you are the 8th customer we serve today. Thank you!', format('Maximiliano', 8));
+        $this->assertSame(
+            'Maximiliano, you are the 8th customer we serve today. Thank you!',
+            format('Maximiliano', 8)
+        );
     }
 
     /**
@@ -72,7 +90,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 1')]
     public function testFormatExceptionalOrdinalNumeral1(): void
     {
-        $this->assertSame('Mary, you are the 1st customer we serve today. Thank you!', format('Mary', 1));
+        $this->assertSame(
+            'Mary, you are the 1st customer we serve today. Thank you!',
+            format('Mary', 1)
+        );
     }
 
     /**
@@ -81,7 +102,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 2')]
     public function testFormatExceptionalOrdinalNumeral2(): void
     {
-        $this->assertSame('Haruto, you are the 2nd customer we serve today. Thank you!', format('Haruto', 2));
+        $this->assertSame(
+            'Haruto, you are the 2nd customer we serve today. Thank you!',
+            format('Haruto', 2)
+        );
     }
 
     /**
@@ -90,7 +114,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 3')]
     public function testFormatExceptionalOrdinalNumeral3(): void
     {
-        $this->assertSame('Henriette, you are the 3rd customer we serve today. Thank you!', format('Henriette', 3));
+        $this->assertSame(
+            'Henriette, you are the 3rd customer we serve today. Thank you!',
+            format('Henriette', 3)
+        );
     }
 
     /**
@@ -99,7 +126,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format smallest two digit non-exceptional ordinal numeral 10')]
     public function testFormatSmallestTwoDigitNonExceptionalOrdinalNumeral10(): void
     {
-        $this->assertSame('Alvarez, you are the 10th customer we serve today. Thank you!', format('Alvarez', 10));
+        $this->assertSame(
+            'Alvarez, you are the 10th customer we serve today. Thank you!',
+            format('Alvarez', 10)
+        );
     }
 
     /**
@@ -108,7 +138,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 11')]
     public function testFormatNonExceptionalOrdinalNumeral11(): void
     {
-        $this->assertSame('Jacqueline, you are the 11th customer we serve today. Thank you!', format('Jacqueline', 11));
+        $this->assertSame(
+            'Jacqueline, you are the 11th customer we serve today. Thank you!',
+            format('Jacqueline', 11)
+        );
     }
 
     /**
@@ -117,7 +150,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 12')]
     public function testFormatNonExceptionalOrdinalNumeral12(): void
     {
-        $this->assertSame('Juan, you are the 12th customer we serve today. Thank you!', format('Juan', 12));
+        $this->assertSame(
+            'Juan, you are the 12th customer we serve today. Thank you!',
+            format('Juan', 12)
+        );
     }
 
     /**
@@ -126,7 +162,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 13')]
     public function testFormatNonExceptionalOrdinalNumeral13(): void
     {
-        $this->assertSame('Patricia, you are the 13th customer we serve today. Thank you!', format('Patricia', 13));
+        $this->assertSame(
+            'Patricia, you are the 13th customer we serve today. Thank you!',
+            format('Patricia', 13)
+        );
     }
 
     /**
@@ -135,7 +174,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 21')]
     public function testFormatExceptionalOrdinalNumeral21(): void
     {
-        $this->assertSame('Washi, you are the 21st customer we serve today. Thank you!', format('Washi', 21));
+        $this->assertSame(
+            'Washi, you are the 21st customer we serve today. Thank you!',
+            format('Washi', 21)
+        );
     }
 
     /**
@@ -144,7 +186,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 22 ending in nd even though it is a multiple of 11')]
     public function testFormatExceptionalOrdinalNumeral22EndingInNdEvenThoughItIsAMultipleOf11(): void
     {
-        $this->assertSame('Ingrid, you are the 22nd customer we serve today. Thank you!', format('Ingrid', 22));
+        $this->assertSame(
+            'Ingrid, you are the 22nd customer we serve today. Thank you!',
+            format('Ingrid', 22)
+        );
     }
 
     /**
@@ -153,7 +198,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 33 ending in rd even though it is a multiple of 11')]
     public function testFormatExceptionalOrdinalNumeral33EndingInRdEvenThoughItIsAMultipleOf11(): void
     {
-        $this->assertSame('Mario, you are the 33rd customer we serve today. Thank you!', format('Mario', 33));
+        $this->assertSame(
+            'Mario, you are the 33rd customer we serve today. Thank you!',
+            format('Mario', 33)
+        );
     }
 
     /**
@@ -162,7 +210,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 52 ending in nd even though it is a multiple of 13')]
     public function testFormatExceptionalOrdinalNumeral52EndingInNdEvenThoughItIsAMultipleOf13(): void
     {
-        $this->assertSame('Quentin, you are the 52nd customer we serve today. Thank you!', format('Quentin', 52));
+        $this->assertSame(
+            'Quentin, you are the 52nd customer we serve today. Thank you!',
+            format('Quentin', 52)
+        );
     }
 
     /**
@@ -171,7 +222,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 62')]
     public function testFormatExceptionalOrdinalNumeral62(): void
     {
-        $this->assertSame('Nayra, you are the 62nd customer we serve today. Thank you!', format('Nayra', 62));
+        $this->assertSame(
+            'Nayra, you are the 62nd customer we serve today. Thank you!',
+            format('Nayra', 62)
+        );
     }
 
     /**
@@ -180,7 +234,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12')]
     public function testFormatExceptionalOrdinalNumeral72EndingInNdEvenThoughItIsAMultipleOf12(): void
     {
-        $this->assertSame('Ugo, you are the 72nd customer we serve today. Thank you!', format('Ugo', 72));
+        $this->assertSame(
+            'Ugo, you are the 72nd customer we serve today. Thank you!',
+            format('Ugo', 72)
+        );
     }
 
     /**
@@ -189,7 +246,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13')]
     public function testFormatExceptionalOrdinalNumeral91EndingInStEvenThoughItIsAMultipleOf13(): void
     {
-        $this->assertSame('Boris, you are the 91st customer we serve today. Thank you!', format('Boris', 91));
+        $this->assertSame(
+            'Boris, you are the 91st customer we serve today. Thank you!',
+            format('Boris', 91)
+        );
     }
 
     /**
@@ -198,7 +258,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 100')]
     public function testFormatNonExceptionalOrdinalNumeral100(): void
     {
-        $this->assertSame('John, you are the 100th customer we serve today. Thank you!', format('John', 100));
+        $this->assertSame(
+            'John, you are the 100th customer we serve today. Thank you!',
+            format('John', 100)
+        );
     }
 
     /**
@@ -207,7 +270,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 101')]
     public function testFormatExceptionalOrdinalNumeral101(): void
     {
-        $this->assertSame('Zeinab, you are the 101st customer we serve today. Thank you!', format('Zeinab', 101));
+        $this->assertSame(
+            'Zeinab, you are the 101st customer we serve today. Thank you!',
+            format('Zeinab', 101)
+        );
     }
 
     /**
@@ -216,7 +282,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format non-exceptional ordinal numeral 112')]
     public function testFormatNonExceptionalOrdinalNumeral112(): void
     {
-        $this->assertSame('Knud, you are the 112th customer we serve today. Thank you!', format('Knud', 112));
+        $this->assertSame(
+            'Knud, you are the 112th customer we serve today. Thank you!',
+            format('Knud', 112)
+        );
     }
 
     /**
@@ -225,7 +294,10 @@ final class LineUpTest extends TestCase
     #[TestDox('Format exceptional ordinal numeral 123')]
     public function testFormatExceptionalOrdinalNumeral123(): void
     {
-        $this->assertSame('Yma, you are the 123rd customer we serve today. Thank you!', format('Yma', 123));
+        $this->assertSame(
+            'Yma, you are the 123rd customer we serve today. Thank you!',
+            format('Yma', 123)
+        );
     }
 
     /**
@@ -234,6 +306,9 @@ final class LineUpTest extends TestCase
     #[TestDox('Format large number 972 ending in nd even though it is a multiple of 12')]
     public function testFormatLargeNumber972EndingInNdEvenThoughItIsAMultipleOf12(): void
     {
-        $this->assertSame('Elias, you are the 972nd customer we serve today. Thank you!', format('Elias', 972));
+        $this->assertSame(
+            'Elias, you are the 972nd customer we serve today. Thank you!',
+            format('Elias', 972)
+        );
     }
 }

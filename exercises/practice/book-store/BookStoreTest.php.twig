@@ -27,7 +27,10 @@ class BookStoreTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, total({{ export(case.input.basket) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            total({{ export(case.input.basket) }})
+        );
     }
     {%- endfor ~%}
 }

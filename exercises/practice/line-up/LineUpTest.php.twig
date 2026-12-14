@@ -20,7 +20,10 @@ final class LineUpTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertSame({{ export(case.expected) }}, format({{ export(case.input.name) }}, {{ export(case.input.number) }}));
+        $this->assertSame(
+            {{ export(case.expected) }},
+            format({{ export(case.input.name) }}, {{ export(case.input.number) }})
+        );
     }
     {%- endfor ~%}
 }

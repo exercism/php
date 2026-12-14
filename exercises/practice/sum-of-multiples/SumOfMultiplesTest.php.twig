@@ -20,7 +20,10 @@ class SumOfMultiplesTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->assertEquals({{ export(case.expected) }}, sumOfMultiples({{ export(case.input.limit) }}, {{ export(case.input.factors) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            sumOfMultiples({{ export(case.input.limit) }}, {{ export(case.input.factors) }})
+        );
     }
     {%- endfor ~%}
 }
