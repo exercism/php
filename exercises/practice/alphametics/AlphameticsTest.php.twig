@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class AlphameticsTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Alphametics.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $alphametics = new Alphametics();
+        $this->assertEquals({{ export(case.expected) }}, $alphametics->solve({{ export(case.input.puzzle) }}));
+    }
+    {%- endfor ~%}
+}
