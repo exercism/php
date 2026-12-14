@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class RomanNumeralsTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'RomanNumerals.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertSame({{ export(case.expected) }}, toRoman({{ export(case.input.number) }}));
+    }
+    {%- endfor ~%}
+}
