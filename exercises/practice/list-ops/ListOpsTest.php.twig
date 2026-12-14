@@ -27,7 +27,7 @@ class ListOpsTest extends TestCase
     /**
      * uuid {{ case.uuid }}
      */
-    #[TestDox('{{ case0.description | capitalize }} -> {{ case.description | capitalize }}')]
+    #[TestDox({{ testdox(case0, case) }})]
     public function {{ testfn(case0.description ~ ' with ' ~ case.description) }}()
     {
         {%- set input = sort_input(case.input, ['function', 'list', 'list1', 'list2', 'initial']) ~%}

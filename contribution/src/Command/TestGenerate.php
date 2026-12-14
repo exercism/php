@@ -10,7 +10,7 @@ use App\Model\CanonicalData\LabeledTestGroup;
 use App\Model\CanonicalData\LabeledTestItem;
 use App\Service\Configlet;
 use App\Service\PathResolver;
-use Brick\VarExporter\VarExporter;
+use App\Service\TemplateFunctions;
 use InvalidArgumentException;
 use JsonException;
 use League\Flysystem\Filesystem;
@@ -106,10 +106,11 @@ class TestGenerate
         // 4. foreach tests files, check if there is a twig file
         $twigLoader = new ArrayLoader();
         $twigEnvironment = new Environment($twigLoader, ['strict_variables' => true, 'autoescape' => false]);
-        $twigEnvironment->addFunction(new TwigFunction('export', static fn(mixed $value) => VarExporter::export( // @mago-expect analyzer:unhandled-thrown-type
-            $value,
-            VarExporter::INLINE_ARRAY,
-        )));
+        $twigEnvironment->addFunction(new TwigFunction('export', TemplateFunctions::export(...)));
+        $twigEnvironment->addFunction(new TwigFunction('export_wrapped', TemplateFunctions::exportWrapped(...)));
+        $twigEnvironment->addFunction(new TwigFunction('testdox', TemplateFunctions::testdox(...), [
+            'is_variadic' => true,
+        ]));
         $twigEnvironment->addFunction(new TwigFunction('testfn', PathResolver::testFunctionName(...)));
         $twigEnvironment->addFunction(
             new TwigFunction(

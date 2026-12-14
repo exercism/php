@@ -18,7 +18,7 @@ class PigLatinTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox('{{ group.description | first | upper }}{{ group.description | slice(1) }} -> {{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    #[TestDox({{ testdox(group, case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $this->assertEquals(
