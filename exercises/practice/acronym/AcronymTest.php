@@ -16,7 +16,7 @@ class AcronymTest extends TestCase
      * uuid: 1e22cceb-c5e4-4562-9afe-aef07ad1eaf4
      */
     #[TestDox('Basic')]
-    public function testBasicTitleCase(): void
+    public function testBasic(): void
     {
         $this->assertEquals('PNG', acronym('Portable Network Graphics'));
     }
@@ -25,7 +25,7 @@ class AcronymTest extends TestCase
      * uuid: 79ae3889-a5c0-4b01-baf0-232d31180c08
      */
     #[TestDox('Lowercase words')]
-    public function testLowerCaseWord(): void
+    public function testLowercaseWords(): void
     {
         $this->assertEquals('ROR', acronym('Ruby on Rails'));
     }
@@ -43,7 +43,7 @@ class AcronymTest extends TestCase
      * uuid: 32dd261c-0c92-469a-9c5c-b192e94a63b0
      */
     #[TestDox('All caps word')]
-    public function testAllCapsWords(): void
+    public function testAllCapsWord(): void
     {
         $this->assertEquals('GIMP', acronym('GNU Image Manipulation Program'));
     }
@@ -52,7 +52,7 @@ class AcronymTest extends TestCase
      * uuid: ae2ac9fa-a606-4d05-8244-3bcc4659c1d4
      */
     #[TestDox('Punctuation without whitespace')]
-    public function testHyphenated(): void
+    public function testPunctuationWithoutWhitespace(): void
     {
         $this->assertEquals('CMOS', acronym('Complementary metal-oxide semiconductor'));
     }
