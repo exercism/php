@@ -20,7 +20,9 @@ class PangramTest extends TestCase
     #[TestDox('{{ (case.description | first | upper ~ case.description | slice(1)) | replace({"'": "\\'"}) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(isPangram({{ export(case.input.sentence) }}));
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(
+            isPangram({{ export(case.input.sentence) }})
+        );
     }
     {%- endfor ~%}
 

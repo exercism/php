@@ -20,7 +20,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(brackets_match({{ export(case.input.value) }}));
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(
+            brackets_match({{ export(case.input.value) }})
+        );
     }
     {%- endfor ~%}
 }

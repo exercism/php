@@ -18,7 +18,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Zero is an Armstrong number')]
     public function testZeroIsAnArmstrongNumber(): void
     {
-        $this->assertTrue(isArmstrongNumber(0));
+        $this->assertTrue(
+            isArmstrongNumber(0)
+        );
     }
 
     /**
@@ -27,7 +29,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Single-digit numbers are Armstrong numbers')]
     public function testSingleDigitNumbersAreArmstrongNumbers(): void
     {
-        $this->assertTrue(isArmstrongNumber(5));
+        $this->assertTrue(
+            isArmstrongNumber(5)
+        );
     }
 
     /**
@@ -36,7 +40,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('There are no two-digit Armstrong numbers')]
     public function testThereAreNoTwoDigitArmstrongNumbers(): void
     {
-        $this->assertFalse(isArmstrongNumber(10));
+        $this->assertFalse(
+            isArmstrongNumber(10)
+        );
     }
 
     /**
@@ -45,7 +51,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Three-digit number that is an Armstrong number')]
     public function testThreeDigitNumberThatIsAnArmstrongNumber(): void
     {
-        $this->assertTrue(isArmstrongNumber(153));
+        $this->assertTrue(
+            isArmstrongNumber(153)
+        );
     }
 
     /**
@@ -54,7 +62,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Three-digit number that is not an Armstrong number')]
     public function testThreeDigitNumberThatIsNotAnArmstrongNumber(): void
     {
-        $this->assertFalse(isArmstrongNumber(100));
+        $this->assertFalse(
+            isArmstrongNumber(100)
+        );
     }
 
     /**
@@ -63,7 +73,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Four-digit number that is an Armstrong number')]
     public function testFourDigitNumberThatIsAnArmstrongNumber(): void
     {
-        $this->assertTrue(isArmstrongNumber(9474));
+        $this->assertTrue(
+            isArmstrongNumber(9474)
+        );
     }
 
     /**
@@ -72,7 +84,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Four-digit number that is not an Armstrong number')]
     public function testFourDigitNumberThatIsNotAnArmstrongNumber(): void
     {
-        $this->assertFalse(isArmstrongNumber(9475));
+        $this->assertFalse(
+            isArmstrongNumber(9475)
+        );
     }
 
     /**
@@ -81,7 +95,9 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Seven-digit number that is an Armstrong number')]
     public function testSevenDigitNumberThatIsAnArmstrongNumber(): void
     {
-        $this->assertTrue(isArmstrongNumber(9926315));
+        $this->assertTrue(
+            isArmstrongNumber(9926315)
+        );
     }
 
     /**
@@ -90,6 +106,8 @@ class ArmstrongNumbersTest extends TestCase
     #[TestDox('Seven-digit number that is not an Armstrong number')]
     public function testSevenDigitNumberThatIsNotAnArmstrongNumber(): void
     {
-        $this->assertFalse(isArmstrongNumber(9926314));
+        $this->assertFalse(
+            isArmstrongNumber(9926314)
+        );
     }
 }

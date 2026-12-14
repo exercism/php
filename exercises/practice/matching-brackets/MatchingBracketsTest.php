@@ -18,7 +18,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Paired square brackets')]
     public function testPairedSquareBrackets(): void
     {
-        $this->assertTrue(brackets_match('[]'));
+        $this->assertTrue(
+            brackets_match('[]')
+        );
     }
 
     /**
@@ -27,7 +29,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Empty string')]
     public function testEmptyString(): void
     {
-        $this->assertTrue(brackets_match(''));
+        $this->assertTrue(
+            brackets_match('')
+        );
     }
 
     /**
@@ -36,7 +40,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Unpaired brackets')]
     public function testUnpairedBrackets(): void
     {
-        $this->assertFalse(brackets_match('[['));
+        $this->assertFalse(
+            brackets_match('[[')
+        );
     }
 
     /**
@@ -45,7 +51,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Wrong ordered brackets')]
     public function testWrongOrderedBrackets(): void
     {
-        $this->assertFalse(brackets_match('}{'));
+        $this->assertFalse(
+            brackets_match('}{')
+        );
     }
 
     /**
@@ -54,7 +62,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Wrong closing bracket')]
     public function testWrongClosingBracket(): void
     {
-        $this->assertFalse(brackets_match('{]'));
+        $this->assertFalse(
+            brackets_match('{]')
+        );
     }
 
     /**
@@ -63,7 +73,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Paired with whitespace')]
     public function testPairedWithWhitespace(): void
     {
-        $this->assertTrue(brackets_match('{ }'));
+        $this->assertTrue(
+            brackets_match('{ }')
+        );
     }
 
     /**
@@ -72,7 +84,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Partially paired brackets')]
     public function testPartiallyPairedBrackets(): void
     {
-        $this->assertFalse(brackets_match('{[])'));
+        $this->assertFalse(
+            brackets_match('{[])')
+        );
     }
 
     /**
@@ -81,7 +95,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Simple nested brackets')]
     public function testSimpleNestedBrackets(): void
     {
-        $this->assertTrue(brackets_match('{[]}'));
+        $this->assertTrue(
+            brackets_match('{[]}')
+        );
     }
 
     /**
@@ -90,7 +106,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Several paired brackets')]
     public function testSeveralPairedBrackets(): void
     {
-        $this->assertTrue(brackets_match('{}[]'));
+        $this->assertTrue(
+            brackets_match('{}[]')
+        );
     }
 
     /**
@@ -99,7 +117,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Paired and nested brackets')]
     public function testPairedAndNestedBrackets(): void
     {
-        $this->assertTrue(brackets_match('([{}({}[])])'));
+        $this->assertTrue(
+            brackets_match('([{}({}[])])')
+        );
     }
 
     /**
@@ -108,7 +128,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Unopened closing brackets')]
     public function testUnopenedClosingBrackets(): void
     {
-        $this->assertFalse(brackets_match('{[)][]}'));
+        $this->assertFalse(
+            brackets_match('{[)][]}')
+        );
     }
 
     /**
@@ -117,7 +139,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Unpaired and nested brackets')]
     public function testUnpairedAndNestedBrackets(): void
     {
-        $this->assertFalse(brackets_match('([{])'));
+        $this->assertFalse(
+            brackets_match('([{])')
+        );
     }
 
     /**
@@ -126,7 +150,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Paired and wrong nested brackets')]
     public function testPairedAndWrongNestedBrackets(): void
     {
-        $this->assertFalse(brackets_match('[({]})'));
+        $this->assertFalse(
+            brackets_match('[({]})')
+        );
     }
 
     /**
@@ -135,7 +161,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Paired and wrong nested brackets but innermost are correct')]
     public function testPairedAndWrongNestedBracketsButInnermostAreCorrect(): void
     {
-        $this->assertFalse(brackets_match('[({}])'));
+        $this->assertFalse(
+            brackets_match('[({}])')
+        );
     }
 
     /**
@@ -144,7 +172,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Paired and incomplete brackets')]
     public function testPairedAndIncompleteBrackets(): void
     {
-        $this->assertFalse(brackets_match('{}['));
+        $this->assertFalse(
+            brackets_match('{}[')
+        );
     }
 
     /**
@@ -153,7 +183,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Too many closing brackets')]
     public function testTooManyClosingBrackets(): void
     {
-        $this->assertFalse(brackets_match('[]]'));
+        $this->assertFalse(
+            brackets_match('[]]')
+        );
     }
 
     /**
@@ -162,7 +194,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Early unexpected brackets')]
     public function testEarlyUnexpectedBrackets(): void
     {
-        $this->assertFalse(brackets_match(')()'));
+        $this->assertFalse(
+            brackets_match(')()')
+        );
     }
 
     /**
@@ -171,7 +205,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Early mismatched brackets')]
     public function testEarlyMismatchedBrackets(): void
     {
-        $this->assertFalse(brackets_match('{)()'));
+        $this->assertFalse(
+            brackets_match('{)()')
+        );
     }
 
     /**
@@ -180,7 +216,9 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Math expression')]
     public function testMathExpression(): void
     {
-        $this->assertTrue(brackets_match('(((185 + 223.85) * 15) - 543)/2'));
+        $this->assertTrue(
+            brackets_match('(((185 + 223.85) * 15) - 543)/2')
+        );
     }
 
     /**
@@ -189,6 +227,8 @@ class MatchingBracketsTest extends TestCase
     #[TestDox('Complex latex expression')]
     public function testComplexLatexExpression(): void
     {
-        $this->assertTrue(brackets_match('\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} &... x^2 \\end{array}\\right)'));
+        $this->assertTrue(
+            brackets_match('\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} &... x^2 \\end{array}\\right)')
+        );
     }
 }

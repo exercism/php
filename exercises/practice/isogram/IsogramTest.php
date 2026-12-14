@@ -18,7 +18,9 @@ class IsogramTest extends TestCase
     #[TestDox('Empty string')]
     public function testEmptyString(): void
     {
-        $this->assertTrue(isIsogram(''));
+        $this->assertTrue(
+            isIsogram('')
+        );
     }
 
     /**
@@ -27,7 +29,9 @@ class IsogramTest extends TestCase
     #[TestDox('Isogram with only lower case characters')]
     public function testIsogramWithOnlyLowerCaseCharacters(): void
     {
-        $this->assertTrue(isIsogram('isogram'));
+        $this->assertTrue(
+            isIsogram('isogram')
+        );
     }
 
     /**
@@ -36,7 +40,9 @@ class IsogramTest extends TestCase
     #[TestDox('Word with one duplicated character')]
     public function testWordWithOneDuplicatedCharacter(): void
     {
-        $this->assertFalse(isIsogram('eleven'));
+        $this->assertFalse(
+            isIsogram('eleven')
+        );
     }
 
     /**
@@ -45,7 +51,9 @@ class IsogramTest extends TestCase
     #[TestDox('Word with one duplicated character from the end of the alphabet')]
     public function testWordWithOneDuplicatedCharacterFromTheEndOfTheAlphabet(): void
     {
-        $this->assertFalse(isIsogram('zzyzx'));
+        $this->assertFalse(
+            isIsogram('zzyzx')
+        );
     }
 
     /**
@@ -54,7 +62,9 @@ class IsogramTest extends TestCase
     #[TestDox('Longest reported english isogram')]
     public function testLongestReportedEnglishIsogram(): void
     {
-        $this->assertTrue(isIsogram('subdermatoglyphic'));
+        $this->assertTrue(
+            isIsogram('subdermatoglyphic')
+        );
     }
 
     /**
@@ -63,7 +73,9 @@ class IsogramTest extends TestCase
     #[TestDox('Word with duplicated character in mixed case')]
     public function testWordWithDuplicatedCharacterInMixedCase(): void
     {
-        $this->assertFalse(isIsogram('Alphabet'));
+        $this->assertFalse(
+            isIsogram('Alphabet')
+        );
     }
 
     /**
@@ -72,7 +84,9 @@ class IsogramTest extends TestCase
     #[TestDox('Word with duplicated character in mixed case, lowercase first')]
     public function testWordWithDuplicatedCharacterInMixedCaseLowercaseFirst(): void
     {
-        $this->assertFalse(isIsogram('alphAbet'));
+        $this->assertFalse(
+            isIsogram('alphAbet')
+        );
     }
 
     /**
@@ -81,7 +95,9 @@ class IsogramTest extends TestCase
     #[TestDox('Hypothetical isogrammic word with hyphen')]
     public function testHypotheticalIsogrammicWordWithHyphen(): void
     {
-        $this->assertTrue(isIsogram('thumbscrew-japingly'));
+        $this->assertTrue(
+            isIsogram('thumbscrew-japingly')
+        );
     }
 
     /**
@@ -90,7 +106,9 @@ class IsogramTest extends TestCase
     #[TestDox('Hypothetical word with duplicated character following hyphen')]
     public function testHypotheticalWordWithDuplicatedCharacterFollowingHyphen(): void
     {
-        $this->assertFalse(isIsogram('thumbscrew-jappingly'));
+        $this->assertFalse(
+            isIsogram('thumbscrew-jappingly')
+        );
     }
 
     /**
@@ -99,7 +117,9 @@ class IsogramTest extends TestCase
     #[TestDox('Isogram with duplicated hyphen')]
     public function testIsogramWithDuplicatedHyphen(): void
     {
-        $this->assertTrue(isIsogram('six-year-old'));
+        $this->assertTrue(
+            isIsogram('six-year-old')
+        );
     }
 
     /**
@@ -108,7 +128,9 @@ class IsogramTest extends TestCase
     #[TestDox('Made-up name that is an isogram')]
     public function testMadeUpNameThatIsAnIsogram(): void
     {
-        $this->assertTrue(isIsogram('Emily Jung Schwartzkopf'));
+        $this->assertTrue(
+            isIsogram('Emily Jung Schwartzkopf')
+        );
     }
 
     /**
@@ -117,7 +139,9 @@ class IsogramTest extends TestCase
     #[TestDox('Duplicated character in the middle')]
     public function testDuplicatedCharacterInTheMiddle(): void
     {
-        $this->assertFalse(isIsogram('accentor'));
+        $this->assertFalse(
+            isIsogram('accentor')
+        );
     }
 
     /**
@@ -126,7 +150,9 @@ class IsogramTest extends TestCase
     #[TestDox('Same first and last characters')]
     public function testSameFirstAndLastCharacters(): void
     {
-        $this->assertFalse(isIsogram('angola'));
+        $this->assertFalse(
+            isIsogram('angola')
+        );
     }
 
     /**
@@ -135,6 +161,8 @@ class IsogramTest extends TestCase
     #[TestDox('Word with duplicated character and with two hyphens')]
     public function testWordWithDuplicatedCharacterAndWithTwoHyphens(): void
     {
-        $this->assertFalse(isIsogram('up-to-date'));
+        $this->assertFalse(
+            isIsogram('up-to-date')
+        );
     }
 }

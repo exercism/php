@@ -18,7 +18,9 @@ class PangramTest extends TestCase
     #[TestDox('Empty sentence')]
     public function testEmptySentence(): void
     {
-        $this->assertFalse(isPangram(''));
+        $this->assertFalse(
+            isPangram('')
+        );
     }
 
     /**
@@ -27,7 +29,9 @@ class PangramTest extends TestCase
     #[TestDox('Perfect lower case')]
     public function testPerfectLowerCase(): void
     {
-        $this->assertTrue(isPangram('abcdefghijklmnopqrstuvwxyz'));
+        $this->assertTrue(
+            isPangram('abcdefghijklmnopqrstuvwxyz')
+        );
     }
 
     /**
@@ -36,7 +40,9 @@ class PangramTest extends TestCase
     #[TestDox('Only lower case')]
     public function testOnlyLowerCase(): void
     {
-        $this->assertTrue(isPangram('the quick brown fox jumps over the lazy dog'));
+        $this->assertTrue(
+            isPangram('the quick brown fox jumps over the lazy dog')
+        );
     }
 
     /**
@@ -45,7 +51,9 @@ class PangramTest extends TestCase
     #[TestDox('Missing the letter \'x\'')]
     public function testMissingTheLetterX(): void
     {
-        $this->assertFalse(isPangram('a quick movement of the enemy will jeopardize five gunboats'));
+        $this->assertFalse(
+            isPangram('a quick movement of the enemy will jeopardize five gunboats')
+        );
     }
 
     /**
@@ -54,7 +62,9 @@ class PangramTest extends TestCase
     #[TestDox('Missing the letter \'h\'')]
     public function testMissingTheLetterH(): void
     {
-        $this->assertFalse(isPangram('five boxing wizards jump quickly at it'));
+        $this->assertFalse(
+            isPangram('five boxing wizards jump quickly at it')
+        );
     }
 
     /**
@@ -63,7 +73,9 @@ class PangramTest extends TestCase
     #[TestDox('With underscores')]
     public function testWithUnderscores(): void
     {
-        $this->assertTrue(isPangram('the_quick_brown_fox_jumps_over_the_lazy_dog'));
+        $this->assertTrue(
+            isPangram('the_quick_brown_fox_jumps_over_the_lazy_dog')
+        );
     }
 
     /**
@@ -72,7 +84,9 @@ class PangramTest extends TestCase
     #[TestDox('With numbers')]
     public function testWithNumbers(): void
     {
-        $this->assertTrue(isPangram('the 1 quick brown fox jumps over the 2 lazy dogs'));
+        $this->assertTrue(
+            isPangram('the 1 quick brown fox jumps over the 2 lazy dogs')
+        );
     }
 
     /**
@@ -81,7 +95,9 @@ class PangramTest extends TestCase
     #[TestDox('Missing letters replaced by numbers')]
     public function testMissingLettersReplacedByNumbers(): void
     {
-        $this->assertFalse(isPangram('7h3 qu1ck brown fox jumps ov3r 7h3 lazy dog'));
+        $this->assertFalse(
+            isPangram('7h3 qu1ck brown fox jumps ov3r 7h3 lazy dog')
+        );
     }
 
     /**
@@ -90,7 +106,9 @@ class PangramTest extends TestCase
     #[TestDox('Mixed case and punctuation')]
     public function testMixedCaseAndPunctuation(): void
     {
-        $this->assertTrue(isPangram('"Five quacking Zephyrs jolt my wax bed."'));
+        $this->assertTrue(
+            isPangram('"Five quacking Zephyrs jolt my wax bed."')
+        );
     }
 
     /**
@@ -99,7 +117,9 @@ class PangramTest extends TestCase
     #[TestDox('A-m and A-M are 26 different characters but not a pangram')]
     public function testAMAndAMAre26DifferentCharactersButNotAPangram(): void
     {
-        $this->assertFalse(isPangram('abcdefghijklm ABCDEFGHIJKLM'));
+        $this->assertFalse(
+            isPangram('abcdefghijklm ABCDEFGHIJKLM')
+        );
     }
 
     /*

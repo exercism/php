@@ -20,7 +20,9 @@ class IsogramTest extends TestCase
     #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
     public function {{ testfn(case.description) }}(): void
     {
-        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(isIsogram({{ export(case.input.phrase) }}));
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(
+            isIsogram({{ export(case.input.phrase) }})
+        );
     }
     {%- endfor ~%}
 }
