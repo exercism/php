@@ -21,7 +21,10 @@ class MicroBlogTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals({{ export(case.expected) }}, $microBlog->truncate({{ export(case.input.phrase) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $microBlog->truncate({{ export(case.input.phrase) }})
+        );
     }
     {%- endfor ~%}
 }

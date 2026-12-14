@@ -1,5 +1,9 @@
 <?php
 
+{%- macro string(value) -%}
+    {{- value matches '/[\\n\\r\\t]/' ? '"' ~ value|replace({'\\': '\\\\', '"': '\\"', '$': '\\$', "\n": '\\n', "\r": '\\r', "\t": '\\t'}) ~ '"' : export(value) -}}
+{%- endmacro ~%}
+
 declare(strict_types=1);
 
 use PHPUnit\Framework\Attributes\TestDox;
@@ -21,7 +25,10 @@ class BobTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $bob = new Bob();
-        $this->assertEquals({{ export(case.expected) }}, $bob->respondTo({{ export(case.input.heyBob) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $bob->respondTo({{ _self.string(case.input.heyBob) }})
+        );
     }
     {%- endfor ~%}
 }

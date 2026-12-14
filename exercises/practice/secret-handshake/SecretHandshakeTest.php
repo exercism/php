@@ -19,7 +19,10 @@ class SecretHandshakeTest extends TestCase
     public function testWinkFor1(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['wink'], $secretHandshake->commands(1));
+        $this->assertEquals(
+            ['wink'],
+            $secretHandshake->commands(1)
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class SecretHandshakeTest extends TestCase
     public function testDoubleBlinkFor10(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['double blink'], $secretHandshake->commands(2));
+        $this->assertEquals(
+            ['double blink'],
+            $secretHandshake->commands(2)
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class SecretHandshakeTest extends TestCase
     public function testCloseYourEyesFor100(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['close your eyes'], $secretHandshake->commands(4));
+        $this->assertEquals(
+            ['close your eyes'],
+            $secretHandshake->commands(4)
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class SecretHandshakeTest extends TestCase
     public function testJumpFor1000(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['jump'], $secretHandshake->commands(8));
+        $this->assertEquals(
+            ['jump'],
+            $secretHandshake->commands(8)
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class SecretHandshakeTest extends TestCase
     public function testCombineTwoActions(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['wink', 'double blink'], $secretHandshake->commands(3));
+        $this->assertEquals(
+            ['wink', 'double blink'],
+            $secretHandshake->commands(3)
+        );
     }
 
     /**
@@ -69,7 +84,10 @@ class SecretHandshakeTest extends TestCase
     public function testReverseTwoActions(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['double blink', 'wink'], $secretHandshake->commands(19));
+        $this->assertEquals(
+            ['double blink', 'wink'],
+            $secretHandshake->commands(19)
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class SecretHandshakeTest extends TestCase
     public function testReversingOneActionGivesTheSameAction(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['jump'], $secretHandshake->commands(24));
+        $this->assertEquals(
+            ['jump'],
+            $secretHandshake->commands(24)
+        );
     }
 
     /**
@@ -89,7 +110,10 @@ class SecretHandshakeTest extends TestCase
     public function testReversingNoActionsStillGivesNoActions(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals([], $secretHandshake->commands(16));
+        $this->assertEquals(
+            [],
+            $secretHandshake->commands(16)
+        );
     }
 
     /**
@@ -99,7 +123,10 @@ class SecretHandshakeTest extends TestCase
     public function testAllPossibleActions(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['wink', 'double blink', 'close your eyes', 'jump'], $secretHandshake->commands(15));
+        $this->assertEquals(
+            ['wink', 'double blink', 'close your eyes', 'jump'],
+            $secretHandshake->commands(15)
+        );
     }
 
     /**
@@ -109,7 +136,10 @@ class SecretHandshakeTest extends TestCase
     public function testReverseAllPossibleActions(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals(['jump', 'close your eyes', 'double blink', 'wink'], $secretHandshake->commands(31));
+        $this->assertEquals(
+            ['jump', 'close your eyes', 'double blink', 'wink'],
+            $secretHandshake->commands(31)
+        );
     }
 
     /**
@@ -119,6 +149,9 @@ class SecretHandshakeTest extends TestCase
     public function testDoNothingForZero(): void
     {
         $secretHandshake = new SecretHandshake();
-        $this->assertEquals([], $secretHandshake->commands(0));
+        $this->assertEquals(
+            [],
+            $secretHandshake->commands(0)
+        );
     }
 }

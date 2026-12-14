@@ -19,7 +19,10 @@ class ResistorColorDuoTest extends TestCase
     public function testBrownAndBlack(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(10, $resistor->getColorsValue(['brown', 'black']));
+        $this->assertEquals(
+            10,
+            $resistor->getColorsValue(['brown', 'black'])
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class ResistorColorDuoTest extends TestCase
     public function testBlueAndGrey(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(68, $resistor->getColorsValue(['blue', 'grey']));
+        $this->assertEquals(
+            68,
+            $resistor->getColorsValue(['blue', 'grey'])
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class ResistorColorDuoTest extends TestCase
     public function testYellowAndViolet(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(47, $resistor->getColorsValue(['yellow', 'violet']));
+        $this->assertEquals(
+            47,
+            $resistor->getColorsValue(['yellow', 'violet'])
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class ResistorColorDuoTest extends TestCase
     public function testWhiteAndRed(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(92, $resistor->getColorsValue(['white', 'red']));
+        $this->assertEquals(
+            92,
+            $resistor->getColorsValue(['white', 'red'])
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class ResistorColorDuoTest extends TestCase
     public function testOrangeAndOrange(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(33, $resistor->getColorsValue(['orange', 'orange']));
+        $this->assertEquals(
+            33,
+            $resistor->getColorsValue(['orange', 'orange'])
+        );
     }
 
     /**
@@ -69,7 +84,10 @@ class ResistorColorDuoTest extends TestCase
     public function testIgnoreAdditionalColors(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(51, $resistor->getColorsValue(['green', 'brown', 'orange']));
+        $this->assertEquals(
+            51,
+            $resistor->getColorsValue(['green', 'brown', 'orange'])
+        );
     }
 
     /**
@@ -79,6 +97,9 @@ class ResistorColorDuoTest extends TestCase
     public function testBlackAndBrownOneDigit(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals(1, $resistor->getColorsValue(['black', 'brown']));
+        $this->assertEquals(
+            1,
+            $resistor->getColorsValue(['black', 'brown'])
+        );
     }
 }

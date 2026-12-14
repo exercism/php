@@ -21,7 +21,10 @@ class RotationalCipherTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals({{ export(case.expected) }}, $rotationalCipher->rotate({{ export(case.input.text) }}, {{ export(case.input.shiftKey) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $rotationalCipher->rotate({{ export(case.input.text) }}, {{ export(case.input.shiftKey) }})
+        );
     }
     {%- endfor ~%}
 }

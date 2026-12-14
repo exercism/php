@@ -19,7 +19,10 @@ class MicroBlogTest extends TestCase
     public function testEnglishLanguageShort(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('Hi', $microBlog->truncate('Hi'));
+        $this->assertEquals(
+            'Hi',
+            $microBlog->truncate('Hi')
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class MicroBlogTest extends TestCase
     public function testEnglishLanguageLong(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('Hello', $microBlog->truncate('Hello there'));
+        $this->assertEquals(
+            'Hello',
+            $microBlog->truncate('Hello there')
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class MicroBlogTest extends TestCase
     public function testGermanLanguageShortBroth(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('brühe', $microBlog->truncate('brühe'));
+        $this->assertEquals(
+            'brühe',
+            $microBlog->truncate('brühe')
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class MicroBlogTest extends TestCase
     public function testGermanLanguageLongBearCarpetBeards(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('Bärte', $microBlog->truncate('Bärteppich'));
+        $this->assertEquals(
+            'Bärte',
+            $microBlog->truncate('Bärteppich')
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class MicroBlogTest extends TestCase
     public function testBulgarianLanguageShortGood(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('Добър', $microBlog->truncate('Добър'));
+        $this->assertEquals(
+            'Добър',
+            $microBlog->truncate('Добър')
+        );
     }
 
     /**
@@ -69,7 +84,10 @@ class MicroBlogTest extends TestCase
     public function testGreekLanguageShortHealth(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('υγειά', $microBlog->truncate('υγειά'));
+        $this->assertEquals(
+            'υγειά',
+            $microBlog->truncate('υγειά')
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class MicroBlogTest extends TestCase
     public function testMathsShort(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('a=πr²', $microBlog->truncate('a=πr²'));
+        $this->assertEquals(
+            'a=πr²',
+            $microBlog->truncate('a=πr²')
+        );
     }
 
     /**
@@ -89,7 +110,10 @@ class MicroBlogTest extends TestCase
     public function testMathsLong(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('∅⊊ℕ⊊ℤ', $microBlog->truncate('∅⊊ℕ⊊ℤ⊊ℚ⊊ℝ⊊ℂ'));
+        $this->assertEquals(
+            '∅⊊ℕ⊊ℤ',
+            $microBlog->truncate('∅⊊ℕ⊊ℤ⊊ℚ⊊ℝ⊊ℂ')
+        );
     }
 
     /**
@@ -99,7 +123,10 @@ class MicroBlogTest extends TestCase
     public function testEnglishAndEmojiShort(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('Fly 🛫', $microBlog->truncate('Fly 🛫'));
+        $this->assertEquals(
+            'Fly 🛫',
+            $microBlog->truncate('Fly 🛫')
+        );
     }
 
     /**
@@ -109,7 +136,10 @@ class MicroBlogTest extends TestCase
     public function testEmojiShort(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('💇', $microBlog->truncate('💇'));
+        $this->assertEquals(
+            '💇',
+            $microBlog->truncate('💇')
+        );
     }
 
     /**
@@ -119,7 +149,10 @@ class MicroBlogTest extends TestCase
     public function testEmojiLong(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('❄🌡🤧🤒🏥', $microBlog->truncate('❄🌡🤧🤒🏥🕰😀'));
+        $this->assertEquals(
+            '❄🌡🤧🤒🏥',
+            $microBlog->truncate('❄🌡🤧🤒🏥🕰😀')
+        );
     }
 
     /**
@@ -129,6 +162,9 @@ class MicroBlogTest extends TestCase
     public function testRoyalFlush(): void
     {
         $microBlog = new MicroBlog();
-        $this->assertEquals('🃎🂸🃅🃋🃍', $microBlog->truncate('🃎🂸🃅🃋🃍🃁🃊'));
+        $this->assertEquals(
+            '🃎🂸🃅🃋🃍',
+            $microBlog->truncate('🃎🂸🃅🃋🃍🃁🃊')
+        );
     }
 }

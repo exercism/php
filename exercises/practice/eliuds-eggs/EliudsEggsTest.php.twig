@@ -21,7 +21,10 @@ class EliudsEggsTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $eliudsEggs = new EliudsEggs();
-        $this->assertEquals({{ export(case.expected) }}, $eliudsEggs->eggCount({{ export(case.input.number) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $eliudsEggs->eggCount({{ export(case.input.number) }})
+        );
     }
     {%- endfor ~%}
 }

@@ -21,7 +21,10 @@ class ResistorColorDuoTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $resistor = new ResistorColorDuo();
-        $this->assertEquals({{ export(case.expected) }}, $resistor->getColorsValue({{ export(case.input.colors) }}));
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $resistor->getColorsValue({{ export(case.input.colors) }})
+        );
     }
     {%- endfor ~%}
 }

@@ -19,7 +19,10 @@ class BobTest extends TestCase
     public function testAskingAQuestion(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('Does this cryogenic chamber make me look fat?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo('Does this cryogenic chamber make me look fat?')
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class BobTest extends TestCase
     public function testShouting(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whoa, chill out!', $bob->respondTo('WATCH OUT!'));
+        $this->assertEquals(
+            'Whoa, chill out!',
+            $bob->respondTo('WATCH OUT!')
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class BobTest extends TestCase
     public function testForcefulQuestion(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Calm down, I know what I\'m doing!', $bob->respondTo('WHAT\'S GOING ON?'));
+        $this->assertEquals(
+            'Calm down, I know what I\'m doing!',
+            $bob->respondTo('WHAT\'S GOING ON?')
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class BobTest extends TestCase
     public function testSilence(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Fine. Be that way!', $bob->respondTo(''));
+        $this->assertEquals(
+            'Fine. Be that way!',
+            $bob->respondTo('')
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class BobTest extends TestCase
     public function testStatingSomething(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('Tom-ay-to, tom-aaaah-to.'));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('Tom-ay-to, tom-aaaah-to.')
+        );
     }
 
     /**
@@ -69,7 +84,10 @@ class BobTest extends TestCase
     public function testAskingANumericQuestion(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('You are, what, like 15?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo('You are, what, like 15?')
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class BobTest extends TestCase
     public function testAskingGibberish(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('fffbbcbeab?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo('fffbbcbeab?')
+        );
     }
 
     /**
@@ -89,7 +110,10 @@ class BobTest extends TestCase
     public function testQuestionWithNoLetters(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('4?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo('4?')
+        );
     }
 
     /**
@@ -99,7 +123,10 @@ class BobTest extends TestCase
     public function testNonLettersWithQuestion(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo(':) ?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo(':) ?')
+        );
     }
 
     /**
@@ -109,7 +136,10 @@ class BobTest extends TestCase
     public function testPrattlingOn(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('Wait! Hang on. Are you going to be OK?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo('Wait! Hang on. Are you going to be OK?')
+        );
     }
 
     /**
@@ -119,7 +149,10 @@ class BobTest extends TestCase
     public function testEndingWithWhitespace(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('Okay if like my  spacebar  quite a bit?   '));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo('Okay if like my  spacebar  quite a bit?   ')
+        );
     }
 
     /**
@@ -129,9 +162,10 @@ class BobTest extends TestCase
     public function testMultipleLineQuestion(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Sure.', $bob->respondTo('
-Does this cryogenic chamber make
- me look fat?'));
+        $this->assertEquals(
+            'Sure.',
+            $bob->respondTo("\nDoes this cryogenic chamber make\n me look fat?")
+        );
     }
 
     /**
@@ -141,7 +175,10 @@ Does this cryogenic chamber make
     public function testShoutingGibberish(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whoa, chill out!', $bob->respondTo('FCECDFCAAB'));
+        $this->assertEquals(
+            'Whoa, chill out!',
+            $bob->respondTo('FCECDFCAAB')
+        );
     }
 
     /**
@@ -151,7 +188,10 @@ Does this cryogenic chamber make
     public function testShoutingAStatementContainingAQuestionMark(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whoa, chill out!', $bob->respondTo('DO LIONS EAT PEOPLE? AHHHHH.'));
+        $this->assertEquals(
+            'Whoa, chill out!',
+            $bob->respondTo('DO LIONS EAT PEOPLE? AHHHHH.')
+        );
     }
 
     /**
@@ -161,7 +201,10 @@ Does this cryogenic chamber make
     public function testShoutingNumbers(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whoa, chill out!', $bob->respondTo('1, 2, 3 GO!'));
+        $this->assertEquals(
+            'Whoa, chill out!',
+            $bob->respondTo('1, 2, 3 GO!')
+        );
     }
 
     /**
@@ -171,7 +214,10 @@ Does this cryogenic chamber make
     public function testShoutingWithSpecialCharacters(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whoa, chill out!', $bob->respondTo('ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!'));
+        $this->assertEquals(
+            'Whoa, chill out!',
+            $bob->respondTo('ZOMG THE %^*@#$(*^ ZOMBIES ARE COMING!!11!!1!')
+        );
     }
 
     /**
@@ -181,7 +227,10 @@ Does this cryogenic chamber make
     public function testShoutingWithNoExclamationMark(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whoa, chill out!', $bob->respondTo('I HATE THE DENTIST'));
+        $this->assertEquals(
+            'Whoa, chill out!',
+            $bob->respondTo('I HATE THE DENTIST')
+        );
     }
 
     /**
@@ -191,7 +240,10 @@ Does this cryogenic chamber make
     public function testProlongedSilence(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Fine. Be that way!', $bob->respondTo('          '));
+        $this->assertEquals(
+            'Fine. Be that way!',
+            $bob->respondTo('          ')
+        );
     }
 
     /**
@@ -201,7 +253,10 @@ Does this cryogenic chamber make
     public function testAlternateSilence(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Fine. Be that way!', $bob->respondTo('										'));
+        $this->assertEquals(
+            'Fine. Be that way!',
+            $bob->respondTo("\t\t\t\t\t\t\t\t\t\t")
+        );
     }
 
     /**
@@ -211,8 +266,10 @@ Does this cryogenic chamber make
     public function testOtherWhitespace(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Fine. Be that way!', $bob->respondTo('
- 	'));
+        $this->assertEquals(
+            'Fine. Be that way!',
+            $bob->respondTo("\n\r \t")
+        );
     }
 
     /**
@@ -222,7 +279,10 @@ Does this cryogenic chamber make
     public function testTalkingForcefully(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('Hi there!'));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('Hi there!')
+        );
     }
 
     /**
@@ -232,7 +292,10 @@ Does this cryogenic chamber make
     public function testUsingAcronymsInRegularSpeech(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('It\'s OK if you don\'t want to go work for NASA.'));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('It\'s OK if you don\'t want to go work for NASA.')
+        );
     }
 
     /**
@@ -242,7 +305,10 @@ Does this cryogenic chamber make
     public function testNoLetters(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('1, 2, 3'));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('1, 2, 3')
+        );
     }
 
     /**
@@ -252,7 +318,10 @@ Does this cryogenic chamber make
     public function testStatementContainingQuestionMark(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('Ending with ? means a question.'));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('Ending with ? means a question.')
+        );
     }
 
     /**
@@ -262,7 +331,10 @@ Does this cryogenic chamber make
     public function testStartingWithWhitespace(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('         hmmmmmmm...'));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('         hmmmmmmm...')
+        );
     }
 
     /**
@@ -272,6 +344,9 @@ Does this cryogenic chamber make
     public function testNonQuestionEndingWithWhitespace(): void
     {
         $bob = new Bob();
-        $this->assertEquals('Whatever.', $bob->respondTo('This is a statement ending with whitespace      '));
+        $this->assertEquals(
+            'Whatever.',
+            $bob->respondTo('This is a statement ending with whitespace      ')
+        );
     }
 }

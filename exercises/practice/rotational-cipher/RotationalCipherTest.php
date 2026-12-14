@@ -19,7 +19,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateABy0SameOutputAsInput(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('a', $rotationalCipher->rotate('a', 0));
+        $this->assertEquals(
+            'a',
+            $rotationalCipher->rotate('a', 0)
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateABy1(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('b', $rotationalCipher->rotate('a', 1));
+        $this->assertEquals(
+            'b',
+            $rotationalCipher->rotate('a', 1)
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateABy26SameOutputAsInput(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('a', $rotationalCipher->rotate('a', 26));
+        $this->assertEquals(
+            'a',
+            $rotationalCipher->rotate('a', 26)
+        );
     }
 
     /**
@@ -49,7 +58,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateMBy13(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('z', $rotationalCipher->rotate('m', 13));
+        $this->assertEquals(
+            'z',
+            $rotationalCipher->rotate('m', 13)
+        );
     }
 
     /**
@@ -59,7 +71,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateNBy13WithWrapAroundAlphabet(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('a', $rotationalCipher->rotate('n', 13));
+        $this->assertEquals(
+            'a',
+            $rotationalCipher->rotate('n', 13)
+        );
     }
 
     /**
@@ -69,7 +84,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateCapitalLetters(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('TRL', $rotationalCipher->rotate('OMG', 5));
+        $this->assertEquals(
+            'TRL',
+            $rotationalCipher->rotate('OMG', 5)
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateSpaces(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('T R L', $rotationalCipher->rotate('O M G', 5));
+        $this->assertEquals(
+            'T R L',
+            $rotationalCipher->rotate('O M G', 5)
+        );
     }
 
     /**
@@ -89,7 +110,10 @@ class RotationalCipherTest extends TestCase
     public function testRotateNumbers(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('Xiwxmrk 1 2 3 xiwxmrk', $rotationalCipher->rotate('Testing 1 2 3 testing', 4));
+        $this->assertEquals(
+            'Xiwxmrk 1 2 3 xiwxmrk',
+            $rotationalCipher->rotate('Testing 1 2 3 testing', 4)
+        );
     }
 
     /**
@@ -99,7 +123,10 @@ class RotationalCipherTest extends TestCase
     public function testRotatePunctuation(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('Gzo\'n zvo, Bmviyhv!', $rotationalCipher->rotate('Let\'s eat, Grandma!', 21));
+        $this->assertEquals(
+            'Gzo\'n zvo, Bmviyhv!',
+            $rotationalCipher->rotate('Let\'s eat, Grandma!', 21)
+        );
     }
 
     /**
@@ -109,6 +136,9 @@ class RotationalCipherTest extends TestCase
     public function testRotateAllLetters(): void
     {
         $rotationalCipher = new RotationalCipher();
-        $this->assertEquals('Gur dhvpx oebja sbk whzcf bire gur ynml qbt.', $rotationalCipher->rotate('The quick brown fox jumps over the lazy dog.', 13));
+        $this->assertEquals(
+            'Gur dhvpx oebja sbk whzcf bire gur ynml qbt.',
+            $rotationalCipher->rotate('The quick brown fox jumps over the lazy dog.', 13)
+        );
     }
 }

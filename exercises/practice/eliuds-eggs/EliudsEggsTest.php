@@ -19,7 +19,10 @@ class EliudsEggsTest extends TestCase
     public function test0Eggs(): void
     {
         $eliudsEggs = new EliudsEggs();
-        $this->assertEquals(0, $eliudsEggs->eggCount(0));
+        $this->assertEquals(
+            0,
+            $eliudsEggs->eggCount(0)
+        );
     }
 
     /**
@@ -29,7 +32,10 @@ class EliudsEggsTest extends TestCase
     public function test1Egg(): void
     {
         $eliudsEggs = new EliudsEggs();
-        $this->assertEquals(1, $eliudsEggs->eggCount(16));
+        $this->assertEquals(
+            1,
+            $eliudsEggs->eggCount(16)
+        );
     }
 
     /**
@@ -39,7 +45,10 @@ class EliudsEggsTest extends TestCase
     public function test4Eggs(): void
     {
         $eliudsEggs = new EliudsEggs();
-        $this->assertEquals(4, $eliudsEggs->eggCount(89));
+        $this->assertEquals(
+            4,
+            $eliudsEggs->eggCount(89)
+        );
     }
 
     /**
@@ -49,6 +58,9 @@ class EliudsEggsTest extends TestCase
     public function test13Eggs(): void
     {
         $eliudsEggs = new EliudsEggs();
-        $this->assertEquals(13, $eliudsEggs->eggCount(2000000000));
+        $this->assertEquals(
+            13,
+            $eliudsEggs->eggCount(2000000000)
+        );
     }
 }
