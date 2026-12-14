@@ -13,74 +13,56 @@ class RailFenceCipherTest extends TestCase
     }
 
     /**
-     * uuid 46dc5c50-5538-401d-93a5-41102680d068
+     * uuid: 46dc5c50-5538-401d-93a5-41102680d068
      */
     #[TestDox('Encode with two rails')]
     public function testEncodeWithTwoRails(): void
     {
-        $plainText = "XOXOXOXOXOXOXOXOXO";
-        $rails = 2;
-        $expected = "XXXXXXXXXOOOOOOOOO";
-        $this->assertEquals($expected, encode($plainText, $rails));
+        $this->assertEquals('XXXXXXXXXOOOOOOOOO', encode('XOXOXOXOXOXOXOXOXO', 2));
     }
 
     /**
-     * uuid 25691697-fbd8-4278-8c38-b84068b7bc29
+     * uuid: 25691697-fbd8-4278-8c38-b84068b7bc29
      */
     #[TestDox('Encode with three rails')]
     public function testEncodeWithThreeRails(): void
     {
-        $plainText = "WEAREDISCOVEREDFLEEATONCE";
-        $rails = 3;
-        $expected = "WECRLTEERDSOEEFEAOCAIVDEN";
-        $this->assertEquals($expected, encode($plainText, $rails));
+        $this->assertEquals('WECRLTEERDSOEEFEAOCAIVDEN', encode('WEAREDISCOVEREDFLEEATONCE', 3));
     }
 
     /**
-     * uuid 384f0fea-1442-4f1a-a7c4-5cbc2044002c
+     * uuid: 384f0fea-1442-4f1a-a7c4-5cbc2044002c
      */
     #[TestDox('Encode with ending in the middle')]
     public function testEncodeWithEndingInTheMiddle(): void
     {
-        $plainText = "EXERCISES";
-        $rails = 4;
-        $expected = "ESXIEECSR";
-        $this->assertEquals($expected, encode($plainText, $rails));
+        $this->assertEquals('ESXIEECSR', encode('EXERCISES', 4));
     }
 
     /**
-     * uuid cd525b17-ec34-45ef-8f0e-4f27c24a7127
+     * uuid: cd525b17-ec34-45ef-8f0e-4f27c24a7127
      */
     #[TestDox('Decode with three rails')]
     public function testDecodeWithThreeRails(): void
     {
-        $encryptedText = "TEITELHDVLSNHDTISEIIEA";
-        $rails = 3;
-        $expected = "THEDEVILISINTHEDETAILS";
-        $this->assertEquals($expected, decode($encryptedText, $rails));
+        $this->assertEquals('THEDEVILISINTHEDETAILS', decode('TEITELHDVLSNHDTISEIIEA', 3));
     }
 
     /**
-     * uuid dd7b4a98-1a52-4e5c-9499-cbb117833507
+     * uuid: dd7b4a98-1a52-4e5c-9499-cbb117833507
      */
     #[TestDox('Decode with five rails')]
     public function testDecodeWithFiveRails(): void
     {
-        $encryptedText = "EIEXMSMESAORIWSCE";
-        $rails = 5;
-        $expected = "EXERCISMISAWESOME";
-        $this->assertEquals($expected, decode($encryptedText, $rails));
+        $this->assertEquals('EXERCISMISAWESOME', decode('EIEXMSMESAORIWSCE', 5));
     }
 
     /**
-     * uuid 93e1ecf4-fac9-45d9-9cd2-591f47d3b8d3
+     * uuid: 93e1ecf4-fac9-45d9-9cd2-591f47d3b8d3
      */
     #[TestDox('Decode with six rails')]
     public function testDecodeWithSixRails(): void
     {
-        $encryptedText = "133714114238148966225439541018335470986172518171757571896261";
-        $rails = 6;
-        $expected = "112358132134558914423337761098715972584418167651094617711286";
-        $this->assertEquals($expected, decode($encryptedText, $rails));
+        $this->assertEquals('112358132134558914423337761098715972584418167651094617711286', decode('133714114238148966225439541018335470986172518171757571896261', 6));
     }
 }

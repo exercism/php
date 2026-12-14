@@ -1,0 +1,34 @@
+<?php
+
+{%- set functions = {
+    'colorCode': 'colorCode',
+    'colors': 'getAllColors',
+}
+~%}
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ResistorColorTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'ResistorColor.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in (group.cases is defined ? group.cases : [group]) ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertEquals({{ export(case.expected) }}, {{ functions[case.property] }}({{ case.input | map(value => export(value)) | join(', ') }}));
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}

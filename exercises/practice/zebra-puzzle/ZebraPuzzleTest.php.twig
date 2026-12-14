@@ -1,0 +1,33 @@
+<?php
+
+{%- set methods = {
+    'drinksWater': 'waterDrinker',
+    'ownsZebra': 'zebraOwner',
+}
+~%}
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ZebraPuzzleTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'ZebraPuzzle.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox('{{ case.description | first | upper }}{{ case.description | slice(1) }}')]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $zebraPuzzle = new ZebraPuzzle();
+        $this->assertEquals({{ export(case.expected) }}, $zebraPuzzle->{{ methods[case.property] }}());
+    }
+    {%- endfor ~%}
+}
