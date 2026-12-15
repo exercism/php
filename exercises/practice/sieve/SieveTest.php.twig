@@ -21,7 +21,7 @@ class SieveTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $this->assertEquals(
-            {{ export_wrapped(case.expected, 12, 1) }},
+            {{ export_filled(case.expected, 12, 1) }},
             sieve({{ export(case.input.limit) }})
         );
     }

@@ -12,8 +12,10 @@ final class LineUpTest extends TestCase
         require_once('LineUp.php');
     }
 
-    /** uuid: 7760d1b8-4864-4db4-953b-0fa7c047dbc0 */
-     #[TestDox('Format smallest non-exceptional ordinal numeral 4')]
+    /**
+     * uuid: 7760d1b8-4864-4db4-953b-0fa7c047dbc0
+     */
+    #[TestDox('Format smallest non-exceptional ordinal numeral 4')]
     public function testFormatSmallestNonExceptionalOrdinalNumeral4(): void
     {
         $this->assertSame(
@@ -22,8 +24,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: e8b7c715-6baa-4f7b-8fb3-2fa48044ab7a */
-     #[TestDox('Format greatest single digit non-exceptional ordinal numeral 9')]
+    /**
+     * uuid: e8b7c715-6baa-4f7b-8fb3-2fa48044ab7a
+     */
+    #[TestDox('Format greatest single digit non-exceptional ordinal numeral 9')]
     public function testFormatGreatestSingleDigitNonExceptionalOrdinalNumeral9(): void
     {
         $this->assertSame(
@@ -32,8 +36,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: f370aae9-7ae7-4247-90ce-e8ff8c6934df */
-     #[TestDox('Format non-exceptional ordinal numeral 5')]
+    /**
+     * uuid: f370aae9-7ae7-4247-90ce-e8ff8c6934df
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 5')]
     public function testFormatNonExceptionalOrdinalNumeral5(): void
     {
         $this->assertSame(
@@ -42,8 +48,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 37f10dea-42a2-49de-bb92-0b690b677908 */
-     #[TestDox('Format non-exceptional ordinal numeral 6')]
+    /**
+     * uuid: 37f10dea-42a2-49de-bb92-0b690b677908
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 6')]
     public function testFormatNonExceptionalOrdinalNumeral6(): void
     {
         $this->assertSame(
@@ -52,8 +60,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: d8dfb9a2-3a1f-4fee-9dae-01af3600054e */
-     #[TestDox('Format non-exceptional ordinal numeral 7')]
+    /**
+     * uuid: d8dfb9a2-3a1f-4fee-9dae-01af3600054e
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 7')]
     public function testFormatNonExceptionalOrdinalNumeral7(): void
     {
         $this->assertSame(
@@ -62,8 +72,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 505ec372-1803-42b1-9377-6934890fd055 */
-     #[TestDox('Format non-exceptional ordinal numeral 8')]
+    /**
+     * uuid: 505ec372-1803-42b1-9377-6934890fd055
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 8')]
     public function testFormatNonExceptionalOrdinalNumeral8(): void
     {
         $this->assertSame(
@@ -72,8 +84,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 8267072d-be1f-4f70-b34a-76b7557a47b9 */
-     #[TestDox('Format exceptional ordinal numeral 1')]
+    /**
+     * uuid: 8267072d-be1f-4f70-b34a-76b7557a47b9
+     */
+    #[TestDox('Format exceptional ordinal numeral 1')]
     public function testFormatExceptionalOrdinalNumeral1(): void
     {
         $this->assertSame(
@@ -82,8 +96,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 4d8753cb-0364-4b29-84b8-4374a4fa2e3f */
-     #[TestDox('Format exceptional ordinal numeral 2')]
+    /**
+     * uuid: 4d8753cb-0364-4b29-84b8-4374a4fa2e3f
+     */
+    #[TestDox('Format exceptional ordinal numeral 2')]
     public function testFormatExceptionalOrdinalNumeral2(): void
     {
         $this->assertSame(
@@ -92,8 +108,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 8d44c223-3a7e-4f48-a0ca-78e67bf98aa7 */
-     #[TestDox('Format exceptional ordinal numeral 3')]
+    /**
+     * uuid: 8d44c223-3a7e-4f48-a0ca-78e67bf98aa7
+     */
+    #[TestDox('Format exceptional ordinal numeral 3')]
     public function testFormatExceptionalOrdinalNumeral3(): void
     {
         $this->assertSame(
@@ -102,8 +120,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 6c4f6c88-b306-4f40-bc78-97cdd583c21a */
-     #[TestDox('Format smallest two digit non-exceptional ordinal numeral 10')]
+    /**
+     * uuid: 6c4f6c88-b306-4f40-bc78-97cdd583c21a
+     */
+    #[TestDox('Format smallest two digit non-exceptional ordinal numeral 10')]
     public function testFormatSmallestTwoDigitNonExceptionalOrdinalNumeral10(): void
     {
         $this->assertSame(
@@ -112,8 +132,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: e257a43f-d2b1-457a-97df-25f0923fc62a */
-     #[TestDox('Format non-exceptional ordinal numeral 11')]
+    /**
+     * uuid: e257a43f-d2b1-457a-97df-25f0923fc62a
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 11')]
     public function testFormatNonExceptionalOrdinalNumeral11(): void
     {
         $this->assertSame(
@@ -122,8 +144,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: bb1db695-4d64-457f-81b8-4f5a2107e3f4 */
-     #[TestDox('Format non-exceptional ordinal numeral 12')]
+    /**
+     * uuid: bb1db695-4d64-457f-81b8-4f5a2107e3f4
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 12')]
     public function testFormatNonExceptionalOrdinalNumeral12(): void
     {
         $this->assertSame(
@@ -132,8 +156,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 60a3187c-9403-4835-97de-4f10ebfd63e2 */
-     #[TestDox('Format non-exceptional ordinal numeral 13')]
+    /**
+     * uuid: 60a3187c-9403-4835-97de-4f10ebfd63e2
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 13')]
     public function testFormatNonExceptionalOrdinalNumeral13(): void
     {
         $this->assertSame(
@@ -142,8 +168,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 2bdcebc5-c029-4874-b6cc-e9bec80d603a */
-     #[TestDox('Format exceptional ordinal numeral 21')]
+    /**
+     * uuid: 2bdcebc5-c029-4874-b6cc-e9bec80d603a
+     */
+    #[TestDox('Format exceptional ordinal numeral 21')]
     public function testFormatExceptionalOrdinalNumeral21(): void
     {
         $this->assertSame(
@@ -152,8 +180,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: a98e2e22-ab41-4557-a7c2-efedc19c16da */
-     #[TestDox('format exceptional ordinal numeral 22 ending in nd even though it is a multiple of 11')]
+    /**
+     * uuid: a98e2e22-ab41-4557-a7c2-efedc19c16da
+     */
+    #[TestDox('Format exceptional ordinal numeral 22 ending in nd even though it is a multiple of 11')]
     public function testFormatExceptionalOrdinalNumeral22EndingInNdEvenThoughItIsAMultipleOf11(): void
     {
         $this->assertSame(
@@ -162,8 +192,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: ab45d2fb-e0ee-4016-b605-76917584db0a */
-     #[TestDox('format exceptional ordinal numeral 33 ending in rd even though it is a multiple of 11')]
+    /**
+     * uuid: ab45d2fb-e0ee-4016-b605-76917584db0a
+     */
+    #[TestDox('Format exceptional ordinal numeral 33 ending in rd even though it is a multiple of 11')]
     public function testFormatExceptionalOrdinalNumeral33EndingInRdEvenThoughItIsAMultipleOf11(): void
     {
         $this->assertSame(
@@ -172,8 +204,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: c9243603-9f17-45b3-9a41-db9ebdbf08e1 */
-     #[TestDox('format exceptional ordinal numeral 52 ending in nd even though it is a multiple of 13')]
+    /**
+     * uuid: c9243603-9f17-45b3-9a41-db9ebdbf08e1
+     */
+    #[TestDox('Format exceptional ordinal numeral 52 ending in nd even though it is a multiple of 13')]
     public function testFormatExceptionalOrdinalNumeral52EndingInNdEvenThoughItIsAMultipleOf13(): void
     {
         $this->assertSame(
@@ -182,8 +216,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 74ee2317-0295-49d2-baf0-d56bcefa14e3 */
-     #[TestDox('Format exceptional ordinal numeral 62')]
+    /**
+     * uuid: 74ee2317-0295-49d2-baf0-d56bcefa14e3
+     */
+    #[TestDox('Format exceptional ordinal numeral 62')]
     public function testFormatExceptionalOrdinalNumeral62(): void
     {
         $this->assertSame(
@@ -192,9 +228,11 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 3f6c408c-4331-42b6-bb6c-3ad0823e568a */
-     #[TestDox('format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12')]
-    public function testFormatNonExceptionalOrdinalNumeral72EndingInNdEvenThoughItIsAMultipleOf12(): void
+    /**
+     * uuid: 3f6c408c-4331-42b6-bb6c-3ad0823e568a
+     */
+    #[TestDox('Format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12')]
+    public function testFormatExceptionalOrdinalNumeral72EndingInNdEvenThoughItIsAMultipleOf12(): void
     {
         $this->assertSame(
             'Ugo, you are the 72nd customer we serve today. Thank you!',
@@ -202,8 +240,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 8db52cd9-9689-413f-a812-6c36fcfd0d07 */
-     #[TestDox('format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13')]
+    /**
+     * uuid: 8db52cd9-9689-413f-a812-6c36fcfd0d07
+     */
+    #[TestDox('Format exceptional ordinal numeral 91 ending in st even though it is a multiple of 13')]
     public function testFormatExceptionalOrdinalNumeral91EndingInStEvenThoughItIsAMultipleOf13(): void
     {
         $this->assertSame(
@@ -212,9 +252,11 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: b37c332d-7f68-40e3-8503-e43cbd67a0c4 */
-     #[TestDox('Format exceptional ordinal numeral 100')]
-    public function testFormatExceptionalOrdinalNumeral100(): void
+    /**
+     * uuid: b37c332d-7f68-40e3-8503-e43cbd67a0c4
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 100')]
+    public function testFormatNonExceptionalOrdinalNumeral100(): void
     {
         $this->assertSame(
             'John, you are the 100th customer we serve today. Thank you!',
@@ -222,8 +264,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 0375f250-ce92-4195-9555-00e28ccc4d99 */
-     #[TestDox('Format exceptional ordinal numeral 101')]
+    /**
+     * uuid: 0375f250-ce92-4195-9555-00e28ccc4d99
+     */
+    #[TestDox('Format exceptional ordinal numeral 101')]
     public function testFormatExceptionalOrdinalNumeral101(): void
     {
         $this->assertSame(
@@ -232,8 +276,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 0d8a4974-9a8a-45a4-aca7-a9fb473c9836 */
-     #[TestDox('Format non-exceptional ordinal numeral 112')]
+    /**
+     * uuid: 0d8a4974-9a8a-45a4-aca7-a9fb473c9836
+     */
+    #[TestDox('Format non-exceptional ordinal numeral 112')]
     public function testFormatNonExceptionalOrdinalNumeral112(): void
     {
         $this->assertSame(
@@ -242,8 +288,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 06b62efe-199e-4ce7-970d-4bf73945713f */
-     #[TestDox('Format exceptional ordinal numeral 123')]
+    /**
+     * uuid: 06b62efe-199e-4ce7-970d-4bf73945713f
+     */
+    #[TestDox('Format exceptional ordinal numeral 123')]
     public function testFormatExceptionalOrdinalNumeral123(): void
     {
         $this->assertSame(
@@ -252,8 +300,10 @@ final class LineUpTest extends TestCase
         );
     }
 
-    /** uuid: 6792c54e-59a7-4faf-839a-c4bb61014229 */
-     #[TestDox('format large number 972 ending in nd even though it is a multiple of 12')]
+    /**
+     * uuid: 6792c54e-59a7-4faf-839a-c4bb61014229
+     */
+    #[TestDox('Format large number 972 ending in nd even though it is a multiple of 12')]
     public function testFormatLargeNumber972EndingInNdEvenThoughItIsAMultipleOf12(): void
     {
         $this->assertSame(

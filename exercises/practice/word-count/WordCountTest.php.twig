@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class WordCountTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'WordCount.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertEquals(
+            {{ export_wrapped(case.expected, 12, 1) }},
+            wordCount({{ export(case.input.sentence) }})
+        );
+    }
+    {%- endfor ~%}
+}

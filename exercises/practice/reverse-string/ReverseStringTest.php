@@ -45,7 +45,7 @@ class ReverseStringTest extends TestCase
     #[TestDox('A sentence with punctuation')]
     public function testASentenceWithPunctuation(): void
     {
-        $this->assertEquals('!yrgnuh m\'I', reverseString('I\'m hungry!'));
+        $this->assertEquals("!yrgnuh m'I", reverseString("I'm hungry!"));
     }
 
     /**
