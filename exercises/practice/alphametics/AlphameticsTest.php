@@ -89,12 +89,8 @@ class AlphameticsTest extends TestCase
         $alphametics = new Alphametics();
         $this->assertEquals(
             [
-                'N' => 7,
-                'O' => 4,
-                'T' => 9,
-                'L' => 1,
-                'A' => 0,
-                'E' => 2,
+                'N' => 7, 'O' => 4, 'T' => 9, 'L' => 1,
+                'A' => 0, 'E' => 2,
             ],
             $alphametics->solve('NO + NO + TOO == LATE')
         );
@@ -109,13 +105,8 @@ class AlphameticsTest extends TestCase
         $alphametics = new Alphametics();
         $this->assertEquals(
             [
-                'E' => 4,
-                'G' => 2,
-                'H' => 5,
-                'I' => 0,
-                'L' => 1,
-                'S' => 9,
-                'T' => 7,
+                'E' => 4, 'G' => 2, 'H' => 5, 'I' => 0,
+                'L' => 1, 'S' => 9, 'T' => 7,
             ],
             $alphametics->solve('HE + SEES + THE == LIGHT')
         );
@@ -130,14 +121,8 @@ class AlphameticsTest extends TestCase
         $alphametics = new Alphametics();
         $this->assertEquals(
             [
-                'S' => 9,
-                'E' => 5,
-                'N' => 6,
-                'D' => 7,
-                'M' => 1,
-                'O' => 0,
-                'R' => 8,
-                'Y' => 2,
+                'S' => 9, 'E' => 5, 'N' => 6, 'D' => 7,
+                'M' => 1, 'O' => 0, 'R' => 8, 'Y' => 2,
             ],
             $alphametics->solve('SEND + MORE == MONEY')
         );
@@ -152,16 +137,9 @@ class AlphameticsTest extends TestCase
         $alphametics = new Alphametics();
         $this->assertEquals(
             [
-                'A' => 5,
-                'D' => 3,
-                'E' => 4,
-                'F' => 7,
-                'G' => 8,
-                'N' => 0,
-                'O' => 2,
-                'R' => 1,
-                'S' => 6,
-                'T' => 9,
+                'A' => 5, 'D' => 3, 'E' => 4, 'F' => 7,
+                'G' => 8, 'N' => 0, 'O' => 2, 'R' => 1,
+                'S' => 6, 'T' => 9,
             ],
             $alphametics->solve(
                 'AND + A + STRONG + OFFENSE + AS + A' .
@@ -179,16 +157,9 @@ class AlphameticsTest extends TestCase
         $alphametics = new Alphametics();
         $this->assertEquals(
             [
-                'A' => 1,
-                'E' => 0,
-                'F' => 5,
-                'H' => 8,
-                'I' => 7,
-                'L' => 2,
-                'O' => 6,
-                'R' => 3,
-                'S' => 4,
-                'T' => 9,
+                'A' => 1, 'E' => 0, 'F' => 5, 'H' => 8,
+                'I' => 7, 'L' => 2, 'O' => 6, 'R' => 3,
+                'S' => 4, 'T' => 9,
             ],
             $alphametics->solve(
                 'THIS + A + FIRE + THEREFORE + FOR + ALL' .

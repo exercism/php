@@ -35,7 +35,7 @@ class AlphameticsTest extends TestCase
     {
         $alphametics = new Alphametics();
         $this->assertEquals(
-            {{ export_wrapped(case.expected, 12, 1) }},
+            {{ export_filled(case.expected, 12, 1) }},
             $alphametics->solve({{ _self.puzzle(case.input.puzzle, '            ', 20) }})
         );
     }
