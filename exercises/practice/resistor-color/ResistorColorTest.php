@@ -56,16 +56,8 @@ class ResistorColorTest extends TestCase
     {
         $this->assertEquals(
             [
-                'black',
-                'brown',
-                'red',
-                'orange',
-                'yellow',
-                'green',
-                'blue',
-                'violet',
-                'grey',
-                'white',
+                'black', 'brown', 'red', 'orange', 'yellow',
+                'green', 'blue', 'violet', 'grey', 'white',
             ],
             getAllColors()
         );
