@@ -46,8 +46,8 @@ class BobTest extends TestCase
     {
         $bob = new Bob();
         $this->assertEquals(
-            'Calm down, I know what I\'m doing!',
-            $bob->respondTo('WHAT\'S GOING ON?')
+            "Calm down, I know what I'm doing!",
+            $bob->respondTo("WHAT'S GOING ON?")
         );
     }
 
@@ -294,7 +294,7 @@ class BobTest extends TestCase
         $bob = new Bob();
         $this->assertEquals(
             'Whatever.',
-            $bob->respondTo('It\'s OK if you don\'t want to go work for NASA.')
+            $bob->respondTo("It's OK if you don't want to go work for NASA.")
         );
     }
 

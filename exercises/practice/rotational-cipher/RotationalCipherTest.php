@@ -124,8 +124,8 @@ class RotationalCipherTest extends TestCase
     {
         $rotationalCipher = new RotationalCipher();
         $this->assertEquals(
-            'Gzo\'n zvo, Bmviyhv!',
-            $rotationalCipher->rotate('Let\'s eat, Grandma!', 21)
+            "Gzo'n zvo, Bmviyhv!",
+            $rotationalCipher->rotate("Let's eat, Grandma!", 21)
         );
     }
 
