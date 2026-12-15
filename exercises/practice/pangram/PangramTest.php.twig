@@ -17,7 +17,7 @@ class PangramTest extends TestCase
     /**
      * uuid: {{ case.uuid }}
      */
-    #[TestDox({{ testdox(case) }})]
+    #[TestDox({{ case.uuid == '7138e389-83e4-4c6e-8413-1e40a0076951' ? export(case.description) : testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
         $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(

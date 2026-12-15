@@ -114,7 +114,7 @@ class PangramTest extends TestCase
     /**
      * uuid: 7138e389-83e4-4c6e-8413-1e40a0076951
      */
-    #[TestDox('A-m and A-M are 26 different characters but not a pangram')]
+    #[TestDox('a-m and A-M are 26 different characters but not a pangram')]
     public function testAMAndAMAre26DifferentCharactersButNotAPangram(): void
     {
         $this->assertFalse(
