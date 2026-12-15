@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class PangramTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Pangram.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ case.uuid == '7138e389-83e4-4c6e-8413-1e40a0076951' ? export(case.description) : testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(
+            isPangram({{ export(case.input.sentence) }})
+        );
+    }
+    {%- endfor ~%}
+
+    /*
+     * PHP track addons
+     */
+    #[TestDox('Unicode mixed into pangram')]
+    public function testPangramMixedWithUnicode(): void
+    {
+        $this->assertTrue(isPangram('Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich.'));
+    }
+}

@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class IsogramTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Isogram.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}(
+            isIsogram({{ export(case.input.phrase) }})
+        );
+    }
+    {%- endfor ~%}
+}
