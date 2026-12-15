@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class AtbashCipherTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'AtbashCipher.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in group.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            {{ case.property }}({{ export(case.input.phrase) }})
+        );
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}

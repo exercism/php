@@ -19,7 +19,10 @@ class ZebraPuzzleTest extends TestCase
     public function testResidentWhoDrinksWater(): void
     {
         $zebraPuzzle = new ZebraPuzzle();
-        $this->assertEquals('Norwegian', $zebraPuzzle->waterDrinker());
+        $this->assertEquals(
+            'Norwegian',
+            $zebraPuzzle->waterDrinker()
+        );
     }
 
     /**
@@ -29,6 +32,9 @@ class ZebraPuzzleTest extends TestCase
     public function testResidentWhoOwnsZebra(): void
     {
         $zebraPuzzle = new ZebraPuzzle();
-        $this->assertEquals('Japanese', $zebraPuzzle->zebraOwner());
+        $this->assertEquals(
+            'Japanese',
+            $zebraPuzzle->zebraOwner()
+        );
     }
 }
