@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ProverbTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Proverb.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $proverb = new Proverb();
+        $this->assertEquals(
+            {{ export_wrapped(case.expected, 12, 1) }},
+            $proverb->recite({{ export_wrapped(case.input.strings, 12, 17) }})
+        );
+    }
+    {%- endfor ~%}
+}

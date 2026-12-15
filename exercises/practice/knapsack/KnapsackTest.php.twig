@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class KnapsackTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Knapsack.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $knapsack = new Knapsack();
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $knapsack->getMaximumValue({{ export(case.input.maximumWeight) }}, {{ export_wrapped(case.input.items, 12, 34) }})
+        );
+    }
+    {%- endfor ~%}
+}

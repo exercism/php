@@ -15,31 +15,40 @@ class IsbnVerifierTest extends TestCase
     /**
      * uuid: 0caa3eac-d2e3-4c29-8df8-b188bc8c9292
      */
-    #[TestDox('Valid ISBN')]
+    #[TestDox('Valid isbn')]
     public function testValidIsbn(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(true, $isbnVerifier->isValid('3-598-21508-8'));
+        $this->assertSame(
+            true,
+            $isbnVerifier->isValid('3-598-21508-8')
+        );
     }
 
     /**
      * uuid: 19f76b53-7c24-45f8-87b8-4604d0ccd248
      */
-    #[TestDox('Invalid ISBN check digit')]
+    #[TestDox('Invalid isbn check digit')]
     public function testInvalidIsbnCheckDigit(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-21508-9'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-21508-9')
+        );
     }
 
     /**
      * uuid: 4164bfee-fb0a-4a1c-9f70-64c6a1903dcd
      */
-    #[TestDox('Valid ISBN with a check digit of 10')]
+    #[TestDox('Valid isbn with a check digit of 10')]
     public function testValidIsbnWithACheckDigitOf10(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(true, $isbnVerifier->isValid('3-598-21507-X'));
+        $this->assertSame(
+            true,
+            $isbnVerifier->isValid('3-598-21507-X')
+        );
     }
 
     /**
@@ -49,27 +58,36 @@ class IsbnVerifierTest extends TestCase
     public function testCheckDigitIsACharacterOtherThanX(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-21507-A'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-21507-A')
+        );
     }
 
     /**
      * uuid: 9416f4a5-fe01-4b61-a07b-eb75892ef562
      */
-    #[TestDox('Invalid check digit in ISBN is not treated as zero')]
+    #[TestDox('Invalid check digit in isbn is not treated as zero')]
     public function testInvalidCheckDigitInIsbnIsNotTreatedAsZero(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('4-598-21507-B'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('4-598-21507-B')
+        );
     }
 
     /**
      * uuid: c19ba0c4-014f-4dc3-a63f-ff9aefc9b5ec
      */
-    #[TestDox('Invalid character in ISBN is not treated as zero')]
+    #[TestDox('Invalid character in isbn is not treated as zero')]
     public function testInvalidCharacterInIsbnIsNotTreatedAsZero(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-P1581-X'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-P1581-X')
+        );
     }
 
     /**
@@ -79,7 +97,10 @@ class IsbnVerifierTest extends TestCase
     public function testXIsOnlyValidAsACheckDigit(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-2X507-9'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-2X507-9')
+        );
     }
 
     /**
@@ -89,7 +110,10 @@ class IsbnVerifierTest extends TestCase
     public function testOnlyOneCheckDigitIsAllowed(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-21508-96'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-21508-96')
+        );
     }
 
     /**
@@ -99,87 +123,114 @@ class IsbnVerifierTest extends TestCase
     public function testXIsNotSubstitutedByTheValue10(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-2X507-5'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-2X507-5')
+        );
     }
 
     /**
      * uuid: f6294e61-7e79-46b3-977b-f48789a4945b
      */
-    #[TestDox('Valid ISBN without separating dashes')]
+    #[TestDox('Valid isbn without separating dashes')]
     public function testValidIsbnWithoutSeparatingDashes(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(true, $isbnVerifier->isValid('3598215088'));
+        $this->assertSame(
+            true,
+            $isbnVerifier->isValid('3598215088')
+        );
     }
 
     /**
      * uuid: 185ab99b-3a1b-45f3-aeec-b80d80b07f0b
      */
-    #[TestDox('ISBN without separating dashes and X as check digit')]
+    #[TestDox('Isbn without separating dashes and X as check digit')]
     public function testIsbnWithoutSeparatingDashesAndXAsCheckDigit(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(true, $isbnVerifier->isValid('359821507X'));
+        $this->assertSame(
+            true,
+            $isbnVerifier->isValid('359821507X')
+        );
     }
 
     /**
      * uuid: 7725a837-ec8e-4528-a92a-d981dd8cf3e2
      */
-    #[TestDox('ISBN without check digit and dashes')]
+    #[TestDox('Isbn without check digit and dashes')]
     public function testIsbnWithoutCheckDigitAndDashes(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('359821507'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('359821507')
+        );
     }
 
     /**
      * uuid: 47e4dfba-9c20-46ed-9958-4d3190630bdf
      */
-    #[TestDox('Too long ISBN and no dashes')]
+    #[TestDox('Too long isbn and no dashes')]
     public function testTooLongIsbnAndNoDashes(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3598215078X'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3598215078X')
+        );
     }
 
     /**
      * uuid: 737f4e91-cbba-4175-95bf-ae630b41fb60
      */
-    #[TestDox('Too short ISBN')]
+    #[TestDox('Too short isbn')]
     public function testTooShortIsbn(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('00'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('00')
+        );
     }
 
     /**
      * uuid: 5458a128-a9b6-4ff8-8afb-674e74567cef
      */
-    #[TestDox('ISBN without check digit')]
+    #[TestDox('Isbn without check digit')]
     public function testIsbnWithoutCheckDigit(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-21507'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-21507')
+        );
     }
 
     /**
      * uuid: 70b6ad83-d0a2-4ca7-a4d5-a9ab731800f7
      */
     #[TestDox('Check digit of X should not be used for 0')]
-    public function testCheckDigitOfXShouldNotBeUsedForZero(): void
+    public function testCheckDigitOfXShouldNotBeUsedFor0(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3-598-21515-X'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3-598-21515-X')
+        );
     }
 
     /**
      * uuid: 94610459-55ab-4c35-9b93-ff6ea1a8e562
      */
-    #[TestDox('Empty ISBN')]
+    #[TestDox('Empty isbn')]
     public function testEmptyIsbn(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid(''));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('')
+        );
     }
 
     /**
@@ -189,7 +240,10 @@ class IsbnVerifierTest extends TestCase
     public function testInputIs9Characters(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('134456729'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('134456729')
+        );
     }
 
     /**
@@ -199,26 +253,35 @@ class IsbnVerifierTest extends TestCase
     public function testInvalidCharactersAreNotIgnoredAfterCheckingLength(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3132P34035'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3132P34035')
+        );
     }
 
     /**
      * uuid: daad3e58-ce00-4395-8a8e-e3eded1cdc86
      */
     #[TestDox('Invalid characters are not ignored before checking length')]
-    public function testCatchInvalidCharactersInOnOtherwiseValidIsbn(): void
+    public function testInvalidCharactersAreNotIgnoredBeforeCheckingLength(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('3598P215088'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('3598P215088')
+        );
     }
 
     /**
      * uuid: fb5e48d8-7c03-4bfb-a088-b101df16fdc3
      */
-    #[TestDox('Input is too long but contains a valid ISBN')]
+    #[TestDox('Input is too long but contains a valid isbn')]
     public function testInputIsTooLongButContainsAValidIsbn(): void
     {
         $isbnVerifier = new IsbnVerifier();
-        $this->assertSame(false, $isbnVerifier->isValid('98245726788'));
+        $this->assertSame(
+            false,
+            $isbnVerifier->isValid('98245726788')
+        );
     }
 }

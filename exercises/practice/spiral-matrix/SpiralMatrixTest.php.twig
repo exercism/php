@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class SpiralMatrixTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'SpiralMatrix.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $spiralMatrix = new SpiralMatrix();
+        $this->assertEquals(
+            {{ export_wrapped(case.expected, 12, 1) }},
+            $spiralMatrix->draw({{ export(case.input.size) }})
+        );
+    }
+    {%- endfor ~%}
+}

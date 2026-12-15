@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class YachtTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Yacht.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $yacht = new Yacht();
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $yacht->score({{ export(case.input.dice) }}, {{ export(case.input.category) }})
+        );
+    }
+    {%- endfor ~%}
+}
