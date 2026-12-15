@@ -40,7 +40,7 @@ Test cases marked with `include = false` in `.meta/tests.toml` are left out.
 Use `--check` to only compare the existing files with the generated ones.
 See `exercises/practice/list-ops/ListOpsTest.php.twig` for an example template.
 Templates can use the Twig functions registered in `src/Command/TestGenerate.php`.
-`export`, `export_wrapped` and `testdox` are documented in `src/Service/TemplateFunctions.php`.
+`export`, `export_wrapped` and `export_filled` are documented in `src/Service/Exporter.php`, and `testdox` in `src/Service/TemplateFunctions.php`.
 
 ## Development
 

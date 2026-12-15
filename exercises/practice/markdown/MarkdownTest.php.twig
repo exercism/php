@@ -1,9 +1,5 @@
 <?php
 
-{%- macro string(value) -%}
-    {{- value matches '/[\\n\\r\\t]/' ? '"' ~ value|replace({'\\': '\\\\', '"': '\\"', '$': '\\$', "\n": '\\n', "\r": '\\r', "\t": '\\t'}) ~ '"' : export(value) -}}
-{%- endmacro ~%}
-
 declare(strict_types=1);
 
 use PHPUnit\Framework\Attributes\TestDox;
@@ -26,7 +22,7 @@ class MarkdownTest extends TestCase
     {
         $this->assertEquals(
             {{ export(case.expected) }},
-            parseMarkdown({{ _self.string(case.input.markdown) }})
+            parseMarkdown({{ export(case.input.markdown) }})
         );
     }
     {%- endfor ~%}

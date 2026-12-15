@@ -21,8 +21,8 @@ class EtlTest extends TestCase
     public function {{ testfn(case.description) }}(): void
     {
         $this->assertEquals(
-            {{ export_wrapped(case.expected, 12, 1) }},
-            transform({{ export_wrapped(case.input.legacy, 12, 11) }})
+            {{ export_filled(case.expected, 12, 1) }},
+            transform({{ export_filled(case.input.legacy, 12, 11) }})
         );
     }
     {%- endfor ~%}

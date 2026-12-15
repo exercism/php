@@ -29,7 +29,7 @@ class BookStoreTest extends TestCase
     {
         $this->assertEquals(
             {{ export(case.expected) }},
-            total({{ export_wrapped(case.input.basket, 12, 7) }})
+            total({{ export_filled(case.input.basket, 12, 7) }})
         );
     }
     {%- endfor ~%}

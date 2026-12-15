@@ -196,21 +196,7 @@ class BookStoreTest extends TestCase
         $this->assertEquals(
             10240,
             total([
-                1,
-                1,
-                2,
-                2,
-                3,
-                3,
-                4,
-                5,
-                1,
-                1,
-                2,
-                2,
-                3,
-                3,
-                4,
+                1, 1, 2, 2, 3, 3, 4, 5, 1, 1, 2, 2, 3, 3, 4,
                 5,
             ])
         );
@@ -225,28 +211,8 @@ class BookStoreTest extends TestCase
         $this->assertEquals(
             14560,
             total([
-                1,
-                1,
-                1,
-                1,
-                1,
-                1,
-                2,
-                2,
-                2,
-                2,
-                2,
-                2,
-                3,
-                3,
-                3,
-                3,
-                3,
-                3,
-                4,
-                4,
-                5,
-                5,
+                1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3,
+                3, 3, 3, 4, 4, 5, 5,
             ])
         );
     }
@@ -272,21 +238,7 @@ class BookStoreTest extends TestCase
         $this->assertEquals(
             10000,
             total([
-                1,
-                2,
-                2,
-                3,
-                3,
-                3,
-                4,
-                4,
-                4,
-                4,
-                5,
-                5,
-                5,
-                5,
-                5,
+                1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5,
             ])
         );
     }

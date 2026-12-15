@@ -129,15 +129,15 @@ class WordCountTest extends TestCase
         $this->assertEquals(
             [
                 'first' => 1,
-                'don\'t' => 2,
+                "don't" => 2,
                 'laugh' => 1,
                 'then' => 1,
                 'cry' => 1,
-                'you\'re' => 1,
+                "you're" => 1,
                 'getting' => 1,
                 'it' => 1,
             ],
-            wordCount('\'First: don\'t laugh. Then: don\'t cry. You\'re getting it.\'')
+            wordCount("'First: don't laugh. Then: don't cry. You're getting it.'")
         );
     }
 
@@ -150,13 +150,13 @@ class WordCountTest extends TestCase
         $this->assertEquals(
             [
                 'joe' => 1,
-                'can\'t' => 1,
+                "can't" => 1,
                 'tell' => 1,
                 'between' => 1,
                 'large' => 2,
                 'and' => 1,
             ],
-            wordCount('Joe can\'t tell between \'large\' and large.')
+            wordCount("Joe can't tell between 'large' and large.")
         );
     }
 
@@ -169,7 +169,7 @@ class WordCountTest extends TestCase
         $this->assertEquals(
             [
                 'joe' => 1,
-                'can\'t' => 1,
+                "can't" => 1,
                 'tell' => 1,
                 'between' => 1,
                 'app' => 1,
@@ -177,7 +177,7 @@ class WordCountTest extends TestCase
                 'and' => 1,
                 'a' => 1,
             ],
-            wordCount('Joe can\'t tell between app, apple and a.')
+            wordCount("Joe can't tell between app, apple and a.")
         );
     }
 
@@ -212,8 +212,8 @@ class WordCountTest extends TestCase
     public function testQuotationForWordWithApostrophe(): void
     {
         $this->assertEquals(
-            ['can' => 1, 'can\'t' => 2],
-            wordCount('can, can\'t, \'can\'t\'')
+            ['can' => 1, "can't" => 2],
+            wordCount("can, can't, 'can't'")
         );
     }
 }

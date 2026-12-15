@@ -9,6 +9,7 @@ use App\Model\CanonicalData\LabeledTest;
 use App\Model\CanonicalData\LabeledTestGroup;
 use App\Model\CanonicalData\LabeledTestItem;
 use App\Service\Configlet;
+use App\Service\Exporter;
 use App\Service\PathResolver;
 use App\Service\TemplateFunctions;
 use InvalidArgumentException;
@@ -107,8 +108,9 @@ class TestGenerate
         // 4. foreach tests files, check if there is a twig file
         $twigLoader = new ArrayLoader();
         $twigEnvironment = new Environment($twigLoader, ['strict_variables' => true, 'autoescape' => false]);
-        $twigEnvironment->addFunction(new TwigFunction('export', TemplateFunctions::export(...)));
-        $twigEnvironment->addFunction(new TwigFunction('export_wrapped', TemplateFunctions::exportWrapped(...)));
+        $twigEnvironment->addFunction(new TwigFunction('export', Exporter::export(...)));
+        $twigEnvironment->addFunction(new TwigFunction('export_wrapped', Exporter::exportWrapped(...)));
+        $twigEnvironment->addFunction(new TwigFunction('export_filled', Exporter::exportFilled(...)));
         $twigEnvironment->addFunction(new TwigFunction('testdox', TemplateFunctions::testdox(...), [
             'is_variadic' => true,
         ]));
