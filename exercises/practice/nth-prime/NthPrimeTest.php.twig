@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class NthPrimeTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'NthPrime.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(Exception::class);
+
+        prime({{ export(case.input.number) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            prime({{ export(case.input.number) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}

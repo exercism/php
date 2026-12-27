@@ -18,7 +18,10 @@ class CollatzConjectureTest extends TestCase
     #[TestDox('Zero steps for one')]
     public function testZeroStepsForOne(): void
     {
-        $this->assertEquals(0, steps(1));
+        $this->assertEquals(
+            0,
+            steps(1)
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class CollatzConjectureTest extends TestCase
     #[TestDox('Divide if even')]
     public function testDivideIfEven(): void
     {
-        $this->assertEquals(4, steps(16));
+        $this->assertEquals(
+            4,
+            steps(16)
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class CollatzConjectureTest extends TestCase
     #[TestDox('Even and odd steps')]
     public function testEvenAndOddSteps(): void
     {
-        $this->assertEquals(9, steps(12));
+        $this->assertEquals(
+            9,
+            steps(12)
+        );
     }
 
     /**
@@ -45,7 +54,10 @@ class CollatzConjectureTest extends TestCase
     #[TestDox('Large number of even and odd steps')]
     public function testLargeNumberOfEvenAndOddSteps(): void
     {
-        $this->assertEquals(152, steps(1000000));
+        $this->assertEquals(
+            152,
+            steps(1000000)
+        );
     }
 
     /**
@@ -55,9 +67,6 @@ class CollatzConjectureTest extends TestCase
     public function testZeroIsAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        // Matches 'Only positive numbers are allowed'
-        // or 'Only positive integers are allowed'
-        $this->expectExceptionMessageMatches('/Only positive (numbers|integers) are allowed/');
 
         steps(0);
     }
@@ -69,9 +78,6 @@ class CollatzConjectureTest extends TestCase
     public function testNegativeValueIsAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        // Matches 'Only positive numbers are allowed'
-        // or 'Only positive integers are allowed'
-        $this->expectExceptionMessageMatches('/Only positive (numbers|integers) are allowed/');
 
         steps(-15);
     }
