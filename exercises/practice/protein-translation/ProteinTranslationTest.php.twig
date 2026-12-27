@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ProteinTranslationTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'ProteinTranslation.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $translator = new ProteinTranslation();
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage({{ export(case.expected.error) }});
+
+        $translator->getProteins({{ export(case.input.strand) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            $translator->getProteins({{ export(case.input.strand) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}

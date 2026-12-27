@@ -18,9 +18,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> Empty message')]
     public function testCalculateTransmitSequencesEmptyMessage(): void
     {
-        $message  = [];
-        $expected = [];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            [],
+            transmitSequence([])
+        );
     }
 
     /**
@@ -29,9 +30,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> 0x00 is transmitted as 0x0000')]
     public function testCalculateTransmitSequences0x00IsTransmittedAs0x0000(): void
     {
-        $message  = ["0x00"];
-        $expected = ["0x00", "0x00"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            ['0x00', '0x00'],
+            transmitSequence(['0x00'])
+        );
     }
 
     /**
@@ -40,9 +42,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> 0x02 is transmitted as 0x0300')]
     public function testCalculateTransmitSequences0x02IsTransmittedAs0x0300(): void
     {
-        $message  = ["0x02"];
-        $expected = ["0x03", "0x00"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            ['0x03', '0x00'],
+            transmitSequence(['0x02'])
+        );
     }
 
     /**
@@ -51,9 +54,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> 0x06 is transmitted as 0x0600')]
     public function testCalculateTransmitSequences0x06IsTransmittedAs0x0600(): void
     {
-        $message  = ["0x06"];
-        $expected = ["0x06", "0x00"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            ['0x06', '0x00'],
+            transmitSequence(['0x06'])
+        );
     }
 
     /**
@@ -62,9 +66,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> 0x05 is transmitted as 0x0581')]
     public function testCalculateTransmitSequences0x05IsTransmittedAs0x0581(): void
     {
-        $message  = ["0x05"];
-        $expected = ["0x05", "0x81"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            ['0x05', '0x81'],
+            transmitSequence(['0x05'])
+        );
     }
 
     /**
@@ -73,9 +78,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> 0x29 is transmitted as 0x2881')]
     public function testCalculateTransmitSequences0x29IsTransmittedAs0x2881(): void
     {
-        $message  = ["0x29"];
-        $expected = ["0x28", "0x81"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            ['0x28', '0x81'],
+            transmitSequence(['0x29'])
+        );
     }
 
     /**
@@ -84,9 +90,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> 0xc001c0de is transmitted as 0xc000711be1')]
     public function testCalculateTransmitSequences0xc001c0deIsTransmittedAs0xc000711be1(): void
     {
-        $message  = ["0xc0", "0x01", "0xc0", "0xde"];
-        $expected = ["0xc0", "0x00", "0x71", "0x1b", "0xe1"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            ['0xc0', '0x00', '0x71', '0x1b', '0xe1'],
+            transmitSequence(['0xc0', '0x01', '0xc0', '0xde'])
+        );
     }
 
     /**
@@ -95,9 +102,25 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> Six byte message')]
     public function testCalculateTransmitSequencesSixByteMessage(): void
     {
-        $message  = ["0x47", "0x72", "0x65", "0x61", "0x74", "0x21"];
-        $expected = ["0x47", "0xb8", "0x99", "0xac", "0x17", "0xa0", "0x84"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            [
+                '0x47',
+                '0xb8',
+                '0x99',
+                '0xac',
+                '0x17',
+                '0xa0',
+                '0x84',
+            ],
+            transmitSequence([
+                '0x47',
+                '0x72',
+                '0x65',
+                '0x61',
+                '0x74',
+                '0x21',
+            ])
+        );
     }
 
     /**
@@ -106,9 +129,27 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> Seven byte message')]
     public function testCalculateTransmitSequencesSevenByteMessage(): void
     {
-        $message  = ["0x47", "0x72", "0x65", "0x61", "0x74", "0x31", "0x21"];
-        $expected = ["0x47", "0xb8", "0x99", "0xac", "0x17", "0xa0", "0xc5", "0x42"];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            [
+                '0x47',
+                '0xb8',
+                '0x99',
+                '0xac',
+                '0x17',
+                '0xa0',
+                '0xc5',
+                '0x42',
+            ],
+            transmitSequence([
+                '0x47',
+                '0x72',
+                '0x65',
+                '0x61',
+                '0x74',
+                '0x31',
+                '0x21',
+            ])
+        );
     }
 
     /**
@@ -117,29 +158,30 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> Eight byte message')]
     public function testCalculateTransmitSequencesEightByteMessage(): void
     {
-        $message = [
-            "0xc0",
-            "0x01",
-            "0x13",
-            "0x37",
-            "0xc0",
-            "0xde",
-            "0x21",
-            "0x21"
-        ];
-        $expected = [
-            "0xc0",
-            "0x00",
-            "0x44",
-            "0x66",
-            "0x7d",
-            "0x06",
-            "0x78",
-            "0x42",
-            "0x21",
-            "0x81"
-        ];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            [
+                '0xc0',
+                '0x00',
+                '0x44',
+                '0x66',
+                '0x7d',
+                '0x06',
+                '0x78',
+                '0x42',
+                '0x21',
+                '0x81',
+            ],
+            transmitSequence([
+                '0xc0',
+                '0x01',
+                '0x13',
+                '0x37',
+                '0xc0',
+                '0xde',
+                '0x21',
+                '0x21',
+            ])
+        );
     }
 
     /**
@@ -148,54 +190,55 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Calculate transmit sequences -> Twenty byte message')]
     public function testCalculateTransmitSequencesTwentyByteMessage(): void
     {
-        $message = [
-            "0x45",
-            "0x78",
-            "0x65",
-            "0x72",
-            "0x63",
-            "0x69",
-            "0x73",
-            "0x6d",
-            "0x20",
-            "0x69",
-            "0x73",
-            "0x20",
-            "0x61",
-            "0x77",
-            "0x65",
-            "0x73",
-            "0x6f",
-            "0x6d",
-            "0x65",
-            "0x21"
-        ];
-        $expected = [
-            "0x44",
-            "0xbd",
-            "0x18",
-            "0xaf",
-            "0x27",
-            "0x1b",
-            "0xa5",
-            "0xe7",
-            "0x6c",
-            "0x90",
-            "0x1b",
-            "0x2e",
-            "0x33",
-            "0x03",
-            "0x84",
-            "0xee",
-            "0x65",
-            "0xb8",
-            "0xdb",
-            "0xed",
-            "0xd7",
-            "0x28",
-            "0x84"
-        ];
-        $this->assertEquals($expected, transmitSequence($message));
+        $this->assertEquals(
+            [
+                '0x44',
+                '0xbd',
+                '0x18',
+                '0xaf',
+                '0x27',
+                '0x1b',
+                '0xa5',
+                '0xe7',
+                '0x6c',
+                '0x90',
+                '0x1b',
+                '0x2e',
+                '0x33',
+                '0x03',
+                '0x84',
+                '0xee',
+                '0x65',
+                '0xb8',
+                '0xdb',
+                '0xed',
+                '0xd7',
+                '0x28',
+                '0x84',
+            ],
+            transmitSequence([
+                '0x45',
+                '0x78',
+                '0x65',
+                '0x72',
+                '0x63',
+                '0x69',
+                '0x73',
+                '0x6d',
+                '0x20',
+                '0x69',
+                '0x73',
+                '0x20',
+                '0x61',
+                '0x77',
+                '0x65',
+                '0x73',
+                '0x6f',
+                '0x6d',
+                '0x65',
+                '0x21',
+            ])
+        );
     }
 
     /**
@@ -204,9 +247,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Empty message')]
     public function testDecodeReceivedMessagesEmptyMessage(): void
     {
-        $message  = [];
-        $expected = [];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            [],
+            decodeMessage([])
+        );
     }
 
     /**
@@ -215,9 +259,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Zero message')]
     public function testDecodeReceivedMessagesZeroMessage(): void
     {
-        $message  = ["0x00", "0x00"];
-        $expected = ["0x00"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0x00'],
+            decodeMessage(['0x00', '0x00'])
+        );
     }
 
     /**
@@ -226,9 +271,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> 0x0300 is decoded to 0x02')]
     public function testDecodeReceivedMessages0x0300IsDecodedTo0x02(): void
     {
-        $message  = ["0x03", "0x00"];
-        $expected = ["0x02"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0x02'],
+            decodeMessage(['0x03', '0x00'])
+        );
     }
 
     /**
@@ -237,9 +283,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> 0x0581 is decoded to 0x05')]
     public function testDecodeReceivedMessages0x0581IsDecodedTo0x05(): void
     {
-        $message  = ["0x05", "0x81"];
-        $expected = ["0x05"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0x05'],
+            decodeMessage(['0x05', '0x81'])
+        );
     }
 
     /**
@@ -248,9 +295,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> 0x2881 is decoded to 0x29')]
     public function testDecodeReceivedMessages0x2881IsDecodedTo0x29(): void
     {
-        $message  = ["0x28", "0x81"];
-        $expected = ["0x29"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0x29'],
+            decodeMessage(['0x28', '0x81'])
+        );
     }
 
     /**
@@ -259,10 +307,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> First byte has wrong parity')]
     public function testDecodeReceivedMessagesFirstByteHasWrongParity(): void
     {
-        $message = ["0x07", "0x00"];
         $this->expectException(Exception::class);
         $this->expectExceptionMessageMatches('/wrong parity/');
-        decodeMessage($message);
+
+        decodeMessage(['0x07', '0x00']);
     }
 
     /**
@@ -271,10 +319,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Second byte has wrong parity')]
     public function testDecodeReceivedMessagesSecondByteHasWrongParity(): void
     {
-        $message = ["0x03", "0x68"];
         $this->expectException(Exception::class);
         $this->expectExceptionMessageMatches('/wrong parity/');
-        decodeMessage($message);
+
+        decodeMessage(['0x03', '0x68']);
     }
 
     /**
@@ -283,9 +331,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> 0xcf4b00 is decoded to 0xce94')]
     public function testDecodeReceivedMessages0xcf4b00IsDecodedTo0xce94(): void
     {
-        $message  = ["0xcf", "0x4b", "0x00"];
-        $expected = ["0xce", "0x94"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0xce', '0x94'],
+            decodeMessage(['0xcf', '0x4b', '0x00'])
+        );
     }
 
     /**
@@ -294,9 +343,10 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> 0xe2566500 is decoded to 0xe2ad90')]
     public function testDecodeReceivedMessages0xe2566500IsDecodedTo0xe2ad90(): void
     {
-        $message  = ["0xe2", "0x56", "0x65", "0x00"];
-        $expected = ["0xe2", "0xad", "0x90"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0xe2', '0xad', '0x90'],
+            decodeMessage(['0xe2', '0x56', '0x65', '0x00'])
+        );
     }
 
     /**
@@ -305,9 +355,18 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Six byte message')]
     public function testDecodeReceivedMessagesSixByteMessage(): void
     {
-        $message  = ["0x47", "0xb8", "0x99", "0xac", "0x17", "0xa0", "0x84"];
-        $expected = ["0x47", "0x72", "0x65", "0x61", "0x74", "0x21"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            ['0x47', '0x72', '0x65', '0x61', '0x74', '0x21'],
+            decodeMessage([
+                '0x47',
+                '0xb8',
+                '0x99',
+                '0xac',
+                '0x17',
+                '0xa0',
+                '0x84',
+            ])
+        );
     }
 
     /**
@@ -316,9 +375,27 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Seven byte message')]
     public function testDecodeReceivedMessagesSevenByteMessage(): void
     {
-        $message  = ["0x47", "0xb8", "0x99", "0xac", "0x17", "0xa0", "0xc5", "0x42"];
-        $expected = ["0x47", "0x72", "0x65", "0x61", "0x74", "0x31", "0x21"];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            [
+                '0x47',
+                '0x72',
+                '0x65',
+                '0x61',
+                '0x74',
+                '0x31',
+                '0x21',
+            ],
+            decodeMessage([
+                '0x47',
+                '0xb8',
+                '0x99',
+                '0xac',
+                '0x17',
+                '0xa0',
+                '0xc5',
+                '0x42',
+            ])
+        );
     }
 
     /**
@@ -327,10 +404,19 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Last byte has wrong parity')]
     public function testDecodeReceivedMessagesLastByteHasWrongParity(): void
     {
-        $message = ["0x47", "0xb8", "0x99", "0xac", "0x17", "0xa0", "0xc5", "0x43"];
         $this->expectException(Exception::class);
         $this->expectExceptionMessageMatches('/wrong parity/');
-        decodeMessage($message);
+
+        decodeMessage([
+            '0x47',
+            '0xb8',
+            '0x99',
+            '0xac',
+            '0x17',
+            '0xa0',
+            '0xc5',
+            '0x43',
+        ]);
     }
 
     /**
@@ -339,29 +425,30 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Eight byte message')]
     public function testDecodeReceivedMessagesEightByteMessage(): void
     {
-        $message = [
-            "0xc0",
-            "0x00",
-            "0x44",
-            "0x66",
-            "0x7d",
-            "0x06",
-            "0x78",
-            "0x42",
-            "0x21",
-            "0x81"
-        ];
-        $expected = [
-            "0xc0",
-            "0x01",
-            "0x13",
-            "0x37",
-            "0xc0",
-            "0xde",
-            "0x21",
-            "0x21"
-        ];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            [
+                '0xc0',
+                '0x01',
+                '0x13',
+                '0x37',
+                '0xc0',
+                '0xde',
+                '0x21',
+                '0x21',
+            ],
+            decodeMessage([
+                '0xc0',
+                '0x00',
+                '0x44',
+                '0x66',
+                '0x7d',
+                '0x06',
+                '0x78',
+                '0x42',
+                '0x21',
+                '0x81',
+            ])
+        );
     }
 
     /**
@@ -370,54 +457,55 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Twenty byte message')]
     public function testDecodeReceivedMessagesTwentyByteMessage(): void
     {
-        $message = [
-            "0x44",
-            "0xbd",
-            "0x18",
-            "0xaf",
-            "0x27",
-            "0x1b",
-            "0xa5",
-            "0xe7",
-            "0x6c",
-            "0x90",
-            "0x1b",
-            "0x2e",
-            "0x33",
-            "0x03",
-            "0x84",
-            "0xee",
-            "0x65",
-            "0xb8",
-            "0xdb",
-            "0xed",
-            "0xd7",
-            "0x28",
-            "0x84"
-        ];
-        $expected = [
-            "0x45",
-            "0x78",
-            "0x65",
-            "0x72",
-            "0x63",
-            "0x69",
-            "0x73",
-            "0x6d",
-            "0x20",
-            "0x69",
-            "0x73",
-            "0x20",
-            "0x61",
-            "0x77",
-            "0x65",
-            "0x73",
-            "0x6f",
-            "0x6d",
-            "0x65",
-            "0x21"
-        ];
-        $this->assertEquals($expected, decodeMessage($message));
+        $this->assertEquals(
+            [
+                '0x45',
+                '0x78',
+                '0x65',
+                '0x72',
+                '0x63',
+                '0x69',
+                '0x73',
+                '0x6d',
+                '0x20',
+                '0x69',
+                '0x73',
+                '0x20',
+                '0x61',
+                '0x77',
+                '0x65',
+                '0x73',
+                '0x6f',
+                '0x6d',
+                '0x65',
+                '0x21',
+            ],
+            decodeMessage([
+                '0x44',
+                '0xbd',
+                '0x18',
+                '0xaf',
+                '0x27',
+                '0x1b',
+                '0xa5',
+                '0xe7',
+                '0x6c',
+                '0x90',
+                '0x1b',
+                '0x2e',
+                '0x33',
+                '0x03',
+                '0x84',
+                '0xee',
+                '0x65',
+                '0xb8',
+                '0xdb',
+                '0xed',
+                '0xd7',
+                '0x28',
+                '0x84',
+            ])
+        );
     }
 
     /**
@@ -426,33 +514,33 @@ class IntergalacticTransmissionTest extends TestCase
     #[TestDox('Decode received messages -> Wrong parity on 16th byte')]
     public function testDecodeReceivedMessagesWrongParityOn16thByte(): void
     {
-        $message = [
-            "0x44",
-            "0xbd",
-            "0x18",
-            "0xaf",
-            "0x27",
-            "0x1b",
-            "0xa5",
-            "0xe7",
-            "0x6c",
-            "0x90",
-            "0x1b",
-            "0x2e",
-            "0x33",
-            "0x03",
-            "0x84",
-            "0xef",
-            "0x65",
-            "0xb8",
-            "0xdb",
-            "0xed",
-            "0xd7",
-            "0x28",
-            "0x84"
-        ];
         $this->expectException(Exception::class);
         $this->expectExceptionMessageMatches('/wrong parity/');
-        decodeMessage($message);
+
+        decodeMessage([
+            '0x44',
+            '0xbd',
+            '0x18',
+            '0xaf',
+            '0x27',
+            '0x1b',
+            '0xa5',
+            '0xe7',
+            '0x6c',
+            '0x90',
+            '0x1b',
+            '0x2e',
+            '0x33',
+            '0x03',
+            '0x84',
+            '0xef',
+            '0x65',
+            '0xb8',
+            '0xdb',
+            '0xed',
+            '0xd7',
+            '0x28',
+            '0x84',
+        ]);
     }
 }

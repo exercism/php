@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class HammingTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Hamming.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage({{ export(case.expected.error) }});
+
+        distance({{ export(case.input.strand1) }}, {{ export(case.input.strand2) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            distance({{ export(case.input.strand1) }}, {{ export(case.input.strand2) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}
