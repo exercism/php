@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class SeriesTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Series.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(Exception::class);
+
+        slices({{ export(case.input.series) }}, {{ export(case.input.sliceLength) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            slices({{ export(case.input.series) }}, {{ export(case.input.sliceLength) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}

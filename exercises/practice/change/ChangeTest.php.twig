@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ChangeTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Change.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+
+        findFewestCoins({{ export(case.input.coins) }}, {{ export(case.input.target) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            findFewestCoins({{ export(case.input.coins) }}, {{ export(case.input.target) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}
