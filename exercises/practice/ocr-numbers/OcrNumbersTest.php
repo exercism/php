@@ -64,6 +64,7 @@ class OcrNumbersTest extends TestCase
     public function testInputWithANumberOfLinesThatIsNotAMultipleOfFourRaisesAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Number of input lines is not a multiple of four'
 
         $input = [
             ' _ ',
@@ -80,6 +81,7 @@ class OcrNumbersTest extends TestCase
     public function testInputWithANumberOfColumnsThatIsNotAMultipleOfThreeRaisesAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Number of input columns is not a multiple of three'
 
         $input = [
             '    ',

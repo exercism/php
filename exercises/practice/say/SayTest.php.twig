@@ -22,12 +22,13 @@ class SayTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
 
-        say({{ export(case.input.number) }});
+        say({{ export_int(case.input.number) }});
 {% else %}
         $this->assertEquals(
             {{ export(case.expected) }},
-            say({{ export(case.input.number) }})
+            say({{ export_int(case.input.number) }})
         );
 {% endif %}
     }

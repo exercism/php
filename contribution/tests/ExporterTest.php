@@ -102,4 +102,19 @@ class ExporterTest extends TestCase
             ]
             PHP, Exporter::exportFilled($value, 0));
     }
+
+    public function testExportIntegerGroupsDecimalDigitsByThousands(): void
+    {
+        static::assertSame('1_000_000', Exporter::exportInteger(1_000_000));
+        static::assertSame('999', Exporter::exportInteger(999));
+        static::assertSame('-12_345', Exporter::exportInteger(-12_345));
+        static::assertSame('0', Exporter::exportInteger(0));
+    }
+
+    public function testExportIntegerGroupsHexOctalAndBinaryDigits(): void
+    {
+        static::assertSame('0x1A1B_2C3D', Exporter::exportInteger(0x1A1B_2C3D, 'hex'));
+        static::assertSame('0o123456_701234', Exporter::exportInteger(0o123456_701234, 'oct'));
+        static::assertSame('0b10_10111111', Exporter::exportInteger(0b10_10111111, 'bin'));
+    }
 }

@@ -139,6 +139,7 @@ class ChangeTest extends TestCase
     public function testErrorTestingForChangeSmallerThanTheSmallestOfCoins(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: "can't make target with given coins"
 
         findFewestCoins([5, 10], 3);
     }
@@ -150,6 +151,7 @@ class ChangeTest extends TestCase
     public function testErrorIfNoCombinationCanAddUpToTarget(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: "can't make target with given coins"
 
         findFewestCoins([5, 10], 94);
     }
@@ -161,6 +163,7 @@ class ChangeTest extends TestCase
     public function testCannotFindNegativeChangeValues(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: "target can't be negative"
 
         findFewestCoins([1, 2, 5], -5);
     }

@@ -152,7 +152,7 @@ class SayTest extends TestCase
     {
         $this->assertEquals(
             'one thousand',
-            say(1000)
+            say(1_000)
         );
     }
 
@@ -164,7 +164,7 @@ class SayTest extends TestCase
     {
         $this->assertEquals(
             'one thousand two hundred thirty-four',
-            say(1234)
+            say(1_234)
         );
     }
 
@@ -176,7 +176,7 @@ class SayTest extends TestCase
     {
         $this->assertEquals(
             'one million',
-            say(1000000)
+            say(1_000_000)
         );
     }
 
@@ -188,7 +188,7 @@ class SayTest extends TestCase
     {
         $this->assertEquals(
             'one million two thousand three hundred forty-five',
-            say(1002345)
+            say(1_002_345)
         );
     }
 
@@ -200,7 +200,7 @@ class SayTest extends TestCase
     {
         $this->assertEquals(
             'one billion',
-            say(1000000000)
+            say(1_000_000_000)
         );
     }
 
@@ -212,7 +212,7 @@ class SayTest extends TestCase
     {
         $this->assertEquals(
             'nine hundred eighty-seven billion six hundred fifty-four million three hundred twenty-one thousand one hundred twenty-three',
-            say(987654321123)
+            say(987_654_321_123)
         );
     }
 
@@ -223,6 +223,7 @@ class SayTest extends TestCase
     public function testNumbersBelowZeroAreOutOfRange(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'input out of range'
 
         say(-1);
     }
@@ -234,7 +235,8 @@ class SayTest extends TestCase
     public function testNumbersAbove999999999999AreOutOfRange(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'input out of range'
 
-        say(1000000000000);
+        say(1_000_000_000_000);
     }
 }

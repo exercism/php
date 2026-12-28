@@ -22,6 +22,7 @@ class OcrNumbersTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
 
 {% endif %}
         $input = [{% for row in case.input.rows %}

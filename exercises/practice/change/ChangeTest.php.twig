@@ -22,6 +22,7 @@ class ChangeTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
 
         findFewestCoins({{ export(case.input.coins) }}, {{ export(case.input.target) }});
 {% else %}

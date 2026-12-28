@@ -22,6 +22,7 @@ class SeriesTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(Exception::class);
+        // Reason: {{ export(case.expected.error) }}
 
         slices({{ export(case.input.series) }}, {{ export(case.input.sliceLength) }});
 {% else %}

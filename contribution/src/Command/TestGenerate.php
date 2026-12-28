@@ -111,6 +111,7 @@ class TestGenerate
         $twigEnvironment->addFunction(new TwigFunction('export', Exporter::export(...)));
         $twigEnvironment->addFunction(new TwigFunction('export_wrapped', Exporter::exportWrapped(...)));
         $twigEnvironment->addFunction(new TwigFunction('export_filled', Exporter::exportFilled(...)));
+        $twigEnvironment->addFunction(new TwigFunction('export_int', Exporter::exportInteger(...)));
         $twigEnvironment->addFunction(new TwigFunction('testdox', TemplateFunctions::testdox(...), [
             'is_variadic' => true,
         ]));

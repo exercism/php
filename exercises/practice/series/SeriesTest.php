@@ -91,6 +91,7 @@ class SeriesTest extends TestCase
     public function testSliceLengthIsTooLarge(): void
     {
         $this->expectException(Exception::class);
+        // Reason: 'slice length cannot be greater than series length'
 
         slices('12345', 6);
     }
@@ -102,6 +103,7 @@ class SeriesTest extends TestCase
     public function testSliceLengthIsWayTooLarge(): void
     {
         $this->expectException(Exception::class);
+        // Reason: 'slice length cannot be greater than series length'
 
         slices('12345', 42);
     }
@@ -113,6 +115,7 @@ class SeriesTest extends TestCase
     public function testSliceLengthCannotBeZero(): void
     {
         $this->expectException(Exception::class);
+        // Reason: 'slice length cannot be zero'
 
         slices('12345', 0);
     }
@@ -124,6 +127,7 @@ class SeriesTest extends TestCase
     public function testSliceLengthCannotBeNegative(): void
     {
         $this->expectException(Exception::class);
+        // Reason: 'slice length cannot be negative'
 
         slices('123', -1);
     }
@@ -135,6 +139,7 @@ class SeriesTest extends TestCase
     public function testEmptySeriesIsInvalid(): void
     {
         $this->expectException(Exception::class);
+        // Reason: 'series cannot be empty'
 
         slices('', 1);
     }
