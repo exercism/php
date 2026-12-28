@@ -104,13 +104,8 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0x47',
-                '0xb8',
-                '0x99',
-                '0xac',
-                '0x17',
-                '0xa0',
-                '0x84',
+                '0x47', '0xb8', '0x99', '0xac', '0x17',
+                '0xa0', '0x84',
             ],
             transmitSequence([
                 '0x47',
@@ -131,14 +126,8 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0x47',
-                '0xb8',
-                '0x99',
-                '0xac',
-                '0x17',
-                '0xa0',
-                '0xc5',
-                '0x42',
+                '0x47', '0xb8', '0x99', '0xac', '0x17',
+                '0xa0', '0xc5', '0x42',
             ],
             transmitSequence([
                 '0x47',
@@ -160,16 +149,8 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0xc0',
-                '0x00',
-                '0x44',
-                '0x66',
-                '0x7d',
-                '0x06',
-                '0x78',
-                '0x42',
-                '0x21',
-                '0x81',
+                '0xc0', '0x00', '0x44', '0x66', '0x7d',
+                '0x06', '0x78', '0x42', '0x21', '0x81',
             ],
             transmitSequence([
                 '0xc0',
@@ -192,29 +173,11 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0x44',
-                '0xbd',
-                '0x18',
-                '0xaf',
-                '0x27',
-                '0x1b',
-                '0xa5',
-                '0xe7',
-                '0x6c',
-                '0x90',
-                '0x1b',
-                '0x2e',
-                '0x33',
-                '0x03',
-                '0x84',
-                '0xee',
-                '0x65',
-                '0xb8',
-                '0xdb',
-                '0xed',
-                '0xd7',
-                '0x28',
-                '0x84',
+                '0x44', '0xbd', '0x18', '0xaf', '0x27',
+                '0x1b', '0xa5', '0xe7', '0x6c', '0x90',
+                '0x1b', '0x2e', '0x33', '0x03', '0x84',
+                '0xee', '0x65', '0xb8', '0xdb', '0xed',
+                '0xd7', '0x28', '0x84',
             ],
             transmitSequence([
                 '0x45',
@@ -377,13 +340,8 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0x47',
-                '0x72',
-                '0x65',
-                '0x61',
-                '0x74',
-                '0x31',
-                '0x21',
+                '0x47', '0x72', '0x65', '0x61', '0x74',
+                '0x31', '0x21',
             ],
             decodeMessage([
                 '0x47',
@@ -427,14 +385,8 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0xc0',
-                '0x01',
-                '0x13',
-                '0x37',
-                '0xc0',
-                '0xde',
-                '0x21',
-                '0x21',
+                '0xc0', '0x01', '0x13', '0x37', '0xc0',
+                '0xde', '0x21', '0x21',
             ],
             decodeMessage([
                 '0xc0',
@@ -459,26 +411,10 @@ class IntergalacticTransmissionTest extends TestCase
     {
         $this->assertEquals(
             [
-                '0x45',
-                '0x78',
-                '0x65',
-                '0x72',
-                '0x63',
-                '0x69',
-                '0x73',
-                '0x6d',
-                '0x20',
-                '0x69',
-                '0x73',
-                '0x20',
-                '0x61',
-                '0x77',
-                '0x65',
-                '0x73',
-                '0x6f',
-                '0x6d',
-                '0x65',
-                '0x21',
+                '0x45', '0x78', '0x65', '0x72', '0x63',
+                '0x69', '0x73', '0x6d', '0x20', '0x69',
+                '0x73', '0x20', '0x61', '0x77', '0x65',
+                '0x73', '0x6f', '0x6d', '0x65', '0x21',
             ],
             decodeMessage([
                 '0x44',
