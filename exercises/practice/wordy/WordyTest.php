@@ -247,6 +247,7 @@ class WordyTest extends TestCase
     public function testUnknownOperation(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'unknown operation'
 
         calculate('What is 52 cubed?');
     }
@@ -258,6 +259,7 @@ class WordyTest extends TestCase
     public function testNonMathQuestion(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'unknown operation'
 
         calculate('Who is the President of the United States?');
     }
@@ -269,6 +271,7 @@ class WordyTest extends TestCase
     public function testRejectProblemMissingAnOperand(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'syntax error'
 
         calculate('What is 1 plus?');
     }
@@ -280,6 +283,7 @@ class WordyTest extends TestCase
     public function testRejectProblemWithNoOperandsOrOperators(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'syntax error'
 
         calculate('What is?');
     }
@@ -291,6 +295,7 @@ class WordyTest extends TestCase
     public function testRejectTwoOperationsInARow(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'syntax error'
 
         calculate('What is 1 plus plus 2?');
     }
@@ -302,6 +307,7 @@ class WordyTest extends TestCase
     public function testRejectTwoNumbersInARow(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'syntax error'
 
         calculate('What is 1 plus 2 1?');
     }
@@ -313,6 +319,7 @@ class WordyTest extends TestCase
     public function testRejectPostfixNotation(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'syntax error'
 
         calculate('What is 1 2 plus?');
     }
@@ -324,6 +331,7 @@ class WordyTest extends TestCase
     public function testRejectPrefixNotation(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'syntax error'
 
         calculate('What is plus 1 2?');
     }

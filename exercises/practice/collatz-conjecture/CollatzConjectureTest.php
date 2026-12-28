@@ -67,6 +67,7 @@ class CollatzConjectureTest extends TestCase
     public function testZeroIsAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Only positive integers are allowed'
 
         steps(0);
     }
@@ -78,6 +79,7 @@ class CollatzConjectureTest extends TestCase
     public function testNegativeValueIsAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Only positive integers are allowed'
 
         steps(-15);
     }

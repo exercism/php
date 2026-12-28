@@ -23,6 +23,7 @@ class PerfectNumbersTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
 
         getClassification({{ export(case.input.number) }});
 {% else %}

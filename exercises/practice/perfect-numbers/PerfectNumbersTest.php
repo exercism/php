@@ -163,6 +163,7 @@ class PerfectNumbersTest extends TestCase
     public function testInvalidInputsZeroIsRejectedAsItIsNotAPositiveInteger(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Classification is only possible for positive integers.'
 
         getClassification(0);
     }
@@ -174,6 +175,7 @@ class PerfectNumbersTest extends TestCase
     public function testInvalidInputsNegativeIntegerIsRejectedAsItIsNotAPositiveInteger(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Classification is only possible for positive integers.'
 
         getClassification(-1);
     }

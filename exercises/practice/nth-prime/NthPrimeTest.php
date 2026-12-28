@@ -67,6 +67,7 @@ class NthPrimeTest extends TestCase
     public function testThereIsNoZerothPrime(): void
     {
         $this->expectException(Exception::class);
+        // Reason: 'there is no zeroth prime'
 
         prime(0);
     }

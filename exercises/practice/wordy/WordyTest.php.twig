@@ -22,6 +22,7 @@ class WordyTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
 
         calculate({{ export(case.input.question) }});
 {% else %}

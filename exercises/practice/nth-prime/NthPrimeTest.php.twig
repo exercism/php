@@ -22,6 +22,7 @@ class NthPrimeTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(Exception::class);
+        // Reason: {{ export(case.expected.error) }}
 
         prime({{ export(case.input.number) }});
 {% else %}
