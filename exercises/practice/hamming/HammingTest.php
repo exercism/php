@@ -18,7 +18,10 @@ class HammingTest extends TestCase
     #[TestDox('Empty strands')]
     public function testEmptyStrands(): void
     {
-        $this->assertEquals(0, distance('', ''));
+        $this->assertEquals(
+            0,
+            distance('', '')
+        );
     }
 
     /**
@@ -27,7 +30,10 @@ class HammingTest extends TestCase
     #[TestDox('Single letter identical strands')]
     public function testSingleLetterIdenticalStrands(): void
     {
-        $this->assertEquals(0, distance('A', 'A'));
+        $this->assertEquals(
+            0,
+            distance('A', 'A')
+        );
     }
 
     /**
@@ -36,7 +42,10 @@ class HammingTest extends TestCase
     #[TestDox('Single letter different strands')]
     public function testSingleLetterDifferentStrands(): void
     {
-        $this->assertEquals(1, distance('G', 'T'));
+        $this->assertEquals(
+            1,
+            distance('G', 'T')
+        );
     }
 
     /**
@@ -45,22 +54,22 @@ class HammingTest extends TestCase
     #[TestDox('Long identical strands')]
     public function testLongIdenticalStrands(): void
     {
-        $this->assertEquals(0, distance(
-            'GGACTGAAATCTG',
-            'GGACTGAAATCTG'
-        ));
+        $this->assertEquals(
+            0,
+            distance('GGACTGAAATCTG', 'GGACTGAAATCTG')
+        );
     }
 
     /**
      * uuid: cd2273a5-c576-46c8-a52b-dee251c3e6e5
      */
     #[TestDox('Long different strands')]
-    public function testLongDifferentStrand(): void
+    public function testLongDifferentStrands(): void
     {
-        $this->assertEquals(9, distance(
-            'GGACGGATTCTG',
-            'AGGACGGATTCT'
-        ));
+        $this->assertEquals(
+            9,
+            distance('GGACGGATTCTG', 'AGGACGGATTCT')
+        );
     }
 
     /**
@@ -69,8 +78,9 @@ class HammingTest extends TestCase
     #[TestDox('Disallow first strand longer')]
     public function testDisallowFirstStrandLonger(): void
     {
-        $this->expectException('InvalidArgumentException');
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('strands must be of equal length');
+
         distance('AATG', 'AAA');
     }
 
@@ -80,9 +90,10 @@ class HammingTest extends TestCase
     #[TestDox('Disallow second strand longer')]
     public function testDisallowSecondStrandLonger(): void
     {
-        $this->expectException('InvalidArgumentException');
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('strands must be of equal length');
-        distance('ATA', 'AATG');
+
+        distance('ATA', 'AGTG');
     }
 
     /**
@@ -91,8 +102,9 @@ class HammingTest extends TestCase
     #[TestDox('Disallow empty first strand')]
     public function testDisallowEmptyFirstStrand(): void
     {
-        $this->expectException('InvalidArgumentException');
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('strands must be of equal length');
+
         distance('', 'G');
     }
 
@@ -102,8 +114,9 @@ class HammingTest extends TestCase
     #[TestDox('Disallow empty second strand')]
     public function testDisallowEmptySecondStrand(): void
     {
-        $this->expectException('InvalidArgumentException');
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('strands must be of equal length');
+
         distance('G', '');
     }
 }

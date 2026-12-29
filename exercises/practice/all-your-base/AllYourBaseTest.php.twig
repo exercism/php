@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class AllYourBaseTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'AllYourBase.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+{% if case.uuid != '0e6c895d-8a5d-4868-a345-309d094cfe8d' %}
+        $this->expectExceptionMessage({{ export(case.expected.error) }});
+{% endif %}
+
+        rebase({{ export(case.input.inputBase) }}, {{ export(case.input.digits) }}, {{ export(case.input.outputBase) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            rebase({{ export(case.input.inputBase) }}, {{ export(case.input.digits) }}, {{ export(case.input.outputBase) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}

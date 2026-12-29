@@ -13,210 +13,270 @@ class ProteinTranslationTest extends TestCase
     }
 
     /**
-     * uuid 2c44f7bf-ba20-43f7-a3bf-f2219c0c3f98
+     * uuid: 2c44f7bf-ba20-43f7-a3bf-f2219c0c3f98
      */
     #[TestDox('Empty RNA sequence results in no proteins')]
-    public function testEmptyRnaSequence(): void
+    public function testEmptyRNASequenceResultsInNoProteins(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals([], $translator->getProteins(''));
+        $this->assertEquals(
+            [],
+            $translator->getProteins('')
+        );
     }
 
     /**
-     * uuid 96d3d44f-34a2-4db4-84cd-fff523e069be
+     * uuid: 96d3d44f-34a2-4db4-84cd-fff523e069be
      */
     #[TestDox('Methionine RNA sequence')]
-    public function testMethionineRnaSequence(): void
+    public function testMethionineRNASequence(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Methionine'], $translator->getProteins('AUG'));
+        $this->assertEquals(
+            ['Methionine'],
+            $translator->getProteins('AUG')
+        );
     }
 
     /**
-     * uuid 1b4c56d8-d69f-44eb-be0e-7b17546143d9
+     * uuid: 1b4c56d8-d69f-44eb-be0e-7b17546143d9
      */
     #[TestDox('Phenylalanine RNA sequence 1')]
-    public function testPhenylalanineRnaSequenceOne(): void
+    public function testPhenylalanineRNASequence1(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Phenylalanine'], $translator->getProteins('UUU'));
+        $this->assertEquals(
+            ['Phenylalanine'],
+            $translator->getProteins('UUU')
+        );
     }
 
     /**
-     * uuid 81b53646-bd57-4732-b2cb-6b1880e36d11
+     * uuid: 81b53646-bd57-4732-b2cb-6b1880e36d11
      */
     #[TestDox('Phenylalanine RNA sequence 2')]
-    public function testPhenylalanineRnaSequenceTwo(): void
+    public function testPhenylalanineRNASequence2(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Phenylalanine'], $translator->getProteins('UUC'));
+        $this->assertEquals(
+            ['Phenylalanine'],
+            $translator->getProteins('UUC')
+        );
     }
 
     /**
-     * uuid 42f69d4f-19d2-4d2c-a8b0-f0ae9ee1b6b4
+     * uuid: 42f69d4f-19d2-4d2c-a8b0-f0ae9ee1b6b4
      */
     #[TestDox('Leucine RNA sequence 1')]
-    public function testLeucineRnaSequenceOne(): void
+    public function testLeucineRNASequence1(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Leucine'], $translator->getProteins('UUA'));
+        $this->assertEquals(
+            ['Leucine'],
+            $translator->getProteins('UUA')
+        );
     }
 
     /**
-     * uuid ac5edadd-08ed-40a3-b2b9-d82bb50424c4
+     * uuid: ac5edadd-08ed-40a3-b2b9-d82bb50424c4
      */
     #[TestDox('Leucine RNA sequence 2')]
-    public function testLeucineRnaSequenceTwo(): void
+    public function testLeucineRNASequence2(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Leucine'], $translator->getProteins('UUG'));
+        $this->assertEquals(
+            ['Leucine'],
+            $translator->getProteins('UUG')
+        );
     }
 
     /**
-     * uuid 8bc36e22-f984-44c3-9f6b-ee5d4e73f120
+     * uuid: 8bc36e22-f984-44c3-9f6b-ee5d4e73f120
      */
     #[TestDox('Serine RNA sequence 1')]
-    public function testSerineRnaSequenceOne(): void
+    public function testSerineRNASequence1(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Serine'], $translator->getProteins('UCU'));
+        $this->assertEquals(
+            ['Serine'],
+            $translator->getProteins('UCU')
+        );
     }
 
     /**
-     * uuid 5c3fa5da-4268-44e5-9f4b-f016ccf90131
+     * uuid: 5c3fa5da-4268-44e5-9f4b-f016ccf90131
      */
     #[TestDox('Serine RNA sequence 2')]
-    public function testSerineRnaSequenceTwo(): void
+    public function testSerineRNASequence2(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Serine'], $translator->getProteins('UCC'));
+        $this->assertEquals(
+            ['Serine'],
+            $translator->getProteins('UCC')
+        );
     }
 
     /**
-     * uuid 00579891-b594-42b4-96dc-7ff8bf519606
+     * uuid: 00579891-b594-42b4-96dc-7ff8bf519606
      */
     #[TestDox('Serine RNA sequence 3')]
-    public function testSerineRnaSequenceThree(): void
+    public function testSerineRNASequence3(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Serine'], $translator->getProteins('UCA'));
+        $this->assertEquals(
+            ['Serine'],
+            $translator->getProteins('UCA')
+        );
     }
 
     /**
-     * uuid 08c61c3b-fa34-4950-8c4a-133945570ef6
+     * uuid: 08c61c3b-fa34-4950-8c4a-133945570ef6
      */
     #[TestDox('Serine RNA sequence 4')]
-    public function testSerineRnaSequenceFour(): void
+    public function testSerineRNASequence4(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Serine'], $translator->getProteins('UCG'));
+        $this->assertEquals(
+            ['Serine'],
+            $translator->getProteins('UCG')
+        );
     }
 
     /**
-     * uuid 54e1e7d8-63c0-456d-91d2-062c72f8eef5
+     * uuid: 54e1e7d8-63c0-456d-91d2-062c72f8eef5
      */
     #[TestDox('Tyrosine RNA sequence 1')]
-    public function testTyrosineRnaSequenceOne(): void
+    public function testTyrosineRNASequence1(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Tyrosine'], $translator->getProteins('UAU'));
+        $this->assertEquals(
+            ['Tyrosine'],
+            $translator->getProteins('UAU')
+        );
     }
 
     /**
-     * uuid 47bcfba2-9d72-46ad-bbce-22f7666b7eb1
+     * uuid: 47bcfba2-9d72-46ad-bbce-22f7666b7eb1
      */
     #[TestDox('Tyrosine RNA sequence 2')]
-    public function testTyrosineRnaSequenceTwo(): void
+    public function testTyrosineRNASequence2(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Tyrosine'], $translator->getProteins('UAC'));
+        $this->assertEquals(
+            ['Tyrosine'],
+            $translator->getProteins('UAC')
+        );
     }
 
     /**
-     * uuid 3a691829-fe72-43a7-8c8e-1bd083163f72
+     * uuid: 3a691829-fe72-43a7-8c8e-1bd083163f72
      */
     #[TestDox('Cysteine RNA sequence 1')]
-    public function testCysteineRnaSequenceOne(): void
+    public function testCysteineRNASequence1(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Cysteine'], $translator->getProteins('UGU'));
+        $this->assertEquals(
+            ['Cysteine'],
+            $translator->getProteins('UGU')
+        );
     }
 
     /**
-     * uuid 1b6f8a26-ca2f-43b8-8262-3ee446021767
+     * uuid: 1b6f8a26-ca2f-43b8-8262-3ee446021767
      */
     #[TestDox('Cysteine RNA sequence 2')]
-    public function testCysteineRnaSequenceTwo(): void
+    public function testCysteineRNASequence2(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Cysteine'], $translator->getProteins('UGC'));
+        $this->assertEquals(
+            ['Cysteine'],
+            $translator->getProteins('UGC')
+        );
     }
 
     /**
-     * uuid 1e91c1eb-02c0-48a0-9e35-168ad0cb5f39
+     * uuid: 1e91c1eb-02c0-48a0-9e35-168ad0cb5f39
      */
     #[TestDox('Tryptophan RNA sequence')]
-    public function testTryptophanRnaSequence(): void
+    public function testTryptophanRNASequence(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Tryptophan'], $translator->getProteins('UGG'));
+        $this->assertEquals(
+            ['Tryptophan'],
+            $translator->getProteins('UGG')
+        );
     }
 
     /**
-     * uuid e547af0b-aeab-49c7-9f13-801773a73557
+     * uuid: e547af0b-aeab-49c7-9f13-801773a73557
      */
     #[TestDox('STOP codon RNA sequence 1')]
-    public function testStopCodonRnaSequenceOne(): void
+    public function testSTOPCodonRNASequence1(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals([], $translator->getProteins('UAA'));
+        $this->assertEquals(
+            [],
+            $translator->getProteins('UAA')
+        );
     }
 
     /**
-     * uuid 67640947-ff02-4f23-a2ef-816f8a2ba72e
+     * uuid: 67640947-ff02-4f23-a2ef-816f8a2ba72e
      */
     #[TestDox('STOP codon RNA sequence 2')]
-    public function testStopCodonRnaSequenceTwo(): void
+    public function testSTOPCodonRNASequence2(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals([], $translator->getProteins('UAG'));
+        $this->assertEquals(
+            [],
+            $translator->getProteins('UAG')
+        );
     }
 
     /**
-     * uuid 9c2ad527-ebc9-4ace-808b-2b6447cb54cb
+     * uuid: 9c2ad527-ebc9-4ace-808b-2b6447cb54cb
      */
     #[TestDox('STOP codon RNA sequence 3')]
-    public function testStopCodonRnaSequenceThree(): void
+    public function testSTOPCodonRNASequence3(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals([], $translator->getProteins('UGA'));
+        $this->assertEquals(
+            [],
+            $translator->getProteins('UGA')
+        );
     }
 
     /**
-     * uuid f4d9d8ee-00a8-47bf-a1e3-1641d4428e54
+     * uuid: f4d9d8ee-00a8-47bf-a1e3-1641d4428e54
      */
     #[TestDox('Sequence of two protein codons translates into proteins')]
-    public function testToCodonsTranslateToProteins(): void
+    public function testSequenceOfTwoProteinCodonsTranslatesIntoProteins(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Phenylalanine', 'Phenylalanine'], $translator->getProteins('UUUUUU'));
+        $this->assertEquals(
+            ['Phenylalanine', 'Phenylalanine'],
+            $translator->getProteins('UUUUUU')
+        );
     }
 
     /**
-     * uuid dd22eef3-b4f1-4ad6-bb0b-27093c090a9d
+     * uuid: dd22eef3-b4f1-4ad6-bb0b-27093c090a9d
      */
     #[TestDox('Sequence of two different protein codons translates into proteins')]
-    public function testToDifferentCodonsTranslateToProteins(): void
+    public function testSequenceOfTwoDifferentProteinCodonsTranslatesIntoProteins(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Leucine', 'Leucine'], $translator->getProteins('UUAUUG'));
+        $this->assertEquals(
+            ['Leucine', 'Leucine'],
+            $translator->getProteins('UUAUUG')
+        );
     }
 
     /**
-     * uuid d0f295df-fb70-425c-946c-ec2ec185388e
+     * uuid: d0f295df-fb70-425c-946c-ec2ec185388e
      */
     #[TestDox('Translate RNA strand into correct protein list')]
-    public function testTranslateRnaStrandIntoCorrectProteinList(): void
+    public function testTranslateRNAStrandIntoCorrectProteinList(): void
     {
         $translator = new ProteinTranslation();
         $this->assertEquals(
@@ -226,50 +286,62 @@ class ProteinTranslationTest extends TestCase
     }
 
     /**
-     * uuid e30e8505-97ec-4e5f-a73e-5726a1faa1f4
+     * uuid: e30e8505-97ec-4e5f-a73e-5726a1faa1f4
      */
     #[TestDox('Translation stops if STOP codon at beginning of sequence')]
-    public function testTranslationStopsIfStopCodonAtBeginningOfSequence(): void
+    public function testTranslationStopsIfSTOPCodonAtBeginningOfSequence(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals([], $translator->getProteins('UAGUGG'));
+        $this->assertEquals(
+            [],
+            $translator->getProteins('UAGUGG')
+        );
     }
 
     /**
-     * uuid 5358a20b-6f4c-4893-bce4-f929001710f3
+     * uuid: 5358a20b-6f4c-4893-bce4-f929001710f3
      */
     #[TestDox('Translation stops if STOP codon at end of two-codon sequence')]
-    public function testTranslationStopsIfStopCodonAtEndOfTwoCodonSequence(): void
+    public function testTranslationStopsIfSTOPCodonAtEndOfTwoCodonSequence(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Tryptophan'], $translator->getProteins('UGGUAG'));
+        $this->assertEquals(
+            ['Tryptophan'],
+            $translator->getProteins('UGGUAG')
+        );
     }
 
     /**
-     * uuid ba16703a-1a55-482f-bb07-b21eef5093a3
+     * uuid: ba16703a-1a55-482f-bb07-b21eef5093a3
      */
     #[TestDox('Translation stops if STOP codon at end of three-codon sequence')]
-    public function testTranslationStopsIfStopCodonAtEndOfThreeCodonSequence(): void
+    public function testTranslationStopsIfSTOPCodonAtEndOfThreeCodonSequence(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Methionine', 'Phenylalanine'], $translator->getProteins('AUGUUUUAA'));
+        $this->assertEquals(
+            ['Methionine', 'Phenylalanine'],
+            $translator->getProteins('AUGUUUUAA')
+        );
     }
 
     /**
-     * uuid 4089bb5a-d5b4-4e71-b79e-b8d1f14a2911
+     * uuid: 4089bb5a-d5b4-4e71-b79e-b8d1f14a2911
      */
-    #[TestDox('Translation stops if STOP codon in middle of three-codon sequence"')]
-    public function testTranslationStopsIfStopCodonInMiddleOfThreeCodonSequence(): void
+    #[TestDox('Translation stops if STOP codon in middle of three-codon sequence')]
+    public function testTranslationStopsIfSTOPCodonInMiddleOfThreeCodonSequence(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Tryptophan'], $translator->getProteins('UGGUAGUGG'));
+        $this->assertEquals(
+            ['Tryptophan'],
+            $translator->getProteins('UGGUAGUGG')
+        );
     }
 
     /**
-     * uuid 2c2a2a60-401f-4a80-b977-e0715b23b93d
+     * uuid: 2c2a2a60-401f-4a80-b977-e0715b23b93d
      */
     #[TestDox('Translation stops if STOP codon in middle of six-codon sequence')]
-    public function testTranslationStopsIfStopCodonInMiddleOfSixCodonSequence(): void
+    public function testTranslationStopsIfSTOPCodonInMiddleOfSixCodonSequence(): void
     {
         $translator = new ProteinTranslation();
         $this->assertEquals(
@@ -279,10 +351,10 @@ class ProteinTranslationTest extends TestCase
     }
 
     /**
-     * uuid f6f92714-769f-4187-9524-e353e8a41a80
+     * uuid: f6f92714-769f-4187-9524-e353e8a41a80
      */
     #[TestDox('Sequence of two non-STOP codons does not translate to a STOP codon')]
-    public function testSequenceOfTwoNonStopCodonsDoesNotTranslateToAStopCodon(): void
+    public function testSequenceOfTwoNonSTOPCodonsDoesNotTranslateToASTOPCodon(): void
     {
         $translator = new ProteinTranslation();
         $this->assertEquals(
@@ -292,37 +364,41 @@ class ProteinTranslationTest extends TestCase
     }
 
     /**
-     * uuid 9eac93f3-627a-4c90-8653-6d0a0595bc6f
+     * uuid: 9eac93f3-627a-4c90-8653-6d0a0595bc6f
      */
-    #[TestDox("Unknown amino acids, not part of a codon, can't translate")]
-    public function testUnknownAminoAcidsCantTranslate(): void
+    #[TestDox("Unknown nucleotides, not part of a codon, can't translate")]
+    public function testUnknownNucleotidesNotPartOfACodonCanTTranslate(): void
     {
         $translator = new ProteinTranslation();
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid codon');
+
         $translator->getProteins('XYZ');
     }
 
-
     /**
-     * uuid 9d73899f-e68e-4291-b1e2-7bf87c00f024
+     * uuid: 9d73899f-e68e-4291-b1e2-7bf87c00f024
      */
     #[TestDox("Incomplete RNA sequence can't translate")]
-    public function testIncompleteRnaSequenceCantTranslate(): void
+    public function testIncompleteRNASequenceCanTTranslate(): void
     {
         $translator = new ProteinTranslation();
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid codon');
+
         $translator->getProteins('AUGU');
     }
 
     /**
-     * uuid 43945cf7-9968-402d-ab9f-b8a28750b050
+     * uuid: 43945cf7-9968-402d-ab9f-b8a28750b050
      */
     #[TestDox('Incomplete RNA sequence can translate if valid until a STOP codon')]
-    public function testIncompleteRnaSequenceCanTranslateIfValidUntilStop(): void
+    public function testIncompleteRNASequenceCanTranslateIfValidUntilASTOPCodon(): void
     {
         $translator = new ProteinTranslation();
-        $this->assertEquals(['Phenylalanine', 'Phenylalanine'], $translator->getProteins('UUCUUCUAAUGGU'));
+        $this->assertEquals(
+            ['Phenylalanine', 'Phenylalanine'],
+            $translator->getProteins('UUCUUCUAAUGGU')
+        );
     }
 }

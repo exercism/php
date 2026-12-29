@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class IntergalacticTransmissionTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'IntergalacticTransmission.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in group.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(group, case) }})]
+    public function {{ testfn(group.description ~ ' ' ~ case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessageMatches({{ export('/' ~ case.expected.error ~ '/') }});
+
+        {{ case.property }}({{ export_wrapped(case.input.message, 8, 16) }});
+{% else %}
+        $this->assertEquals(
+            {{ export_filled(case.expected, 12, 1) }},
+            {{ case.property }}({{ export_wrapped(case.input.message, 12, 18) }})
+        );
+{% endif %}
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
