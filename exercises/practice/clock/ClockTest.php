@@ -240,10 +240,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(10, 0);
 
-        $this->assertSame(
-            '10:03',
-            (string) $clock->add(3)
-        );
+        $result = $clock->add(3);
+
+        $this->assertSame('10:03', (string) $result);
     }
 
     /**
@@ -254,10 +253,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(6, 41);
 
-        $this->assertSame(
-            '06:41',
-            (string) $clock->add(0)
-        );
+        $result = $clock->add(0);
+
+        $this->assertSame('06:41', (string) $result);
     }
 
     /**
@@ -268,10 +266,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(0, 45);
 
-        $this->assertSame(
-            '01:25',
-            (string) $clock->add(40)
-        );
+        $result = $clock->add(40);
+
+        $this->assertSame('01:25', (string) $result);
     }
 
     /**
@@ -282,10 +279,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(10, 0);
 
-        $this->assertSame(
-            '11:01',
-            (string) $clock->add(61)
-        );
+        $result = $clock->add(61);
+
+        $this->assertSame('11:01', (string) $result);
     }
 
     /**
@@ -296,10 +292,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(0, 45);
 
-        $this->assertSame(
-            '03:25',
-            (string) $clock->add(160)
-        );
+        $result = $clock->add(160);
+
+        $this->assertSame('03:25', (string) $result);
     }
 
     /**
@@ -310,10 +305,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(23, 59);
 
-        $this->assertSame(
-            '00:01',
-            (string) $clock->add(2)
-        );
+        $result = $clock->add(2);
+
+        $this->assertSame('00:01', (string) $result);
     }
 
     /**
@@ -324,10 +318,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(5, 32);
 
-        $this->assertSame(
-            '06:32',
-            (string) $clock->add(1500)
-        );
+        $result = $clock->add(1500);
+
+        $this->assertSame('06:32', (string) $result);
     }
 
     /**
@@ -338,10 +331,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(1, 1);
 
-        $this->assertSame(
-            '11:21',
-            (string) $clock->add(3500)
-        );
+        $result = $clock->add(3500);
+
+        $this->assertSame('11:21', (string) $result);
     }
 
     /**
@@ -352,10 +344,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(10, 3);
 
-        $this->assertSame(
-            '10:00',
-            (string) $clock->sub(3)
-        );
+        $result = $clock->sub(3);
+
+        $this->assertSame('10:00', (string) $result);
     }
 
     /**
@@ -366,10 +357,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(10, 3);
 
-        $this->assertSame(
-            '09:33',
-            (string) $clock->sub(30)
-        );
+        $result = $clock->sub(30);
+
+        $this->assertSame('09:33', (string) $result);
     }
 
     /**
@@ -380,10 +370,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(10, 3);
 
-        $this->assertSame(
-            '08:53',
-            (string) $clock->sub(70)
-        );
+        $result = $clock->sub(70);
+
+        $this->assertSame('08:53', (string) $result);
     }
 
     /**
@@ -394,10 +383,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(0, 3);
 
-        $this->assertSame(
-            '23:59',
-            (string) $clock->sub(4)
-        );
+        $result = $clock->sub(4);
+
+        $this->assertSame('23:59', (string) $result);
     }
 
     /**
@@ -408,10 +396,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(0, 0);
 
-        $this->assertSame(
-            '21:20',
-            (string) $clock->sub(160)
-        );
+        $result = $clock->sub(160);
+
+        $this->assertSame('21:20', (string) $result);
     }
 
     /**
@@ -422,10 +409,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(6, 15);
 
-        $this->assertSame(
-            '03:35',
-            (string) $clock->sub(160)
-        );
+        $result = $clock->sub(160);
+
+        $this->assertSame('03:35', (string) $result);
     }
 
     /**
@@ -436,10 +422,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(5, 32);
 
-        $this->assertSame(
-            '04:32',
-            (string) $clock->sub(1500)
-        );
+        $result = $clock->sub(1500);
+
+        $this->assertSame('04:32', (string) $result);
     }
 
     /**
@@ -450,10 +435,9 @@ class ClockTest extends TestCase
     {
         $clock = new Clock(2, 20);
 
-        $this->assertSame(
-            '00:20',
-            (string) $clock->sub(3000)
-        );
+        $result = $clock->sub(3000);
+
+        $this->assertSame('00:20', (string) $result);
     }
 
     /**

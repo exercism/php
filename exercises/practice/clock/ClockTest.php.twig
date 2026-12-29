@@ -33,10 +33,9 @@ class ClockTest extends TestCase
 {% else %}
         $clock = new Clock({{ export(case.input.hour) }}, {{ export(case.input.minute) }});
 
-        $this->assertSame(
-            {{ export(case.expected) }},
-            (string) $clock->{{ case.property == 'add' ? 'add' : 'sub' }}({{ export(case.input.value) }})
-        );
+        $result = $clock->{{ case.property == 'add' ? 'add' : 'sub' }}({{ export(case.input.value) }});
+
+        $this->assertSame({{ export(case.expected) }}, (string) $result);
 {% endif %}
     }
     {%- endfor %}
