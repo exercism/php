@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class GameOfLifeTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'GameOfLife.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        {%- set rows = (case.input.matrix | map(row => '            ' ~ export(row) ~ ',')) ~%}
+        $matrix = {{ rows is empty ? '[]' : "[\n" ~ (rows | join("\n")) ~ "\n        ]" }};
+        {%- set rows = (case.expected | map(row => '            ' ~ export(row) ~ ',')) ~%}
+        $expected = {{ rows is empty ? '[]' : "[\n" ~ (rows | join("\n")) ~ "\n        ]" }};
+
+        $subject = new GameOfLife($matrix);
+        $subject->tick();
+
+        $this->assertSame($expected, $subject->matrix);
+    }
+    {%- endfor ~%}
+}
