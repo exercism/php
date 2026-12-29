@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class PerfectNumbersTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'PerfectNumbers.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in group.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(group, case) }})]
+    public function {{ testfn(group.description ~ ' ' ~ case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
+
+        getClassification({{ export(case.input.number) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            getClassification({{ export(case.input.number) }})
+        );
+{% endif %}
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
