@@ -9,6 +9,11 @@ use Brick\VarExporter\VarExporter;
 
 use function array_filter;
 use function array_is_list;
+use function array_map;
+use function array_reverse;
+use function decbin;
+use function dechex;
+use function decoct;
 use function implode;
 use function is_array;
 use function is_string;
@@ -16,6 +21,9 @@ use function ltrim;
 use function mb_strlen;
 use function preg_match;
 use function str_repeat;
+use function str_split;
+use function strrev;
+use function strtoupper;
 use function strtr;
 
 class Exporter
@@ -130,6 +138,27 @@ class Exporter
             . str_repeat(' ', $indent)
             . ']'
         );
+    }
+
+    /**
+     * Exports an integer as a PHP literal with a digit separator, for numbers that are easier to read in groups.
+     * The bases are `dec` (thousands separator), `hex` (groups of 4 digits, 16 bits), `oct` (groups of 6 digits) and `bin` (groups of 8 digits, bytes).
+     * Example: `exportInteger(1000000)` returns `1_000_000`, and `exportInteger(439041101, 'hex')` returns `0x1A2B_3C4D`.
+     *
+     * @param 'dec'|'hex'|'oct'|'bin' $base
+     */
+    public static function exportInteger(int $value, string $base = 'dec'): string
+    {
+        [$prefix, $digits, $groupSize] = match ($base) {
+            'hex' => ['0x', strtoupper(dechex(abs($value))), 4],
+            'oct' => ['0o', decoct(abs($value)), 6],
+            'bin' => ['0b', decbin(abs($value)), 8],
+            default => ['', (string) abs($value), 3],
+        };
+
+        $groups = array_map(strrev(...), array_reverse(str_split(strrev($digits), $groupSize)));
+
+        return ($value < 0 ? '-' : '') . $prefix . implode('_', $groups);
     }
 
     /**

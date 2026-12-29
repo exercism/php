@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class OcrNumbersTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'OcrNumbers.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
+
+{% endif %}
+        $input = [{% for row in case.input.rows %}
+
+            {{ export(row) }},{% endfor %}
+
+        ];
+{% if case.expected.error is defined %}
+        recognize($input);
+{% else %}
+        $this->assertSame({{ export(case.expected) }}, recognize($input));
+{% endif %}
+    }
+    {%- endfor ~%}
+}

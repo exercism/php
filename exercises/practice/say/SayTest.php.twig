@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class SayTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Say.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
+
+        say({{ export_int(case.input.number) }});
+{% else %}
+        $this->assertEquals(
+            {{ export(case.expected) }},
+            say({{ export_int(case.input.number) }})
+        );
+{% endif %}
+    }
+    {%- endfor ~%}
+}

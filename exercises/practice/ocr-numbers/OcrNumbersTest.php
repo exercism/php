@@ -19,10 +19,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes0(): void
     {
         $input = [
-            " _ ",
-            "| |",
-            "|_|",
-            "   ",
+            ' _ ',
+            '| |',
+            '|_|',
+            '   ',
         ];
         $this->assertSame('0', recognize($input));
     }
@@ -34,10 +34,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes1(): void
     {
         $input = [
-            "   ",
-            "  |",
-            "  |",
-            "   ",
+            '   ',
+            '  |',
+            '  |',
+            '   ',
         ];
         $this->assertSame('1', recognize($input));
     }
@@ -46,13 +46,13 @@ class OcrNumbersTest extends TestCase
      * uuid: 3cce2dbd-01d9-4f94-8fae-419a822e89bb
      */
     #[TestDox('Unreadable but correctly sized inputs return ?')]
-    public function testUnreadableButCorrectlySizedInputsReturnQuestionmark(): void
+    public function testUnreadableButCorrectlySizedInputsReturn(): void
     {
         $input = [
-            "   ",
-            "  _",
-            "  |",
-            "   ",
+            '   ',
+            '  _',
+            '  |',
+            '   ',
         ];
         $this->assertSame('?', recognize($input));
     }
@@ -64,11 +64,12 @@ class OcrNumbersTest extends TestCase
     public function testInputWithANumberOfLinesThatIsNotAMultipleOfFourRaisesAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Number of input lines is not a multiple of four'
 
         $input = [
-            " _ ",
-            "| |",
-            "   ",
+            ' _ ',
+            '| |',
+            '   ',
         ];
         recognize($input);
     }
@@ -80,12 +81,13 @@ class OcrNumbersTest extends TestCase
     public function testInputWithANumberOfColumnsThatIsNotAMultipleOfThreeRaisesAnError(): void
     {
         $this->expectException(InvalidArgumentException::class);
+        // Reason: 'Number of input columns is not a multiple of three'
 
         $input = [
-            "    ",
-            "   |",
-            "   |",
-            "    ",
+            '    ',
+            '   |',
+            '   |',
+            '    ',
         ];
         recognize($input);
     }
@@ -97,10 +99,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes110101100(): void
     {
         $input = [
-            "       _     _        _  _ ",
-            "  |  || |  || |  |  || || |",
-            "  |  ||_|  ||_|  |  ||_||_|",
-            "                           ",
+            '       _     _        _  _ ',
+            '  |  || |  || |  |  || || |',
+            '  |  ||_|  ||_|  |  ||_||_|',
+            '                           ',
         ];
         $this->assertSame('110101100', recognize($input));
     }
@@ -109,13 +111,13 @@ class OcrNumbersTest extends TestCase
      * uuid: 70c338f9-85b1-4296-a3a8-122901cdfde8
      */
     #[TestDox('Garbled numbers in a string are replaced with ?')]
-    public function testGarbledNumbersInAStringAreReplacedWithQuestionmark(): void
+    public function testGarbledNumbersInAStringAreReplacedWith(): void
     {
         $input = [
-            "       _     _           _ ",
-            "  |  || |  || |     || || |",
-            "  |  | _|  ||_|  |  ||_||_|",
-            "                           ",
+            '       _     _           _ ',
+            '  |  || |  || |     || || |',
+            '  |  | _|  ||_|  |  ||_||_|',
+            '                           ',
         ];
         $this->assertSame('11?10?1?0', recognize($input));
     }
@@ -127,10 +129,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes2(): void
     {
         $input = [
-            " _ ",
-            " _|",
-            "|_ ",
-            "   ",
+            ' _ ',
+            ' _|',
+            '|_ ',
+            '   ',
         ];
         $this->assertSame('2', recognize($input));
     }
@@ -142,10 +144,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes3(): void
     {
         $input = [
-            " _ ",
-            " _|",
-            " _|",
-            "   ",
+            ' _ ',
+            ' _|',
+            ' _|',
+            '   ',
         ];
         $this->assertSame('3', recognize($input));
     }
@@ -157,10 +159,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes4(): void
     {
         $input = [
-            "   ",
-            "|_|",
-            "  |",
-            "   ",
+            '   ',
+            '|_|',
+            '  |',
+            '   ',
         ];
         $this->assertSame('4', recognize($input));
     }
@@ -172,10 +174,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes5(): void
     {
         $input = [
-            " _ ",
-            "|_ ",
-            " _|",
-            "   ",
+            ' _ ',
+            '|_ ',
+            ' _|',
+            '   ',
         ];
         $this->assertSame('5', recognize($input));
     }
@@ -187,10 +189,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes6(): void
     {
         $input = [
-            " _ ",
-            "|_ ",
-            "|_|",
-            "   ",
+            ' _ ',
+            '|_ ',
+            '|_|',
+            '   ',
         ];
         $this->assertSame('6', recognize($input));
     }
@@ -202,10 +204,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes7(): void
     {
         $input = [
-            " _ ",
-            "  |",
-            "  |",
-            "   ",
+            ' _ ',
+            '  |',
+            '  |',
+            '   ',
         ];
         $this->assertSame('7', recognize($input));
     }
@@ -217,10 +219,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes8(): void
     {
         $input = [
-            " _ ",
-            "|_|",
-            "|_|",
-            "   ",
+            ' _ ',
+            '|_|',
+            '|_|',
+            '   ',
         ];
         $this->assertSame('8', recognize($input));
     }
@@ -232,10 +234,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizes9(): void
     {
         $input = [
-            " _ ",
-            "|_|",
-            " _|",
-            "   ",
+            ' _ ',
+            '|_|',
+            ' _|',
+            '   ',
         ];
         $this->assertSame('9', recognize($input));
     }
@@ -247,10 +249,10 @@ class OcrNumbersTest extends TestCase
     public function testRecognizesStringOfDecimalNumbers(): void
     {
         $input = [
-            "    _  _     _  _  _  _  _  _ ",
-            "  | _| _||_||_ |_   ||_||_|| |",
-            "  ||_  _|  | _||_|  ||_| _||_|",
-            "                              ",
+            '    _  _     _  _  _  _  _  _ ',
+            '  | _| _||_||_ |_   ||_||_|| |',
+            '  ||_  _|  | _||_|  ||_| _||_|',
+            '                              ',
         ];
         $this->assertSame('1234567890', recognize($input));
     }
@@ -262,18 +264,18 @@ class OcrNumbersTest extends TestCase
     public function testNumbersSeparatedByEmptyLinesAreRecognizedLinesAreJoinedByCommas(): void
     {
         $input = [
-            "    _  _ ",
-            "  | _| _|",
-            "  ||_  _|",
-            "         ",
-            "    _  _ ",
-            "|_||_ |_ ",
-            "  | _||_|",
-            "         ",
-            " _  _  _ ",
-            "  ||_||_|",
-            "  ||_| _|",
-            "         ",
+            '    _  _ ',
+            '  | _| _|',
+            '  ||_  _|',
+            '         ',
+            '    _  _ ',
+            '|_||_ |_ ',
+            '  | _||_|',
+            '         ',
+            ' _  _  _ ',
+            '  ||_||_|',
+            '  ||_| _|',
+            '         ',
         ];
         $this->assertSame('123,456,789', recognize($input));
     }
