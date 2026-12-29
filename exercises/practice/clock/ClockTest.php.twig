@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ClockTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Clock.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in group.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(group, case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.property == 'create' %}
+        $clock = new Clock({{ export(case.input.hour) }}, {{ export(case.input.minute) }});
+
+        $this->assertSame({{ export(case.expected) }}, (string) $clock);
+{% elseif case.property == 'equal' %}
+        $clock1 = new Clock({{ export(case.input.clock1.hour) }}, {{ export(case.input.clock1.minute) }});
+        $clock2 = new Clock({{ export(case.input.clock2.hour) }}, {{ export(case.input.clock2.minute) }});
+
+        $this->{{ case.expected ? 'assertEquals' : 'assertNotEquals' }}($clock1, $clock2);
+{% else %}
+        $clock = new Clock({{ export(case.input.hour) }}, {{ export(case.input.minute) }});
+
+        $this->assertSame(
+            {{ export(case.expected) }},
+            (string) $clock->{{ case.property == 'add' ? 'add' : 'sub' }}({{ export(case.input.value) }})
+        );
+{% endif %}
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
