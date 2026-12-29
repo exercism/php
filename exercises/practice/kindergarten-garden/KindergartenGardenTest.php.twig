@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+{% macro tests(items, groups) %}
+{%- for item in items %}
+{%- if item.cases is defined %}
+{{- _self.tests(item.cases, groups | merge([item])) }}
+{%- else ~%}
+
+    /**
+     * uuid: {{ item.uuid }}
+     */
+    #[TestDox({{ testdox(...(groups | merge([item]))) }})]
+    public function {{ testfn(item.description) }}(): void
+    {
+        $garden = new KindergartenGarden({{ export(item.input.diagram) }});
+
+        $this->assertSame(
+            {{ export(item.expected) }},
+            $garden->plants({{ export(item.input.student) }})
+        );
+    }
+{%- endif %}
+{%- endfor %}
+{%- endmacro %}
+class KindergartenGardenTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'KindergartenGarden.php';
+    }
+{{- _self.tests(canonicalData.cases, []) }}
+}
