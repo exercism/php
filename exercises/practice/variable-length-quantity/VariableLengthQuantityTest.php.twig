@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+{% macro hexlist(values, indent, used) %}
+{{- export_filled(values | map(value => export_int(value, 'hex')), indent, used) | replace({"'": ''}) }}
+{%- endmacro %}
+class VariableLengthQuantityTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'VariableLengthQuantity.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in group.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(group, case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(Exception::class);
+        // Reason: {{ export(case.expected.error) }}
+
+        vlq_{{ case.property }}({{ _self.hexlist(case.input.integers, 8, 11) }});
+{% else %}
+        $this->assertSame(
+            {{ _self.hexlist(case.expected, 12, 1) }},
+            vlq_{{ case.property }}({{ _self.hexlist(case.input.integers, 12, 11) }})
+        );
+{% endif %}
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
