@@ -23,9 +23,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle({{ export(case.input.sides[0]) }}, {{ export(case.input.sides[1]) }}, {{ export(case.input.sides[2]) }});
 
-        $result = $triangle->is{{ case.property | capitalize }}();
-
-        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}($result);
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}($triangle->is{{ case.property | capitalize }}());
     }
     {%- endfor %}
     {%- endfor ~%}

@@ -20,9 +20,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(2, 2, 2);
 
-        $result = $triangle->isEquilateral();
-
-        $this->assertTrue($result);
+        $this->assertTrue($triangle->isEquilateral());
     }
 
     /**
@@ -33,9 +31,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(2, 3, 2);
 
-        $result = $triangle->isEquilateral();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isEquilateral());
     }
 
     /**
@@ -46,9 +42,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(5, 4, 6);
 
-        $result = $triangle->isEquilateral();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isEquilateral());
     }
 
     /**
@@ -59,9 +53,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(0, 0, 0);
 
-        $result = $triangle->isEquilateral();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isEquilateral());
     }
 
     /**
@@ -72,9 +64,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(3, 4, 4);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertTrue($result);
+        $this->assertTrue($triangle->isIsosceles());
     }
 
     /**
@@ -85,9 +75,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(4, 4, 3);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertTrue($result);
+        $this->assertTrue($triangle->isIsosceles());
     }
 
     /**
@@ -98,9 +86,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(4, 3, 4);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertTrue($result);
+        $this->assertTrue($triangle->isIsosceles());
     }
 
     /**
@@ -111,9 +97,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(4, 4, 4);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertTrue($result);
+        $this->assertTrue($triangle->isIsosceles());
     }
 
     /**
@@ -124,9 +108,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(2, 3, 4);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isIsosceles());
     }
 
     /**
@@ -137,9 +119,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(1, 1, 3);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isIsosceles());
     }
 
     /**
@@ -150,9 +130,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(1, 3, 1);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isIsosceles());
     }
 
     /**
@@ -163,9 +141,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(3, 1, 1);
 
-        $result = $triangle->isIsosceles();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isIsosceles());
     }
 
     /**
@@ -176,9 +152,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(5, 4, 6);
 
-        $result = $triangle->isScalene();
-
-        $this->assertTrue($result);
+        $this->assertTrue($triangle->isScalene());
     }
 
     /**
@@ -189,9 +163,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(4, 4, 4);
 
-        $result = $triangle->isScalene();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isScalene());
     }
 
     /**
@@ -202,9 +174,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(4, 4, 3);
 
-        $result = $triangle->isScalene();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isScalene());
     }
 
     /**
@@ -215,9 +185,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(3, 4, 3);
 
-        $result = $triangle->isScalene();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isScalene());
     }
 
     /**
@@ -228,9 +196,7 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(4, 3, 3);
 
-        $result = $triangle->isScalene();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isScalene());
     }
 
     /**
@@ -241,8 +207,6 @@ class TriangleTest extends TestCase
     {
         $triangle = new Triangle(7, 3, 2);
 
-        $result = $triangle->isScalene();
-
-        $this->assertFalse($result);
+        $this->assertFalse($triangle->isScalene());
     }
 }
