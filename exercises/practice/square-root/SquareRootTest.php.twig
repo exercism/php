@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class SquareRootTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'SquareRoot.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $this->assertSame({{ export(case.expected) }}, squareRoot({{ export(case.input.radicand) }}));
+    }
+    {%- endfor ~%}
+
+    /*
+     * PHP track addons
+     */
+    #[TestDox('Does not use or mention PHP square root functions')]
+    public function testDoesNotUseOrMentionPhpSquareRootFunctions(): void
+    {
+        $code = file_get_contents(__DIR__ . '/SquareRoot.php');
+
+        $this->assertStringNotContainsString('sqrt', $code, 'Please do not use the word "sqrt" anywhere in your code!');
+    }
+}
