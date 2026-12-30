@@ -132,6 +132,28 @@ class LargestSeriesProductTest extends TestCase
     }
 
     /**
+     * uuid: 06bc8b90-0c51-4c54-ac22-3ec3893a079e
+     */
+    #[TestDox('Reports 1 for empty string and empty product (0 span)')]
+    public function testReports1ForEmptyStringAndEmptyProduct0Span(): void
+    {
+        $series = new Series('');
+
+        $this->assertSame(1, $series->largestProduct(0));
+    }
+
+    /**
+     * uuid: 3ec0d92e-f2e2-4090-a380-70afee02f4c0
+     */
+    #[TestDox('Reports 1 for nonempty string and empty product (0 span)')]
+    public function testReports1ForNonemptyStringAndEmptyProduct0Span(): void
+    {
+        $series = new Series('123');
+
+        $this->assertSame(1, $series->largestProduct(0));
+    }
+
+    /**
      * uuid: 6cf66098-a6af-4223-aab1-26aeeefc7402
      */
     #[TestDox('Rejects empty string and nonzero span')]
