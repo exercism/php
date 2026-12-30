@@ -14,7 +14,9 @@ class LargestSeriesProductTest extends TestCase
 
     /**
      * Since PHP can only support Integers between +/- 9223372036854775807
-     * We will deal with the series of digits as strings to avoid having them cast to floats.
+     * and leading zeros are interpreted by PHP as octal number indicators
+     * we will deal with the series of digits as strings to avoid having them
+     * cast to floats or loose the leading zeros.
      */
     {%- for case in canonicalData.cases ~%}
 
@@ -33,9 +35,7 @@ class LargestSeriesProductTest extends TestCase
 {% else %}
         $series = new Series({{ export(case.input.digits) }});
 
-        $result = $series->largestProduct({{ export(case.input.span) }});
-
-        $this->assertSame({{ export(case.expected) }}, $result);
+        $this->assertSame({{ export(case.expected) }}, $series->largestProduct({{ export(case.input.span) }}));
 {% endif %}
     }
     {%- endfor ~%}

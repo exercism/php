@@ -14,7 +14,9 @@ class LargestSeriesProductTest extends TestCase
 
     /**
      * Since PHP can only support Integers between +/- 9223372036854775807
-     * We will deal with the series of digits as strings to avoid having them cast to floats.
+     * and leading zeros are interpreted by PHP as octal number indicators
+     * we will deal with the series of digits as strings to avoid having them
+     * cast to floats or loose the leading zeros.
      */
 
     /**
@@ -25,9 +27,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('29');
 
-        $result = $series->largestProduct(2);
-
-        $this->assertSame(18, $result);
+        $this->assertSame(18, $series->largestProduct(2));
     }
 
     /**
@@ -38,9 +38,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('0123456789');
 
-        $result = $series->largestProduct(2);
-
-        $this->assertSame(72, $result);
+        $this->assertSame(72, $series->largestProduct(2));
     }
 
     /**
@@ -51,9 +49,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('576802143');
 
-        $result = $series->largestProduct(2);
-
-        $this->assertSame(48, $result);
+        $this->assertSame(48, $series->largestProduct(2));
     }
 
     /**
@@ -64,9 +60,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('0123456789');
 
-        $result = $series->largestProduct(3);
-
-        $this->assertSame(504, $result);
+        $this->assertSame(504, $series->largestProduct(3));
     }
 
     /**
@@ -77,9 +71,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('1027839564');
 
-        $result = $series->largestProduct(3);
-
-        $this->assertSame(270, $result);
+        $this->assertSame(270, $series->largestProduct(3));
     }
 
     /**
@@ -90,9 +82,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('0123456789');
 
-        $result = $series->largestProduct(5);
-
-        $this->assertSame(15120, $result);
+        $this->assertSame(15120, $series->largestProduct(5));
     }
 
     /**
@@ -103,9 +93,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('73167176531330624919225119674426574742355349194934');
 
-        $result = $series->largestProduct(6);
-
-        $this->assertSame(23520, $result);
+        $this->assertSame(23520, $series->largestProduct(6));
     }
 
     /**
@@ -116,9 +104,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('0000');
 
-        $result = $series->largestProduct(2);
-
-        $this->assertSame(0, $result);
+        $this->assertSame(0, $series->largestProduct(2));
     }
 
     /**
@@ -129,9 +115,7 @@ class LargestSeriesProductTest extends TestCase
     {
         $series = new Series('99099');
 
-        $result = $series->largestProduct(3);
-
-        $this->assertSame(0, $result);
+        $this->assertSame(0, $series->largestProduct(3));
     }
 
     /**
