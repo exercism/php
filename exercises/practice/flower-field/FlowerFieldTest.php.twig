@@ -20,14 +20,13 @@ class FlowerFieldTest extends TestCase
     #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
-        $garden = {{ export_wrapped(case.input.garden, 8, 10) }};
+        $garden = {{ case.input.garden ? export_wrapped(case.input.garden, 8, 100) : '[]' }};
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            {{ export_wrapped(case.expected, 12, 0) }},
-            $result
+            {{ case.expected ? export_wrapped(case.expected, 12, 100) : '[]' }},
+            $subject->annotate()
         );
     }
     {%- endfor ~%}

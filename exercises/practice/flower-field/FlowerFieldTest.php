@@ -21,11 +21,10 @@ class FlowerFieldTest extends TestCase
         $garden = [];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
             [],
-            $result
+            $subject->annotate()
         );
     }
 
@@ -35,14 +34,17 @@ class FlowerFieldTest extends TestCase
     #[TestDox('No columns')]
     public function testNoColumns(): void
     {
-        $garden = [''];
+        $garden = [
+            '',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            [''],
-            $result
+            [
+                '',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -52,14 +54,21 @@ class FlowerFieldTest extends TestCase
     #[TestDox('No flowers')]
     public function testNoFlowers(): void
     {
-        $garden = ['   ', '   ', '   '];
+        $garden = [
+            '   ',
+            '   ',
+            '   ',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['   ', '   ', '   '],
-            $result
+            [
+                '   ',
+                '   ',
+                '   ',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -69,14 +78,21 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Garden full of flowers')]
     public function testGardenFullOfFlowers(): void
     {
-        $garden = ['***', '***', '***'];
+        $garden = [
+            '***',
+            '***',
+            '***',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['***', '***', '***'],
-            $result
+            [
+                '***',
+                '***',
+                '***',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -86,14 +102,21 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Flower surrounded by spaces')]
     public function testFlowerSurroundedBySpaces(): void
     {
-        $garden = ['   ', ' * ', '   '];
+        $garden = [
+            '   ',
+            ' * ',
+            '   ',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['111', '1*1', '111'],
-            $result
+            [
+                '111',
+                '1*1',
+                '111',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -103,14 +126,21 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Space surrounded by flowers')]
     public function testSpaceSurroundedByFlowers(): void
     {
-        $garden = ['***', '* *', '***'];
+        $garden = [
+            '***',
+            '* *',
+            '***',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['***', '*8*', '***'],
-            $result
+            [
+                '***',
+                '*8*',
+                '***',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -120,14 +150,17 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Horizontal line')]
     public function testHorizontalLine(): void
     {
-        $garden = [' * * '];
+        $garden = [
+            ' * * ',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['1*2*1'],
-            $result
+            [
+                '1*2*1',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -137,14 +170,17 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Horizontal line, flowers at edges')]
     public function testHorizontalLineFlowersAtEdges(): void
     {
-        $garden = ['*   *'];
+        $garden = [
+            '*   *',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['*1 1*'],
-            $result
+            [
+                '*1 1*',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -154,14 +190,25 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Vertical line')]
     public function testVerticalLine(): void
     {
-        $garden = [' ', '*', ' ', '*', ' '];
+        $garden = [
+            ' ',
+            '*',
+            ' ',
+            '*',
+            ' ',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['1', '*', '2', '*', '1'],
-            $result
+            [
+                '1',
+                '*',
+                '2',
+                '*',
+                '1',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -171,14 +218,25 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Vertical line, flowers at edges')]
     public function testVerticalLineFlowersAtEdges(): void
     {
-        $garden = ['*', ' ', ' ', ' ', '*'];
+        $garden = [
+            '*',
+            ' ',
+            ' ',
+            ' ',
+            '*',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['*', '1', ' ', '1', '*'],
-            $result
+            [
+                '*',
+                '1',
+                ' ',
+                '1',
+                '*',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -197,11 +255,16 @@ class FlowerFieldTest extends TestCase
         ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            [' 2*2 ', '25*52', '*****', '25*52', ' 2*2 '],
-            $result
+            [
+                ' 2*2 ',
+                '25*52',
+                '*****',
+                '25*52',
+                ' 2*2 ',
+            ],
+            $subject->annotate()
         );
     }
 
@@ -221,7 +284,6 @@ class FlowerFieldTest extends TestCase
         ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
             [
@@ -232,7 +294,7 @@ class FlowerFieldTest extends TestCase
                 '1*22*2',
                 '111111',
             ],
-            $result
+            $subject->annotate()
         );
     }
 
@@ -242,14 +304,17 @@ class FlowerFieldTest extends TestCase
     #[TestDox('Multiple adjacent flowers')]
     public function testMultipleAdjacentFlowers(): void
     {
-        $garden = [' ** '];
+        $garden = [
+            ' ** ',
+        ];
 
         $subject = new FlowerField($garden);
-        $result = $subject->annotate();
 
         $this->assertSame(
-            ['1**1'],
-            $result
+            [
+                '1**1',
+            ],
+            $subject->annotate()
         );
     }
 }
