@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class TriangleTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Triangle.php';
+    }
+
+    {%- for group in canonicalData.cases %}
+    {%- for case in group.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(group, case) }})]
+    public function {{ testfn(group.description ~ ' ' ~ case.description) }}(): void
+    {
+        $triangle = new Triangle({{ export(case.input.sides[0]) }}, {{ export(case.input.sides[1]) }}, {{ export(case.input.sides[2]) }});
+
+        $result = $triangle->is{{ case.property | capitalize }}();
+
+        $this->{{ case.expected ? 'assertTrue' : 'assertFalse' }}($result);
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
