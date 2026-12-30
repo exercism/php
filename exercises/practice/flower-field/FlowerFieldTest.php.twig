@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class FlowerFieldTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'FlowerField.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $garden = {{ case.input.garden ? export_wrapped(case.input.garden, 8, 100) : '[]' }};
+
+        $subject = new FlowerField($garden);
+
+        $this->assertSame(
+            {{ case.expected ? export_wrapped(case.expected, 12, 100) : '[]' }},
+            $subject->annotate()
+        );
+    }
+    {%- endfor ~%}
+}
