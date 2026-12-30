@@ -13,30 +13,22 @@ class TransposeTest extends TestCase
     }
 
     /**
-     * uuid: 404b7262-c050-4df0-a2a2-0cb06cd6a821
-     */
-    #[TestDox('Empty string')]
-    public function testEmptyString(): void
-    {
-        $input = [""];
-        $expected = [""];
-        $this->assertEquals($expected, transpose($input));
-    }
-
-    /**
      * uuid: a89ce8a3-c940-4703-a688-3ea39412fbcb
      */
     #[TestDox('Two characters in a row')]
     public function testTwoCharactersInARow(): void
     {
-        $input = [
-            "A1",
+        $lines = [
+            'A1',
         ];
-        $expected = [
-            "A",
-            "1",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'A',
+                '1',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -45,14 +37,17 @@ class TransposeTest extends TestCase
     #[TestDox('Two characters in a column')]
     public function testTwoCharactersInAColumn(): void
     {
-        $input = [
-            "A",
-            "1",
+        $lines = [
+            'A',
+            '1',
         ];
-        $expected = [
-            "A1",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'A1',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -61,16 +56,19 @@ class TransposeTest extends TestCase
     #[TestDox('Simple')]
     public function testSimple(): void
     {
-        $input = [
-            "ABC",
-            "123",
+        $lines = [
+            'ABC',
+            '123',
         ];
-        $expected = [
-            "A1",
-            "B2",
-            "C3",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'A1',
+                'B2',
+                'C3',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -79,24 +77,27 @@ class TransposeTest extends TestCase
     #[TestDox('Single line')]
     public function testSingleLine(): void
     {
-        $input = [
-            "Single line.",
+        $lines = [
+            'Single line.',
         ];
-        $expected = [
-            "S",
-            "i",
-            "n",
-            "g",
-            "l",
-            "e",
-            " ",
-            "l",
-            "i",
-            "n",
-            "e",
-            ".",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'S',
+                'i',
+                'n',
+                'g',
+                'l',
+                'e',
+                ' ',
+                'l',
+                'i',
+                'n',
+                'e',
+                '.',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -105,29 +106,32 @@ class TransposeTest extends TestCase
     #[TestDox('First line longer than second line')]
     public function testFirstLineLongerThanSecondLine(): void
     {
-        $input = [
-            "The fourth line.",
-            "The fifth line.",
+        $lines = [
+            'The fourth line.',
+            'The fifth line.',
         ];
-        $expected = [
-            "TT",
-            "hh",
-            "ee",
-            "  ",
-            "ff",
-            "oi",
-            "uf",
-            "rt",
-            "th",
-            "h ",
-            " l",
-            "li",
-            "in",
-            "ne",
-            "e.",
-            ".",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'TT',
+                'hh',
+                'ee',
+                '  ',
+                'ff',
+                'oi',
+                'uf',
+                'rt',
+                'th',
+                'h ',
+                ' l',
+                'li',
+                'in',
+                'ne',
+                'e.',
+                '.',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -136,29 +140,32 @@ class TransposeTest extends TestCase
     #[TestDox('Second line longer than first line')]
     public function testSecondLineLongerThanFirstLine(): void
     {
-        $input = [
-            "The first line.",
-            "The second line.",
+        $lines = [
+            'The first line.',
+            'The second line.',
         ];
-        $expected = [
-            "TT",
-            "hh",
-            "ee",
-            "  ",
-            "fs",
-            "ie",
-            "rc",
-            "so",
-            "tn",
-            " d",
-            "l ",
-            "il",
-            "ni",
-            "en",
-            ".e",
-            " .",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'TT',
+                'hh',
+                'ee',
+                '  ',
+                'fs',
+                'ie',
+                'rc',
+                'so',
+                'tn',
+                ' d',
+                'l ',
+                'il',
+                'ni',
+                'en',
+                '.e',
+                ' .',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -167,32 +174,35 @@ class TransposeTest extends TestCase
     #[TestDox('Mixed line length')]
     public function testMixedLineLength(): void
     {
-        $input = [
-            "The longest line.",
-            "A long line.",
-            "A longer line.",
-            "A line.",
+        $lines = [
+            'The longest line.',
+            'A long line.',
+            'A longer line.',
+            'A line.',
         ];
-        $expected = [
-            "TAAA",
-            "h   ",
-            "elll",
-            " ooi",
-            "lnnn",
-            "ogge",
-            "n e.",
-            "glr",
-            "ei ",
-            "snl",
-            "tei",
-            " .n",
-            "l e",
-            "i .",
-            "n",
-            "e",
-            ".",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'TAAA',
+                'h   ',
+                'elll',
+                ' ooi',
+                'lnnn',
+                'ogge',
+                'n e.',
+                'glr',
+                'ei ',
+                'snl',
+                'tei',
+                ' .n',
+                'l e',
+                'i .',
+                'n',
+                'e',
+                '.',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -201,21 +211,24 @@ class TransposeTest extends TestCase
     #[TestDox('Square')]
     public function testSquare(): void
     {
-        $input = [
-            "HEART",
-            "EMBER",
-            "ABUSE",
-            "RESIN",
-            "TREND",
+        $lines = [
+            'HEART',
+            'EMBER',
+            'ABUSE',
+            'RESIN',
+            'TREND',
         ];
-        $expected = [
-            "HEART",
-            "EMBER",
-            "ABUSE",
-            "RESIN",
-            "TREND",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'HEART',
+                'EMBER',
+                'ABUSE',
+                'RESIN',
+                'TREND',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -224,23 +237,26 @@ class TransposeTest extends TestCase
     #[TestDox('Rectangle')]
     public function testRectangle(): void
     {
-        $input = [
-            "FRACTURE",
-            "OUTLINED",
-            "BLOOMING",
-            "SEPTETTE",
+        $lines = [
+            'FRACTURE',
+            'OUTLINED',
+            'BLOOMING',
+            'SEPTETTE',
         ];
-        $expected = [
-            "FOBS",
-            "RULE",
-            "ATOP",
-            "CLOT",
-            "TIME",
-            "UNIT",
-            "RENT",
-            "EDGE",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'FOBS',
+                'RULE',
+                'ATOP',
+                'CLOT',
+                'TIME',
+                'UNIT',
+                'RENT',
+                'EDGE',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -249,23 +265,26 @@ class TransposeTest extends TestCase
     #[TestDox('Triangle')]
     public function testTriangle(): void
     {
-        $input = [
-            "T",
-            "EE",
-            "AAA",
-            "SSSS",
-            "EEEEE",
-            "RRRRRR",
+        $lines = [
+            'T',
+            'EE',
+            'AAA',
+            'SSSS',
+            'EEEEE',
+            'RRRRRR',
         ];
-        $expected = [
-            "TEASER",
-            " EASER",
-            "  ASER",
-            "   SER",
-            "    ER",
-            "     R",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                'TEASER',
+                ' EASER',
+                '  ASER',
+                '   SER',
+                '    ER',
+                '     R',
+            ],
+            transpose($lines)
+        );
     }
 
     /**
@@ -274,23 +293,35 @@ class TransposeTest extends TestCase
     #[TestDox('Jagged triangle')]
     public function testJaggedTriangle(): void
     {
-        $input = [
-            "11",
-            "2",
-            "3333",
-            "444",
-            "555555",
-            "66666",
+        $lines = [
+            '11',
+            '2',
+            '3333',
+            '444',
+            '555555',
+            '66666',
         ];
-        $expected = [
-            "123456",
-            "1 3456",
-            "  3456",
-            "  3 56",
-            "    56",
-            "    5",
-        ];
-        $this->assertEquals($expected, transpose($input));
+
+        $this->assertSame(
+            [
+                '123456',
+                '1 3456',
+                '  3456',
+                '  3 56',
+                '    56',
+                '    5',
+            ],
+            transpose($lines)
+        );
+    }
+
+    /*
+     * PHP track addons
+     */
+    #[TestDox('Empty string')]
+    public function testEmptyString(): void
+    {
+        $this->assertSame([''], transpose(['']));
     }
 
     #[TestDox('Many lines')]
