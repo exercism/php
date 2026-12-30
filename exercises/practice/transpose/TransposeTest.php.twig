@@ -22,11 +22,9 @@ class TransposeTest extends TestCase
     {
         $lines = {{ export_wrapped(case.input.lines, 8, 9) }};
 
-        $result = transpose($lines);
-
         $this->assertSame(
             {{ export_wrapped(case.expected, 12, 0) }},
-            $result
+            transpose($lines)
         );
     }
     {%- endfor ~%}

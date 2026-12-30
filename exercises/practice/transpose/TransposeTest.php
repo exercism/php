@@ -20,11 +20,9 @@ class TransposeTest extends TestCase
     {
         $lines = [];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             [],
-            $result
+            transpose($lines)
         );
     }
 
@@ -36,11 +34,9 @@ class TransposeTest extends TestCase
     {
         $lines = ['A1'];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             ['A', '1'],
-            $result
+            transpose($lines)
         );
     }
 
@@ -52,11 +48,9 @@ class TransposeTest extends TestCase
     {
         $lines = ['A', '1'];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             ['A1'],
-            $result
+            transpose($lines)
         );
     }
 
@@ -68,11 +62,9 @@ class TransposeTest extends TestCase
     {
         $lines = ['ABC', '123'];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             ['A1', 'B2', 'C3'],
-            $result
+            transpose($lines)
         );
     }
 
@@ -83,8 +75,6 @@ class TransposeTest extends TestCase
     public function testSingleLine(): void
     {
         $lines = ['Single line.'];
-
-        $result = transpose($lines);
 
         $this->assertSame(
             [
@@ -101,7 +91,7 @@ class TransposeTest extends TestCase
                 'e',
                 '.',
             ],
-            $result
+            transpose($lines)
         );
     }
 
@@ -112,8 +102,6 @@ class TransposeTest extends TestCase
     public function testFirstLineLongerThanSecondLine(): void
     {
         $lines = ['The fourth line.', 'The fifth line.'];
-
-        $result = transpose($lines);
 
         $this->assertSame(
             [
@@ -134,7 +122,7 @@ class TransposeTest extends TestCase
                 'e.',
                 '.',
             ],
-            $result
+            transpose($lines)
         );
     }
 
@@ -145,8 +133,6 @@ class TransposeTest extends TestCase
     public function testSecondLineLongerThanFirstLine(): void
     {
         $lines = ['The first line.', 'The second line.'];
-
-        $result = transpose($lines);
 
         $this->assertSame(
             [
@@ -167,7 +153,7 @@ class TransposeTest extends TestCase
                 '.e',
                 ' .',
             ],
-            $result
+            transpose($lines)
         );
     }
 
@@ -183,8 +169,6 @@ class TransposeTest extends TestCase
             'A longer line.',
             'A line.',
         ];
-
-        $result = transpose($lines);
 
         $this->assertSame(
             [
@@ -206,7 +190,7 @@ class TransposeTest extends TestCase
                 'e',
                 '.',
             ],
-            $result
+            transpose($lines)
         );
     }
 
@@ -218,11 +202,9 @@ class TransposeTest extends TestCase
     {
         $lines = ['HEART', 'EMBER', 'ABUSE', 'RESIN', 'TREND'];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             ['HEART', 'EMBER', 'ABUSE', 'RESIN', 'TREND'],
-            $result
+            transpose($lines)
         );
     }
 
@@ -239,8 +221,6 @@ class TransposeTest extends TestCase
             'SEPTETTE',
         ];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             [
                 'FOBS',
@@ -252,7 +232,7 @@ class TransposeTest extends TestCase
                 'RENT',
                 'EDGE',
             ],
-            $result
+            transpose($lines)
         );
     }
 
@@ -264,8 +244,6 @@ class TransposeTest extends TestCase
     {
         $lines = ['T', 'EE', 'AAA', 'SSSS', 'EEEEE', 'RRRRRR'];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             [
                 'TEASER',
@@ -275,7 +253,7 @@ class TransposeTest extends TestCase
                 '    ER',
                 '     R',
             ],
-            $result
+            transpose($lines)
         );
     }
 
@@ -287,8 +265,6 @@ class TransposeTest extends TestCase
     {
         $lines = ['11', '2', '3333', '444', '555555', '66666'];
 
-        $result = transpose($lines);
-
         $this->assertSame(
             [
                 '123456',
@@ -298,7 +274,7 @@ class TransposeTest extends TestCase
                 '    56',
                 '    5',
             ],
-            $result
+            transpose($lines)
         );
     }
 
