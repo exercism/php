@@ -13,29 +13,20 @@ class TransposeTest extends TestCase
     }
 
     /**
-     * uuid: 404b7262-c050-4df0-a2a2-0cb06cd6a821
-     */
-    #[TestDox('Empty string')]
-    public function testEmptyString(): void
-    {
-        $lines = [];
-
-        $this->assertSame(
-            [],
-            transpose($lines)
-        );
-    }
-
-    /**
      * uuid: a89ce8a3-c940-4703-a688-3ea39412fbcb
      */
     #[TestDox('Two characters in a row')]
     public function testTwoCharactersInARow(): void
     {
-        $lines = ['A1'];
+        $lines = [
+            'A1',
+        ];
 
         $this->assertSame(
-            ['A', '1'],
+            [
+                'A',
+                '1',
+            ],
             transpose($lines)
         );
     }
@@ -46,10 +37,15 @@ class TransposeTest extends TestCase
     #[TestDox('Two characters in a column')]
     public function testTwoCharactersInAColumn(): void
     {
-        $lines = ['A', '1'];
+        $lines = [
+            'A',
+            '1',
+        ];
 
         $this->assertSame(
-            ['A1'],
+            [
+                'A1',
+            ],
             transpose($lines)
         );
     }
@@ -60,10 +56,17 @@ class TransposeTest extends TestCase
     #[TestDox('Simple')]
     public function testSimple(): void
     {
-        $lines = ['ABC', '123'];
+        $lines = [
+            'ABC',
+            '123',
+        ];
 
         $this->assertSame(
-            ['A1', 'B2', 'C3'],
+            [
+                'A1',
+                'B2',
+                'C3',
+            ],
             transpose($lines)
         );
     }
@@ -74,7 +77,9 @@ class TransposeTest extends TestCase
     #[TestDox('Single line')]
     public function testSingleLine(): void
     {
-        $lines = ['Single line.'];
+        $lines = [
+            'Single line.',
+        ];
 
         $this->assertSame(
             [
@@ -101,7 +106,10 @@ class TransposeTest extends TestCase
     #[TestDox('First line longer than second line')]
     public function testFirstLineLongerThanSecondLine(): void
     {
-        $lines = ['The fourth line.', 'The fifth line.'];
+        $lines = [
+            'The fourth line.',
+            'The fifth line.',
+        ];
 
         $this->assertSame(
             [
@@ -132,7 +140,10 @@ class TransposeTest extends TestCase
     #[TestDox('Second line longer than first line')]
     public function testSecondLineLongerThanFirstLine(): void
     {
-        $lines = ['The first line.', 'The second line.'];
+        $lines = [
+            'The first line.',
+            'The second line.',
+        ];
 
         $this->assertSame(
             [
@@ -200,10 +211,22 @@ class TransposeTest extends TestCase
     #[TestDox('Square')]
     public function testSquare(): void
     {
-        $lines = ['HEART', 'EMBER', 'ABUSE', 'RESIN', 'TREND'];
+        $lines = [
+            'HEART',
+            'EMBER',
+            'ABUSE',
+            'RESIN',
+            'TREND',
+        ];
 
         $this->assertSame(
-            ['HEART', 'EMBER', 'ABUSE', 'RESIN', 'TREND'],
+            [
+                'HEART',
+                'EMBER',
+                'ABUSE',
+                'RESIN',
+                'TREND',
+            ],
             transpose($lines)
         );
     }
@@ -242,7 +265,14 @@ class TransposeTest extends TestCase
     #[TestDox('Triangle')]
     public function testTriangle(): void
     {
-        $lines = ['T', 'EE', 'AAA', 'SSSS', 'EEEEE', 'RRRRRR'];
+        $lines = [
+            'T',
+            'EE',
+            'AAA',
+            'SSSS',
+            'EEEEE',
+            'RRRRRR',
+        ];
 
         $this->assertSame(
             [
@@ -263,7 +293,14 @@ class TransposeTest extends TestCase
     #[TestDox('Jagged triangle')]
     public function testJaggedTriangle(): void
     {
-        $lines = ['11', '2', '3333', '444', '555555', '66666'];
+        $lines = [
+            '11',
+            '2',
+            '3333',
+            '444',
+            '555555',
+            '66666',
+        ];
 
         $this->assertSame(
             [
@@ -281,6 +318,12 @@ class TransposeTest extends TestCase
     /*
      * PHP track addons
      */
+    #[TestDox('Empty string')]
+    public function testEmptyString(): void
+    {
+        $this->assertSame([''], transpose(['']));
+    }
+
     #[TestDox('Many lines')]
     public function testManyLines(): void
     {

@@ -20,10 +20,10 @@ class TransposeTest extends TestCase
     #[TestDox({{ testdox(case) }})]
     public function {{ testfn(case.description) }}(): void
     {
-        $lines = {{ export_wrapped(case.input.lines, 8, 9) }};
+        $lines = {{ case.input.lines ? export_wrapped(case.input.lines, 8, 100) : '[]' }};
 
         $this->assertSame(
-            {{ export_wrapped(case.expected, 12, 0) }},
+            {{ case.expected ? export_wrapped(case.expected, 12, 100) : '[]' }},
             transpose($lines)
         );
     }
@@ -32,6 +32,12 @@ class TransposeTest extends TestCase
     /*
      * PHP track addons
      */
+    #[TestDox('Empty string')]
+    public function testEmptyString(): void
+    {
+        $this->assertSame([''], transpose(['']));
+    }
+
     #[TestDox('Many lines')]
     public function testManyLines(): void
     {
