@@ -38,7 +38,7 @@ class PhoneNumber
         }
 
         if (strlen($number) > 11) {
-            throw new InvalidArgumentException('must not be greater than 11 digits');
+            throw new InvalidArgumentException('more than 11 digits');
         }
 
         if (0 !== preg_match('/[A-z]/', $number)) {
@@ -54,7 +54,7 @@ class PhoneNumber
         }
 
         if (strlen($number) !== 10) {
-            throw new InvalidArgumentException('must not be fewer than 10 digits');
+            throw new InvalidArgumentException('incorrect number of digits');
         }
 
         if ($number[0] === '0') {

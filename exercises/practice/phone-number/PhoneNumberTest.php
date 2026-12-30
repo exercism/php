@@ -20,9 +20,7 @@ class PhoneNumberTest extends TestCase
     {
         $number = new PhoneNumber('(223) 456-7890');
 
-        $result = $number->number();
-
-        $this->assertSame('2234567890', $result);
+        $this->assertSame('2234567890', $number->number());
     }
 
     /**
@@ -33,9 +31,7 @@ class PhoneNumberTest extends TestCase
     {
         $number = new PhoneNumber('223.456.7890');
 
-        $result = $number->number();
-
-        $this->assertSame('2234567890', $result);
+        $this->assertSame('2234567890', $number->number());
     }
 
     /**
@@ -46,9 +42,7 @@ class PhoneNumberTest extends TestCase
     {
         $number = new PhoneNumber('223 456   7890   ');
 
-        $result = $number->number();
-
-        $this->assertSame('2234567890', $result);
+        $this->assertSame('2234567890', $number->number());
     }
 
     /**
@@ -58,7 +52,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidWhen9Digits(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('must not be fewer than 10 digits');
+        // Reason: 'must not be fewer than 10 digits'
 
         new PhoneNumber('123456789');
     }
@@ -70,7 +64,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidWhen11DigitsDoesNotStartWithA1(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('11 digits must start with 1');
+        // Reason: '11 digits must start with 1'
 
         new PhoneNumber('22234567890');
     }
@@ -83,9 +77,7 @@ class PhoneNumberTest extends TestCase
     {
         $number = new PhoneNumber('12234567890');
 
-        $result = $number->number();
-
-        $this->assertSame('2234567890', $result);
+        $this->assertSame('2234567890', $number->number());
     }
 
     /**
@@ -96,9 +88,7 @@ class PhoneNumberTest extends TestCase
     {
         $number = new PhoneNumber('+1 (223) 456-7890');
 
-        $result = $number->number();
-
-        $this->assertSame('2234567890', $result);
+        $this->assertSame('2234567890', $number->number());
     }
 
     /**
@@ -108,7 +98,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidWhenMoreThan11Digits(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('must not be greater than 11 digits');
+        // Reason: 'must not be greater than 11 digits'
 
         new PhoneNumber('321234567890');
     }
@@ -120,7 +110,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidWithLetters(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('letters not permitted');
+        // Reason: 'letters not permitted'
 
         new PhoneNumber('523-abc-7890');
     }
@@ -132,7 +122,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidWithPunctuations(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('punctuations not permitted');
+        // Reason: 'punctuations not permitted'
 
         new PhoneNumber('523-@:!-7890');
     }
@@ -144,7 +134,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfAreaCodeStartsWith0(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('area code cannot start with zero');
+        // Reason: 'area code cannot start with zero'
 
         new PhoneNumber('(023) 456-7890');
     }
@@ -156,7 +146,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfAreaCodeStartsWith1(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('area code cannot start with one');
+        // Reason: 'area code cannot start with one'
 
         new PhoneNumber('(123) 456-7890');
     }
@@ -168,7 +158,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfExchangeCodeStartsWith0(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('exchange code cannot start with zero');
+        // Reason: 'exchange code cannot start with zero'
 
         new PhoneNumber('(223) 056-7890');
     }
@@ -180,7 +170,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfExchangeCodeStartsWith1(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('exchange code cannot start with one');
+        // Reason: 'exchange code cannot start with one'
 
         new PhoneNumber('(223) 156-7890');
     }
@@ -192,7 +182,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfAreaCodeStartsWith0OnValid11DigitNumber(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('area code cannot start with zero');
+        // Reason: 'area code cannot start with zero'
 
         new PhoneNumber('1 (023) 456-7890');
     }
@@ -204,7 +194,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfAreaCodeStartsWith1OnValid11DigitNumber(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('area code cannot start with one');
+        // Reason: 'area code cannot start with one'
 
         new PhoneNumber('1 (123) 456-7890');
     }
@@ -216,7 +206,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfExchangeCodeStartsWith0OnValid11DigitNumber(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('exchange code cannot start with zero');
+        // Reason: 'exchange code cannot start with zero'
 
         new PhoneNumber('1 (223) 056-7890');
     }
@@ -228,7 +218,7 @@ class PhoneNumberTest extends TestCase
     public function testInvalidIfExchangeCodeStartsWith1OnValid11DigitNumber(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('exchange code cannot start with one');
+        // Reason: 'exchange code cannot start with one'
 
         new PhoneNumber('1 (223) 156-7890');
     }

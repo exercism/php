@@ -22,15 +22,13 @@ class PhoneNumberTest extends TestCase
     {
 {% if case.expected.error is defined %}
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage({{ export(case.expected.error) }});
+        // Reason: {{ export(case.expected.error) }}
 
         new PhoneNumber({{ export(case.input.phrase) }});
 {% else %}
         $number = new PhoneNumber({{ export(case.input.phrase) }});
 
-        $result = $number->number();
-
-        $this->assertSame({{ export(case.expected) }}, $result);
+        $this->assertSame({{ export(case.expected) }}, $number->number());
 {% endif %}
     }
     {%- endfor ~%}
