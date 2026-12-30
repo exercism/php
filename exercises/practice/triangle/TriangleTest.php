@@ -12,195 +12,201 @@ class TriangleTest extends TestCase
         require_once 'Triangle.php';
     }
 
-  /**
-   * Uuid: 8b2c43ac-7257-43f9-b552-7631a91988af.
-   */
+    /**
+     * uuid: 8b2c43ac-7257-43f9-b552-7631a91988af
+     */
     #[TestDox('Equilateral triangle -> All sides are equal')]
-    public function testEquilateralTrianglesHaveEqualSides(): void
+    public function testEquilateralTriangleAllSidesAreEqual(): void
     {
-        $this->assertTrue(
-            (new Triangle(2, 2, 2))->isEquilateral()
-        );
+        $triangle = new Triangle(2, 2, 2);
+
+        $this->assertTrue($triangle->isEquilateral());
     }
 
-  /**
-   * Uuid: 33eb6f87-0498-4ccf-9573-7f8c3ce92b7b.
-   */
+    /**
+     * uuid: 33eb6f87-0498-4ccf-9573-7f8c3ce92b7b
+     */
     #[TestDox('Equilateral triangle -> Any side is unequal')]
-    public function testAnySideIsUnequal(): void
+    public function testEquilateralTriangleAnySideIsUnequal(): void
     {
+        $triangle = new Triangle(2, 3, 2);
 
-        $this->assertFalse(
-            (new Triangle(2, 3, 2))->isEquilateral()
-        );
+        $this->assertFalse($triangle->isEquilateral());
     }
 
-  /**
-   * Uuid: c6585b7d-a8c0-4ad8-8a34-e21d36f7ad87.
-   */
+    /**
+     * uuid: c6585b7d-a8c0-4ad8-8a34-e21d36f7ad87
+     */
     #[TestDox('Equilateral triangle -> No sides are equal')]
-    public function testNoSidesAreEqual(): void
+    public function testEquilateralTriangleNoSidesAreEqual(): void
     {
-        $this->assertFalse(
-            (new Triangle(5, 4, 6))->isEquilateral()
-        );
+        $triangle = new Triangle(5, 4, 6);
+
+        $this->assertFalse($triangle->isEquilateral());
     }
 
-  /**
-   * Uuid: 16e8ceb0-eadb-46d1-b892-c50327479251.
-   */
+    /**
+     * uuid: 16e8ceb0-eadb-46d1-b892-c50327479251
+     */
     #[TestDox('Equilateral triangle -> All zero sides is not a triangle')]
-    public function testEquilateralAllZeroSidesIsNotATriangle(): void
+    public function testEquilateralTriangleAllZeroSidesIsNotATriangle(): void
     {
+        $triangle = new Triangle(0, 0, 0);
 
-        $this->assertFalse(
-            (new Triangle(0, 0, 0))->isEquilateral()
-        );
+        $this->assertFalse($triangle->isEquilateral());
     }
 
-  /**
-   * Uuid: cbc612dc-d75a-4c1c-87fc-e2d5edd70b71.
-   */
+    /**
+     * uuid: cbc612dc-d75a-4c1c-87fc-e2d5edd70b71
+     */
     #[TestDox('Isosceles triangle -> Last two sides are equal')]
-    public function testIsoscelesTriangleWhenLastTwoSidesAreEqual(): void
+    public function testIsoscelesTriangleLastTwoSidesAreEqual(): void
     {
-        $this->assertTrue(
-            (new Triangle(3, 4, 4))->isIsosceles()
-        );
+        $triangle = new Triangle(3, 4, 4);
+
+        $this->assertTrue($triangle->isIsosceles());
     }
 
-  /**
-   * Uuid: e388ce93-f25e-4daf-b977-4b7ede992217.
-   */
+    /**
+     * uuid: e388ce93-f25e-4daf-b977-4b7ede992217
+     */
     #[TestDox('Isosceles triangle -> First two sides are equal')]
-    public function testIsoscelesTriangleWhenFirstTwoSidesAreEqual(): void
+    public function testIsoscelesTriangleFirstTwoSidesAreEqual(): void
     {
-        $this->assertTrue(
-            (new Triangle(4, 4, 3))->isIsosceles()
-        );
+        $triangle = new Triangle(4, 4, 3);
+
+        $this->assertTrue($triangle->isIsosceles());
     }
 
-  /**
-   * Uuid: d2080b79-4523-4c3f-9d42-2da6e81ab30f.
-   */
+    /**
+     * uuid: d2080b79-4523-4c3f-9d42-2da6e81ab30f
+     */
     #[TestDox('Isosceles triangle -> First and last sides are equal')]
-    public function testIsoscelesTriangleWhenFirstAndLastSidesAreEqual(): void
+    public function testIsoscelesTriangleFirstAndLastSidesAreEqual(): void
     {
-        $this->assertTrue(
-            (new Triangle(4, 3, 4))->isIsosceles()
-        );
+        $triangle = new Triangle(4, 3, 4);
+
+        $this->assertTrue($triangle->isIsosceles());
     }
 
-  /**
-   * Uuid: 8d71e185-2bd7-4841-b7e1-71689a5491d8.
-   */
+    /**
+     * uuid: 8d71e185-2bd7-4841-b7e1-71689a5491d8
+     */
     #[TestDox('Isosceles triangle -> Equilateral triangles are also isosceles')]
-    public function testIsoscelesTriangleEquilateralTrianglesAreAlsoIsoceles(): void
+    public function testIsoscelesTriangleEquilateralTrianglesAreAlsoIsosceles(): void
     {
-        $this->assertTrue(
-            (new Triangle(4, 4, 4))->isIsosceles()
-        );
+        $triangle = new Triangle(4, 4, 4);
+
+        $this->assertTrue($triangle->isIsosceles());
     }
 
-   /**
-   * Uuid: 840ed5f8-366f-43c5-ac69-8f05e6f10bbb.
-   */
+    /**
+     * uuid: 840ed5f8-366f-43c5-ac69-8f05e6f10bbb
+     */
     #[TestDox('Isosceles triangle -> No sides are equal')]
     public function testIsoscelesTriangleNoSidesAreEqual(): void
     {
-        $this->assertFalse(
-            (new Triangle(2, 3, 4))->isIsosceles()
-        );
+        $triangle = new Triangle(2, 3, 4);
+
+        $this->assertFalse($triangle->isIsosceles());
     }
 
-   /**
-   * Uuid: 2eba0cfb-6c65-4c40-8146-30b608905eae.
-   */
+    /**
+     * uuid: 2eba0cfb-6c65-4c40-8146-30b608905eae
+     */
     #[TestDox('Isosceles triangle -> First triangle inequality violation')]
-    public function testIsoscelesFirstTriangleInequalityViolation(): void
+    public function testIsoscelesTriangleFirstTriangleInequalityViolation(): void
     {
+        $triangle = new Triangle(1, 1, 3);
 
-        $this->assertFalse(
-            (new Triangle(1, 1, 3))->isIsosceles()
-        );
+        $this->assertFalse($triangle->isIsosceles());
     }
 
-  /**
-   * Uuid: 278469cb-ac6b-41f0-81d4-66d9b828f8ac.
-   */
+    /**
+     * uuid: 278469cb-ac6b-41f0-81d4-66d9b828f8ac
+     */
     #[TestDox('Isosceles triangle -> Second triangle inequality violation')]
-    public function testIsoscelesSecondTriangleInequalityViolation(): void
+    public function testIsoscelesTriangleSecondTriangleInequalityViolation(): void
     {
-        $this->assertFalse(
-            (new Triangle(1, 3, 1))->isIsosceles()
-        );
+        $triangle = new Triangle(1, 3, 1);
+
+        $this->assertFalse($triangle->isIsosceles());
     }
 
-  /**
-  * Uuid: 90efb0c7-72bb-4514-b320-3a3892e278ff.
-  */
+    /**
+     * uuid: 90efb0c7-72bb-4514-b320-3a3892e278ff
+     */
     #[TestDox('Isosceles triangle -> Third triangle inequality violation')]
-    public function testTrianglesThirdTriangleInequalityViolation(): void
+    public function testIsoscelesTriangleThirdTriangleInequalityViolation(): void
     {
-        $this->assertFalse(
-            (new Triangle(3, 1, 1))->isIsosceles()
-        );
+        $triangle = new Triangle(3, 1, 1);
+
+        $this->assertFalse($triangle->isIsosceles());
     }
 
-  /**
-   * Uuid: 2510001f-b44d-4d18-9872-2303e7977dc1.
-   */
+    /**
+     * uuid: e8b5f09c-ec2e-47c1-abec-f35095733afb
+     */
+    #[TestDox('Scalene triangle -> No sides are equal')]
+    public function testScaleneTriangleNoSidesAreEqual(): void
+    {
+        $triangle = new Triangle(5, 4, 6);
+
+        $this->assertTrue($triangle->isScalene());
+    }
+
+    /**
+     * uuid: 2510001f-b44d-4d18-9872-2303e7977dc1
+     */
     #[TestDox('Scalene triangle -> All sides are equal')]
-    public function testScaleneAllSidesAreEqual(): void
+    public function testScaleneTriangleAllSidesAreEqual(): void
     {
+        $triangle = new Triangle(4, 4, 4);
 
-        $this->assertFalse(
-            (new Triangle(4, 4, 4))->isScalene()
-        );
+        $this->assertFalse($triangle->isScalene());
     }
 
-  /**
-   * Uuid: c6e15a92-90d9-4fb3-90a2-eef64f8d3e1e.
-   */
+    /**
+     * uuid: c6e15a92-90d9-4fb3-90a2-eef64f8d3e1e
+     */
     #[TestDox('Scalene triangle -> First and second sides are equal')]
-    public function testScaleneFirstAndSecondSidesAreEqual(): void
+    public function testScaleneTriangleFirstAndSecondSidesAreEqual(): void
     {
+        $triangle = new Triangle(4, 4, 3);
 
-        $this->assertFalse(
-            (new Triangle(4, 4, 3))->isScalene()
-        );
+        $this->assertFalse($triangle->isScalene());
     }
 
-  /**
-   * Uuid: 3da23a91-a166-419a-9abf-baf4868fd985.
-   */
+    /**
+     * uuid: 3da23a91-a166-419a-9abf-baf4868fd985
+     */
     #[TestDox('Scalene triangle -> First and third sides are equal')]
-    public function testScaleneFirstAndThirdSidesAreEqual(): void
+    public function testScaleneTriangleFirstAndThirdSidesAreEqual(): void
     {
-        $this->assertFalse(
-            (new Triangle(3, 4, 3))->isScalene()
-        );
+        $triangle = new Triangle(3, 4, 3);
+
+        $this->assertFalse($triangle->isScalene());
     }
 
-  /**
-   * Uuid: b6a75d98-1fef-4c42-8e9a-9db854ba0a4d.
-   */
+    /**
+     * uuid: b6a75d98-1fef-4c42-8e9a-9db854ba0a4d
+     */
     #[TestDox('Scalene triangle -> Second and third sides are equal')]
-    public function testScaleneSecondAndThirdSidesAreEqual(): void
+    public function testScaleneTriangleSecondAndThirdSidesAreEqual(): void
     {
-        $this->assertFalse(
-            (new Triangle(4, 3, 3))->isScalene()
-        );
+        $triangle = new Triangle(4, 3, 3);
+
+        $this->assertFalse($triangle->isScalene());
     }
 
-  /**
-   * Uuid: 70ad5154-0033-48b7-af2c-b8d739cd9fdc.
-   */
+    /**
+     * uuid: 70ad5154-0033-48b7-af2c-b8d739cd9fdc
+     */
     #[TestDox('Scalene triangle -> May not violate triangle inequality')]
-    public function testScaleneMayNotViolateTriangleInequality(): void
+    public function testScaleneTriangleMayNotViolateTriangleInequality(): void
     {
-        $this->assertFalse(
-            (new Triangle(7, 3, 2))->isScalene()
-        );
+        $triangle = new Triangle(7, 3, 2);
+
+        $this->assertFalse($triangle->isScalene());
     }
 }
