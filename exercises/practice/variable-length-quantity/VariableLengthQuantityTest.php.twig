@@ -6,14 +6,7 @@ use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
 {% macro hexlist(values, indent, used) %}
-{%- set items = values | map(value => export_int(value, 'hex')) %}
-{%- set inline = '[' ~ (items | join(', ')) ~ ']' %}
-{%- if indent + used + (inline | length) <= 62 %}
-{{- inline }}
-{%- else %}
-{%- set rows = items | batch(max(items | map(item => item | length)) > 6 ? 4 : 8) %}
-{{- "[\n" ~ (rows | map(row => (('%' ~ (indent + 4) ~ 's') | format('')) ~ (row | join(', ')) ~ ',') | join("\n")) ~ "\n" ~ (('%' ~ indent ~ 's') | format('')) ~ ']' }}
-{%- endif %}
+{{- export_filled(values | map(value => export_int(value, 'hex')), indent, used) | replace({"'": ''}) }}
 {%- endmacro %}
 class VariableLengthQuantityTest extends TestCase
 {
