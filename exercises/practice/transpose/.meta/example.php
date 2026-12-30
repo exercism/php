@@ -20,7 +20,7 @@ function transpose($text)
         return $lines;
     };
 
-    if ($text === ['']) {
+    if ($text === [] || $text === ['']) {
         return $text;
     }
 
