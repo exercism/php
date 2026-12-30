@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class LargestSeriesProductTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'LargestSeriesProduct.php';
+    }
+
+    /**
+     * Since PHP can only support Integers between +/- 9223372036854775807
+     * We will deal with the series of digits as strings to avoid having them cast to floats.
+     */
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+{% if case.expected.error is defined %}
+        $this->expectException(InvalidArgumentException::class);
+        // Reason: {{ export(case.expected.error) }}
+
+        $series = new Series({{ export(case.input.digits) }});
+        $series->largestProduct({{ export(case.input.span) }});
+{% else %}
+        $series = new Series({{ export(case.input.digits) }});
+
+        $result = $series->largestProduct({{ export(case.input.span) }});
+
+        $this->assertSame({{ export(case.expected) }}, $result);
+{% endif %}
+    }
+    {%- endfor ~%}
+}
