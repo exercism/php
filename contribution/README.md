@@ -42,6 +42,28 @@ See `exercises/practice/list-ops/ListOpsTest.php.twig` for an example template.
 Templates can use the Twig functions registered in `src/Command/TestGenerate.php`.
 `export`, `export_wrapped`, `export_filled` and `export_int` are documented in `src/Service/Exporter.php`, and `testdox` in `src/Service/TemplateFunctions.php`.
 
+#### Rules for new templates
+
+When you add a template for an exercise that already has tests, follow these rules:
+
+- Keep the test cases of the current test file.
+  If the current file tests a case marked `include = false` in `tests.toml`, include that case again.
+- If the current PHP tests check the exact canonical error message, keep that message check, as in `exercises/practice/hamming/HammingTest.php.twig`.
+  Otherwise, check only the exception class, and give the canonical message in a comment after `expectException()`, such as `// Reason: {{ export(case.expected.error) }}`.
+  Never add a message check where the current tests have none.
+  See `exercises/practice/phone-number/PhoneNumberTest.php.twig` for an example.
+- If a canonical case would break existing student solutions, set `include = false` for it in `tests.toml` and add the comment `backward compatibility`.
+  Write the PHP track's own version of that case as a fixed test after the loop.
+- Put tests that exist only in the PHP track after the loop, under a `/* PHP track addons */` comment, as in `exercises/practice/square-root/SquareRootTest.php.twig`.
+- If a method returns a simple value, call it inside the assertion.
+  If it returns another object of the same class, as the `Clock` methods do, assign the result to a variable first, so students can see each step.
+  See `exercises/practice/clock/ClockTest.php.twig` for an example.
+- When the input or the expected value is a grid of rows, write one row per line in every test, including tests with a single row.
+  See `exercises/practice/flower-field/FlowerFieldTest.php.twig` for an example.
+- Write values so that students can read them easily.
+  Use `export_filled` for long lists of numbers, and `export_int` for integer literals, such as `1_000_000` in the say exercise or the hex bytes in variable-length-quantity.
+- Ask a maintainer before you change an `example.php` file.
+
 ## Development
 
 ```shell
