@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class ConnectTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Connect.php';
+    }
+
+    {%- set winners = {'': null, 'X': 'black', 'O': 'white'} ~%}
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $lines = {{ export_wrapped(case.input.board, 8, 100) }};
+
+        $this->assertSame({{ export(winners[case.expected]) }}, winner($lines));
+    }
+    {%- endfor ~%}
+}
