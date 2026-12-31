@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class SaddlePointsTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'SaddlePoints.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $matrix = [
+{% for row in case.input.matrix %}
+            {{ export(row) }},
+{% endfor %}
+        ];
+
+        $this->assertSame(
+            {{ case.expected ? export_wrapped(case.expected | sort((a, b) => [a.row, a.column] <=> [b.row, b.column]) | merge([]), 12, 100) : '[]' }},
+            saddlePoints($matrix)
+        );
+    }
+    {%- endfor ~%}
+}

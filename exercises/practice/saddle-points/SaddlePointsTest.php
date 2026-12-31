@@ -19,17 +19,17 @@ class SaddlePointsTest extends TestCase
     public function testCanIdentifySingleSaddlePoint(): void
     {
         $matrix = [
-          [9, 8, 7],
-          [5, 3, 2],
-          [6, 6, 7]
+            [9, 8, 7],
+            [5, 3, 2],
+            [6, 6, 7],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 2,
-                "column" => 1
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+                ['row' => 2, 'column' => 1],
+            ],
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -38,9 +38,14 @@ class SaddlePointsTest extends TestCase
     #[TestDox('Can identify that empty matrix has no saddle points')]
     public function testCanIdentifyThatEmptyMatrixHasNoSaddlePoints(): void
     {
-        $matrix = [[]];
-        $expected = [];
-        $this->assertEquals($expected, saddlePoints($matrix));
+        $matrix = [
+            [],
+        ];
+
+        $this->assertSame(
+            [],
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -52,10 +57,13 @@ class SaddlePointsTest extends TestCase
         $matrix = [
             [1, 2, 3],
             [3, 1, 2],
-            [2, 3, 1]
+            [2, 3, 1],
         ];
-        $expected = [];
-        $this->assertEquals($expected, saddlePoints($matrix));
+
+        $this->assertSame(
+            [],
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -67,23 +75,17 @@ class SaddlePointsTest extends TestCase
         $matrix = [
             [4, 5, 4],
             [3, 5, 5],
-            [1, 5, 4]
+            [1, 5, 4],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 1,
-                "column" => 2
+                ['row' => 1, 'column' => 2],
+                ['row' => 2, 'column' => 2],
+                ['row' => 3, 'column' => 2],
             ],
-            [
-                "row"    => 2,
-                "column" => 2
-            ],
-            [
-                "row"    => 3,
-                "column" => 2
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -95,23 +97,17 @@ class SaddlePointsTest extends TestCase
         $matrix = [
             [6, 7, 8],
             [5, 5, 5],
-            [7, 5, 6]
+            [7, 5, 6],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 2,
-                "column" => 1
+                ['row' => 2, 'column' => 1],
+                ['row' => 2, 'column' => 2],
+                ['row' => 2, 'column' => 3],
             ],
-            [
-                "row"    => 2,
-                "column" => 2
-            ],
-            [
-                "row"    => 2,
-                "column" => 3
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -123,15 +119,15 @@ class SaddlePointsTest extends TestCase
         $matrix = [
             [8, 7, 9],
             [6, 7, 6],
-            [3, 2, 5]
+            [3, 2, 5],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 3,
-                "column" => 3
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+                ['row' => 3, 'column' => 3],
+            ],
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -142,19 +138,16 @@ class SaddlePointsTest extends TestCase
     {
         $matrix = [
             [3, 1, 3],
-            [3, 2, 4]
+            [3, 2, 4],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 1,
-                "column" => 1
+                ['row' => 1, 'column' => 1],
+                ['row' => 1, 'column' => 3],
             ],
-            [
-                "row"    => 1,
-                "column" => 3
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -167,19 +160,16 @@ class SaddlePointsTest extends TestCase
             [2],
             [1],
             [4],
-            [1]
+            [1],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 2,
-                "column" => 1
+                ['row' => 2, 'column' => 1],
+                ['row' => 4, 'column' => 1],
             ],
-            [
-                "row"    => 4,
-                "column" => 1
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+            saddlePoints($matrix)
+        );
     }
 
     /**
@@ -189,18 +179,15 @@ class SaddlePointsTest extends TestCase
     public function testCanIdentifyThatSaddlePointsInASingleRowMatrixAreThoseWithTheMaximumValue(): void
     {
         $matrix = [
-            [2, 5, 3, 5]
+            [2, 5, 3, 5],
         ];
-        $expected = [
+
+        $this->assertSame(
             [
-                "row"    => 1,
-                "column" => 2
+                ['row' => 1, 'column' => 2],
+                ['row' => 1, 'column' => 4],
             ],
-            [
-                "row"    => 1,
-                "column" => 4
-            ]
-        ];
-        $this->assertEquals($expected, saddlePoints($matrix));
+            saddlePoints($matrix)
+        );
     }
 }
