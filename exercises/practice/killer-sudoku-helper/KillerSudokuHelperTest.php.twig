@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class KillerSudokuHelperTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'KillerSudokuHelper.php';
+    }
+
+    {%- for item in canonicalData.cases %}
+    {%- for case in (item.cases is defined ? item.cases : [item]) ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ item.cases is defined ? testdox(item, case) : testdox(case) }})]
+    public function {{ testfn(item.cases is defined ? item.description ~ ' ' ~ case.description : case.description) }}(): void
+    {
+        $killerSudokuHelper = new KillerSudokuHelper();
+
+        $this->assertSame(
+            {{ export_wrapped(case.expected, 12, 100) }},
+            $killerSudokuHelper->combinations({{ export(case.input.cage.sum) }}, {{ export(case.input.cage.size) }}, {{ export(case.input.cage.exclude) }})
+        );
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
