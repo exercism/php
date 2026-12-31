@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class RelativeDistanceTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'RelativeDistance.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $familyTree = {{ export_wrapped(case.input.familyTree, 8, 100) }};
+
+        $this->assertSame(
+            {{ case.expected is null ? '-1' : export(case.expected) }},
+            degreeOfSeparation($familyTree, {{ export(case.input.personA) }}, {{ export(case.input.personB) }})
+        );
+    }
+    {%- endfor ~%}
+}
