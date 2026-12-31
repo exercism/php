@@ -1,0 +1,43 @@
+<?php
+
+{%- set predicates = {
+    'fn(x) -> true': 'static fn ($x) => true',
+    'fn(x) -> false': 'static fn ($x) => false',
+    'fn(x) -> x % 2 == 1': 'static fn ($x) => $x % 2 === 1',
+    'fn(x) -> x % 2 == 0': 'static fn ($x) => $x % 2 === 0',
+    "fn(x) -> starts_with(x, 'z')": "static fn (\$x) => str_starts_with(\$x, 'z')",
+    'fn(x) -> contains(x, 5)': 'static fn ($x) => in_array(5, $x, true)',
+}
+~%}
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class StrainTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Strain.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $strain = new Strain();
+        $list = {{ case.input.list ? export_wrapped(case.input.list, 8, 9) : '[]' }};
+        $predicate = {{ predicates[case.input.predicate] }};
+
+        $this->assertSame(
+            {{ case.expected ? export_wrapped(case.expected, 12, 1) : '[]' }},
+            $strain->{{ case.property }}($list, $predicate)
+        );
+    }
+    {%- endfor ~%}
+}
