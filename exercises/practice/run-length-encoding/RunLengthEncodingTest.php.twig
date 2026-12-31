@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class RunLengthEncodingTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'RunLengthEncoding.php';
+    }
+
+    {%- for case0 in canonicalData.cases %}
+    {%- for case in case0.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case0, case) }})]
+    public function {{ testfn(case0.description ~ ' ' ~ case.description) }}(): void
+    {
+        $this->assertSame(
+            {{ export(case.expected) }},
+            {{ case.property == 'consistency' ? 'decode(encode(' ~ export(case.input.string) ~ '))' : case.property ~ '(' ~ export(case.input.string) ~ ')' }}
+        );
+    }
+    {%- endfor %}
+    {%- endfor ~%}
+}
