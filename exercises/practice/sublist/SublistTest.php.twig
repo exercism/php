@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\Attributes\TestDox;
+use PHPUnit\Framework\TestCase;
+
+class SublistTest extends TestCase
+{
+    public static function setUpBeforeClass(): void
+    {
+        require_once 'Sublist.php';
+    }
+
+    {%- for case in canonicalData.cases ~%}
+
+    /**
+     * uuid: {{ case.uuid }}
+     */
+    #[TestDox({{ testdox(case) }})]
+    public function {{ testfn(case.description) }}(): void
+    {
+        $sublist = new Sublist();
+        $listOne = {{ export(case.input.listOne) }};
+        $listTwo = {{ export(case.input.listTwo) }};
+
+        $this->assertSame({{ export(case.expected | upper) }}, $sublist->compare($listOne, $listTwo));
+    }
+    {%- endfor ~%}
+}

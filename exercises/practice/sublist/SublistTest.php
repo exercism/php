@@ -22,7 +22,7 @@ class SublistTest extends TestCase
         $listOne = [];
         $listTwo = [];
 
-        $this->assertEquals('EQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('EQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -35,7 +35,7 @@ class SublistTest extends TestCase
         $listOne = [];
         $listTwo = [1, 2, 3];
 
-        $this->assertEquals('SUBLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUBLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -48,7 +48,7 @@ class SublistTest extends TestCase
         $listOne = [1, 2, 3];
         $listTwo = [];
 
-        $this->assertEquals('SUPERLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUPERLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -61,7 +61,7 @@ class SublistTest extends TestCase
         $listOne = [1, 2, 3];
         $listTwo = [1, 2, 3];
 
-        $this->assertEquals('EQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('EQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -74,7 +74,7 @@ class SublistTest extends TestCase
         $listOne = [1, 2, 3];
         $listTwo = [2, 3, 4];
 
-        $this->assertEquals('UNEQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('UNEQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -87,7 +87,7 @@ class SublistTest extends TestCase
         $listOne = [1, 2, 5];
         $listTwo = [0, 1, 2, 3, 1, 2, 5, 6];
 
-        $this->assertEquals('SUBLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUBLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -100,7 +100,7 @@ class SublistTest extends TestCase
         $listOne = [1, 1, 2];
         $listTwo = [0, 1, 1, 1, 2, 1, 2];
 
-        $this->assertEquals('SUBLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUBLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -113,7 +113,7 @@ class SublistTest extends TestCase
         $listOne = [0, 1, 2];
         $listTwo = [0, 1, 2, 3, 4, 5];
 
-        $this->assertEquals('SUBLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUBLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -126,7 +126,7 @@ class SublistTest extends TestCase
         $listOne = [2, 3, 4];
         $listTwo = [0, 1, 2, 3, 4, 5];
 
-        $this->assertEquals('SUBLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUBLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -139,7 +139,7 @@ class SublistTest extends TestCase
         $listOne = [3, 4, 5];
         $listTwo = [0, 1, 2, 3, 4, 5];
 
-        $this->assertEquals('SUBLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUBLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -152,7 +152,7 @@ class SublistTest extends TestCase
         $listOne = [0, 1, 2, 3, 4, 5];
         $listTwo = [0, 1, 2];
 
-        $this->assertEquals('SUPERLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUPERLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -165,7 +165,7 @@ class SublistTest extends TestCase
         $listOne = [0, 1, 2, 3, 4, 5];
         $listTwo = [2, 3];
 
-        $this->assertEquals('SUPERLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUPERLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -178,7 +178,7 @@ class SublistTest extends TestCase
         $listOne = [0, 1, 2, 3, 4, 5];
         $listTwo = [3, 4, 5];
 
-        $this->assertEquals('SUPERLIST', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('SUPERLIST', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -191,7 +191,7 @@ class SublistTest extends TestCase
         $listOne = [1, 3];
         $listTwo = [1, 2, 3];
 
-        $this->assertEquals('UNEQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('UNEQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -204,11 +204,11 @@ class SublistTest extends TestCase
         $listOne = [1, 2, 3];
         $listTwo = [1, 3];
 
-        $this->assertEquals('UNEQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('UNEQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
-     * uuid: 7bc76cb8-5003-49ca-bc47-cdfbe6c2bb8
+     * uuid: 7bc76cb8-5003-49ca-bc47-cdfbe6c2bb89
      */
     #[TestDox('First list missing additional digits from second list')]
     public function testFirstListMissingAdditionalDigitsFromSecondList(): void
@@ -217,20 +217,20 @@ class SublistTest extends TestCase
         $listOne = [1, 2];
         $listTwo = [1, 22];
 
-        $this->assertEquals('UNEQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('UNEQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
      * uuid: 0d7ee7c1-0347-45c8-9ef5-b88db152b30b
      */
     #[TestDox('Order matters to a list')]
-    public function testOrderMattersToList(): void
+    public function testOrderMattersToAList(): void
     {
         $sublist = new Sublist();
         $listOne = [1, 2, 3];
         $listTwo = [3, 2, 1];
 
-        $this->assertEquals('UNEQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('UNEQUAL', $sublist->compare($listOne, $listTwo));
     }
 
     /**
@@ -243,6 +243,6 @@ class SublistTest extends TestCase
         $listOne = [1, 0, 1];
         $listTwo = [10, 1];
 
-        $this->assertEquals('UNEQUAL', $sublist->compare($listOne, $listTwo));
+        $this->assertSame('UNEQUAL', $sublist->compare($listOne, $listTwo));
     }
 }
