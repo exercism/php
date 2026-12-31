@@ -20,11 +20,12 @@ class StrainTest extends TestCase
     {
         $strain = new Strain();
         $list = [];
-        $predicate = function ($x) {
-            return true;
-        };
+        $predicate = static fn ($x) => true;
 
-        $this->assertEquals([], $strain->keep($list, $predicate));
+        $this->assertSame(
+            [],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
@@ -35,71 +36,83 @@ class StrainTest extends TestCase
     {
         $strain = new Strain();
         $list = [1, 3, 5];
-        $predicate = function ($x) {
-            return true;
-        };
+        $predicate = static fn ($x) => true;
 
-        $this->assertEquals([1, 3, 5], $strain->keep($list, $predicate));
+        $this->assertSame(
+            [1, 3, 5],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
      * uuid: 950b8e8e-f628-42a8-85e2-9b30f09cde38
      */
     #[TestDox('Keeps nothing')]
-    public function testKeepNothing(): void
+    public function testKeepsNothing(): void
     {
         $strain = new Strain();
         $list = [1, 3, 5];
-        $predicate = function ($x) {
-            return false;
-        };
+        $predicate = static fn ($x) => false;
 
-        $this->assertEquals([], $strain->keep($list, $predicate));
+        $this->assertSame(
+            [],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
      * uuid: 92694259-6e76-470c-af87-156bdf75018a
      */
     #[TestDox('Keeps first and last')]
-    public function testKeepFirstAndLast(): void
+    public function testKeepsFirstAndLast(): void
     {
         $strain = new Strain();
         $list = [1, 2, 3];
-        $predicate = function ($x) {
-            return $x % 2 === 1;
-        };
+        $predicate = static fn ($x) => $x % 2 === 1;
 
-        $this->assertEquals([1, 3], $strain->keep($list, $predicate));
+        $this->assertSame(
+            [1, 3],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
      * uuid: 938f7867-bfc7-449e-a21b-7b00cbb56994
      */
     #[TestDox('Keeps neither first nor last')]
-    public function testKeepNeitherFirstNorLast(): void
+    public function testKeepsNeitherFirstNorLast(): void
     {
         $strain = new Strain();
         $list = [1, 2, 3];
-        $predicate = function ($x) {
-            return $x % 2 === 0;
-        };
+        $predicate = static fn ($x) => $x % 2 === 0;
 
-        $this->assertEquals([2], $strain->keep($list, $predicate));
+        $this->assertSame(
+            [2],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
-     * uuid: 8908e351-4437-4d2b-a0f7-770811e4881
+     * uuid: 8908e351-4437-4d2b-a0f7-770811e48816
      */
     #[TestDox('Keeps strings')]
-    public function testKeepStrings(): void
+    public function testKeepsStrings(): void
     {
         $strain = new Strain();
-        $list = ["apple", "zebra", "banana", "zombies", "cherimoya", "zealot"];
-        $predicate = function ($x) {
-            return str_starts_with($x, 'z');
-        };
+        $list = [
+            'apple',
+            'zebra',
+            'banana',
+            'zombies',
+            'cherimoya',
+            'zealot',
+        ];
+        $predicate = static fn ($x) => str_starts_with($x, 'z');
 
-        $this->assertEquals(["zebra", "zombies", "zealot"], $strain->keep($list, $predicate));
+        $this->assertSame(
+            ['zebra', 'zombies', 'zealot'],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
@@ -116,20 +129,14 @@ class StrainTest extends TestCase
             [2, 1, 2],
             [1, 5, 2],
             [2, 2, 1],
-            [1, 2, 5]
+            [1, 2, 5],
         ];
-        $predicate = function ($x) {
-            return in_array(5, $x, true);
-        };
+        $predicate = static fn ($x) => in_array(5, $x, true);
 
-        $expected = [
-            [5, 5, 5],
-            [5, 1, 2],
-            [1, 5, 2],
-            [1, 2, 5]
-        ];
-
-        $this->assertEquals($expected, $strain->keep($list, $predicate));
+        $this->assertSame(
+            [[5, 5, 5], [5, 1, 2], [1, 5, 2], [1, 2, 5]],
+            $strain->keep($list, $predicate)
+        );
     }
 
     /**
@@ -140,93 +147,106 @@ class StrainTest extends TestCase
     {
         $strain = new Strain();
         $list = [];
-        $predicate = function ($x) {
-            return true;
-        };
+        $predicate = static fn ($x) => true;
 
-        $this->assertEquals([], $strain->discard($list, $predicate));
+        $this->assertSame(
+            [],
+            $strain->discard($list, $predicate)
+        );
     }
 
     /**
      * uuid: 2f42f9bc-8e06-4afe-a222-051b5d8cd12a
      */
     #[TestDox('Discards everything')]
-    public function testDiscardEverything(): void
+    public function testDiscardsEverything(): void
     {
         $strain = new Strain();
         $list = [1, 3, 5];
-        $predicate = function ($x) {
-            return true;
-        };
+        $predicate = static fn ($x) => true;
 
-        $this->assertEquals([], $strain->discard($list, $predicate));
+        $this->assertSame(
+            [],
+            $strain->discard($list, $predicate)
+        );
     }
 
     /**
      * uuid: ca990fdd-08c2-4f95-aa50-e0f5e1d6802b
      */
     #[TestDox('Discards nothing')]
-    public function testDiscardNothing(): void
+    public function testDiscardsNothing(): void
     {
         $strain = new Strain();
         $list = [1, 3, 5];
-        $predicate = function ($x) {
-            return false;
-        };
+        $predicate = static fn ($x) => false;
 
-        $this->assertEquals([1, 3, 5], $strain->discard($list, $predicate));
+        $this->assertSame(
+            [1, 3, 5],
+            $strain->discard($list, $predicate)
+        );
     }
 
     /**
      * uuid: 71595dae-d283-48ca-a52b-45fa96819d2f
      */
     #[TestDox('Discards first and last')]
-    public function testDiscardFirstAndLast(): void
+    public function testDiscardsFirstAndLast(): void
     {
         $strain = new Strain();
         $list = [1, 2, 3];
-        $predicate = function ($x) {
-            return $x % 2 === 1;
-        };
+        $predicate = static fn ($x) => $x % 2 === 1;
 
-        $this->assertEquals([2], $strain->discard($list, $predicate));
+        $this->assertSame(
+            [2],
+            $strain->discard($list, $predicate)
+        );
     }
 
     /**
      * uuid: ae141f79-f86d-4567-b407-919eaca0f3dd
      */
     #[TestDox('Discards neither first nor last')]
-    public function testDiscardNeitherFirstNorLast(): void
+    public function testDiscardsNeitherFirstNorLast(): void
     {
         $strain = new Strain();
         $list = [1, 2, 3];
-        $predicate = function ($x) {
-            return $x % 2 === 0;
-        };
+        $predicate = static fn ($x) => $x % 2 === 0;
 
-        $this->assertEquals([1,3], $strain->discard($list, $predicate));
+        $this->assertSame(
+            [1, 3],
+            $strain->discard($list, $predicate)
+        );
     }
 
     /**
      * uuid: daf25b36-a59f-4f29-bcfe-302eb4e43609
      */
     #[TestDox('Discards strings')]
-    public function testDiscardStrings(): void
+    public function testDiscardsStrings(): void
     {
         $strain = new Strain();
-        $list = ["apple", "zebra", "banana", "zombies", "cherimoya", "zealot"];
-        $predicate = function ($x) {
-            return str_starts_with($x, 'z');
-        };
+        $list = [
+            'apple',
+            'zebra',
+            'banana',
+            'zombies',
+            'cherimoya',
+            'zealot',
+        ];
+        $predicate = static fn ($x) => str_starts_with($x, 'z');
 
-        $this->assertEquals(["apple", "banana", "cherimoya"], $strain->discard($list, $predicate));
+        $this->assertSame(
+            ['apple', 'banana', 'cherimoya'],
+            $strain->discard($list, $predicate)
+        );
     }
 
     /**
      * uuid: a38d03f9-95ad-4459-80d1-48e937e4acaf
      */
     #[TestDox('Discards lists')]
-    public function testDiscardLists(): void
+    public function testDiscardsLists(): void
     {
         $strain = new Strain();
         $list = [
@@ -236,18 +256,13 @@ class StrainTest extends TestCase
             [2, 1, 2],
             [1, 5, 2],
             [2, 2, 1],
-            [1, 2, 5]
+            [1, 2, 5],
         ];
-        $predicate = function ($x) {
-            return in_array(5, $x, true);
-        };
+        $predicate = static fn ($x) => in_array(5, $x, true);
 
-        $expected = [
-            [1, 2, 3],
-            [2, 1, 2],
-            [2, 2, 1]
-        ];
-
-        $this->assertEquals($expected, $strain->discard($list, $predicate));
+        $this->assertSame(
+            [[1, 2, 3], [2, 1, 2], [2, 2, 1]],
+            $strain->discard($list, $predicate)
+        );
     }
 }
